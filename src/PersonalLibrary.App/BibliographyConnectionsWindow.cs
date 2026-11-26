@@ -24,7 +24,7 @@ internal sealed class BibliographyConnectionsWindow : Window
         var note = Ui.Text("Arrows: source bibliography → listed work. Incoming books list the selected work; outgoing references are listed by it. Shared connections only. Work identity and original-author attribution are separate; inspect the evidence.", 13, "MutedBrush");
         note.TextWrapping = TextWrapping.Wrap; header.Children.Add(note);
         var legend = new WrapPanel(); header.Children.Add(legend);
-        foreach (var (label, color) in new[] { ("In My Books", "#DFF1E3"), ("Not in My Books", "#C1DAFF"), ("Library match unresolved", "#FFE8B6") })
+        foreach (var (label, color) in new[] { ("Read · In My Books", "#E2D3FA"), ("In My Books · no completed reading", "#DFF1E3"), ("Not in My Books", "#C1DAFF"), ("Library match unresolved", "#FFE8B6") })
             legend.Children.Add(new Border { Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color)), Padding = new Thickness(9, 4, 9, 4), Margin = new Thickness(0, 0, 10, 8), Child = new TextBlock { Text = label, Foreground = Brushes.Black } });
         var originalOnly = new CheckBox { Content = "Reviewed original-text citations only (exclude editorial / further reading / chronology warnings)", IsChecked = originalTextOnly, Margin = new Thickness(0, 0, 0, 8) }; header.Children.Add(originalOnly);
         var summary = Ui.Text("Loading saved bibliographies…", 13, "MutedBrush"); header.Children.Add(summary);
@@ -115,7 +115,7 @@ internal sealed class BibliographyConnectionsWindow : Window
             if (graph == null) return;
             detail.Children.Clear(); var work = graph.Nodes[key];
             Text(detail, work.Title, 20); Text(detail, work.Author); Text(detail, work.Identity, 12);
-            if (work.BookId is { } id) detail.Children.Add(Ui.Button("Open book", () => { if (store.FindBook(id) is { } book) new BookEditor(store, book) { Owner = this }.ShowDialog(); }));
+            if (work.BookId is { } id) detail.Children.Add(Ui.Button("Open book", async () => { if (store.FindBook(id) is { } book) { new BookEditor(store, book) { Owner = this }.ShowDialog(); await LoadGraph(); } }));
             Text(detail, $"Cited by {graph.CitedBy(key).Length} source books · {graph.References(key).Length} references in this shared network", 14);
             Text(detail, "Incoming: bibliographies listing this work", 18);
             foreach (var edge in graph.CitedBy(key).OrderBy(e => graph.Nodes[e.Source].Title))

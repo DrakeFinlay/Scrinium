@@ -21,8 +21,18 @@ internal static class BibliographyGraphChecks
             [other.Id] = [epicCitation, remote with { Author = "Invented, Theo" }], [excluded.Id] = [epicCitation]
         };
         Book[] library = [epic, philosophers, caseBook, other, excluded];
+        ReadingRules.Start(epic, null);
+        ReadingRules.Finish(epic, null, ReadingOutcome.Completed);
+        ReadingRules.Start(philosophers, null);
+        ReadingRules.Finish(philosophers, null, ReadingOutcome.Completed);
+        ReadingRules.Start(philosophers, null);
         var graph = BibliographyGraph.Build(library, id => data.GetValueOrDefault(id) ?? []);
         string Key(Book book) => "book:" + book.Id;
+        check(graph.Nodes[Key(epic)].IsRead && graph.Nodes[Key(philosophers)].IsRead && !graph.Nodes[Key(other)].IsRead &&
+            graph.Nodes.Values.Where(node => node.BookId == null).All(node => !node.IsRead),
+            "Connection nodes distinguish read status and completed reread history from unread and external works");
+        check(graph.SharedNetwork().Nodes[Key(epic)].IsRead && graph.SharedNetwork().Nodes[Key(philosophers)].IsRead,
+            "Shared network preserves completed-reading markers for sources and targets");
         var edge = graph.Connections.Single(e => e.Source == Key(philosophers) && e.Target == Key(epic));
         check(edge.Evidence.Length == 2 && graph.CitedBy(Key(epic)).Length == 2,
             "Citation graph deduplicates duplicate provider text and counts distinct citing books separately from evidence passages");

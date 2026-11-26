@@ -1,5 +1,12 @@
 # Importing bibliographies and finding cited library books
 
+In **Bibliography connections**, purple nodes with **Read · In My Books** mean
+the book has Read status or a completed reading in its history, including a
+current reread or an undated completion. Other local books remain green;
+external works remain blue and unresolved library matches amber. Ownership
+does not affect these colors. Closing a book editor opened from the graph
+reloads the connections and their reading markers.
+
 ## Import a bibliography from an EPUB
 
 1. Open **Bibliographies → Import bibliography from EPUB…**.

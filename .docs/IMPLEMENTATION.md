@@ -1045,6 +1045,19 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   the Release build passed with zero warnings/errors. No application code,
   packaging or launch behavior changed, so no new package was required.
 
+### Read markers in bibliography connections (November 26, 2026)
+
+- Connection nodes now use purple and a Read badge when a local book has Read
+  status or any completed reading, including undated history and current rereads.
+  Unread local works remain green, external works blue, and ambiguous matches
+  amber. Reading markers are independent of ownership and retained through the
+  shared-network projection. Closing the graph's book editor reloads the graph.
+- All 291 executable checks passed and the Release build passed with zero
+  warnings/errors. Synthetic graph checks cover source/target completion,
+  rereading, unread/external records and projection. An isolated TEST PROFILE
+  visually verified purple completed and rereading nodes beside green unread
+  nodes and a blue external node. Updated the bibliography usage guide.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
