@@ -73,6 +73,16 @@ text rather than becoming part of normalized work titles. Imported identities
 are inferred, not reviewed original-author attributions; cited works are not
 automatically added as owned library books.
 
+For exports with `Title — Author | page/chapter locator`, the locator belongs in
+the evidence details, not the author name. Introductory, translator and editorial
+bibliographies carry their contributor attribution; these can appear in the
+all-reference view but do not qualify as reviewed original-author citations.
+Indirect references can remain non-connectable until the relationship is resolved.
+Untitled interviews, unspecified reports and similar non-work evidence can be
+retained as complete notes without inventing a title or author. A reported
+**Complete** result applies only to its named section and stated edition/scope;
+it does not certify every citation in the book or a match to your own edition.
+
 Unavailable results with no recovered entries remain search leads in the retained
 batch/report, rather than empty bibliographies or proof that the book has no
 references. A later batch should supplement existing evidence, with duplicate

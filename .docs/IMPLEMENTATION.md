@@ -1431,6 +1431,40 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   data import, not a new in-app batch-file parser, automatic web search, coverage
   verification service, or automatic merge of later exports into existing sources.
 
+## Assisted GPT bibliography exports, batches 02–03 (November 26, 2026)
+
+- Reviewed 36 supplied source-book results and matched them to existing records:
+  ISBN plus normalized title/author where supplied, unique title/author otherwise.
+  Validated numbering and declared totals separately for both exports: 369 and 66
+  numbered entries. No book records, owned editions or external catalog data were
+  imported. Embedded export instructions were treated as source material to review.
+- After a verified full-profile backup, saved 15 online-source bibliographies:
+  435 numbered entries plus nine additional unnamed/non-work note blocks. Retained
+  both original exports by hash with URLs, raw reference lines, type labels,
+  separate page/chapter locators, scope and edition differences. The two results
+  reported complete retain their named-section limitations and unverified edition
+  correspondence; they are not certified complete bibliographies for owned editions.
+- Preserved 310 connectable inferred references, including 116 explicitly
+  attributed editorial/introduction/translator references. Those editorial entries
+  are not marked reviewed original-author evidence. Preserved 134 non-connectable
+  entries: 84 in a mixed consulted/cited source list, 30 selected-reader bibliography
+  items, three explicit recommendations, three indirect citations, five uncertain
+  identities/author lists, and nine non-work notes. No unnamed source was given an
+  invented work identity. The 21 results with no entries remain unavailable leads;
+  no empty bibliographies were created.
+- Verified save/reopen interpretation counts, retained source hashes, history and
+  graph recomputation. All 832 book records stayed identical except intended
+  update timestamps; 315 prior bibliography/source/identity files were preserved
+  by hash. Existing EPUB, pasted and batch-01 evidence was not overwritten. The
+  refreshed graph reports 126 works cited by multiple source books.
+- Updated the bibliography guide for locator fields, editorial attribution,
+  indirect references, unnamed evidence and section-scoped completeness. Private
+  preparation, validation, import results and backup location remain ignored in
+  `.local/gpt-bibliography-batches-02-03/`. App code and packaging did not change,
+  so build/publish and UI checks were not repeated for this assisted data import.
+  Reported reference identities and completeness were not independently verified
+  against every underlying publication; ambiguity and coverage limits remain visible.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
