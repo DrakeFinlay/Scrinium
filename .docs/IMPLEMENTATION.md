@@ -1354,6 +1354,46 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   scripts were not rerun for this documentation-only investigation; validation
   comprised code inspection, the live existing-lookup harness and source checks.
 
+## Calibre EPUB rescan and additional note layouts (November 26, 2026)
+
+- Re-scanned 220 distinct linked/retained EPUB files using the current extractor,
+  resolving moved Calibre paths by UUID. Inspected the full Calibre EPUB catalog
+  as well: 229 EPUB records, including 28 without a current app UUID link. Three
+  unlinked files yielded automatic extractions but lacked a clear title/author
+  match to an existing eligible app book; they were not imported as new books or
+  assigned speculatively. Calibre catalogs and source editions were read only.
+- Added automatic support for paragraph-styled Notes headings, spaced/bracketed
+  numbering, semantic notes and implicit list items. Notes preserve chapter
+  context from supported styled paragraphs, omit navigation backlinks and avoid
+  duplicate nested paragraphs. Suggested Further Reading and Suggestions for
+  Further Reading headings are recognized. Regression fixtures use synthetic data.
+- Reviewed remaining failures and imported four source-specific layouts as
+  complete raw note/essay blocks with EPUB member provenance; this does not add
+  generic essay/div-notes extraction to the app. Combined fresh and prior evidence
+  from identical source hashes for three books where replacement would omit
+  earlier entries. Preserved the reviewed bibliography whose automatic output
+  contained only introductory commentary; another previously imported split
+  bibliography remains preserved despite automatic extraction failure.
+- Verified a full-profile backup before applying 47 imports: 27 new and 20
+  expanded collections, zero failed saves. Saved EPUB evidence grew from 9,698
+  to 31,296 blocks across 64 collections, an increase of 21,598. These are raw
+  note/reference blocks, not distinct or fully resolved cited books. Graph and
+  discovery recomputation succeeded with 120 shared works and 112 reading leads.
+- Verified all book metadata except intended update timestamps remained identical,
+  and 197 existing non-EPUB evidence/source files plus any global work-identity
+  file were preserved by hash. Source copies and bibliography change history were
+  checked for every saved import. Private plans, adapters, diagnostics, retained
+  samples, reports and backup location remain ignored under
+  `.local/calibre-bibliography-rescan/` and `.local/calibre-bibliography-audit/`.
+- All 327 executable checks passed, including three new layout/context checks;
+  Release build and local Windows publish passed. Updated bibliography usage and
+  design documentation. No UI flow changed; UI automation was not repeated.
+  Unsupported/malformed/image-only layouts, split sections, and PDF-only editions
+  can still require assistance; this is not exhaustive bibliography recovery or
+  a new automatic library-wide import feature. Earlier batch reports were found
+  during this investigation; the preceding conversational claim that no earlier
+  library-wide retry had happened was incorrect.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

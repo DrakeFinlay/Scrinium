@@ -13,7 +13,8 @@ public static class EpubBibliographyReader
     private static readonly HashSet<string> BibliographyHeadings = new(
         ["bibliography", "selected bibliography", "select bibliography", "general bibliography", "annotated bibliography",
             "references", "selected references", "works cited", "bibliography of works cited", "works consulted", "further reading", "recommended reading",
-            "suggested reading", "bibliography and guide to further reading", "bibliography and further reading", "sources and further reading",
+            "suggested reading", "suggested further reading", "suggestions for further reading",
+            "bibliography and guide to further reading", "bibliography and further reading", "sources and further reading",
             "literaturverzeichnis", "bibliographie", "参考文献", "引用文献"], StringComparer.OrdinalIgnoreCase);
     private static readonly HashSet<string> BackMatterHeadings = new(
         ["acknowledgments", "acknowledgements", "index", "notes", "endnotes", "footnotes", "glossary",
@@ -81,8 +82,8 @@ public static class EpubBibliographyReader
                 {
                     if (IsNotesHeading(element) || IsBibliographyHeading(element)) break;
                     if (IsNavigationOrTable(element)) continue;
-                    var text = Clean(element.Value); if (text.Length == 0) continue;
-                    if (IsHeading(element))
+                    var text = NoteText(element); if (text.Length == 0) continue;
+                    if (IsNotesSubheading(element))
                     {
                         if (BackMatterHeadings.Contains(text.TrimEnd(':', '.'))) break;
                         group = "Notes · " + text; continue;
@@ -90,7 +91,8 @@ public static class EpubBibliographyReader
                     if (element.Name.LocalName is not ("p" or "li") || element.Ancestors().Any(parent => parent.Name.LocalName == "li")) continue;
                     // Preserve complete numbered notes, including non-book text;
                     // do not turn the notes' abbreviation legend into citations.
-                    if (!Regex.IsMatch(text, @"^\d{1,5}(?:[.)]\s*|\s+)\p{L}")) continue;
+                    if (element.Name.LocalName != "li" && !IsSemanticNote(element) &&
+                        !Regex.IsMatch(text, @"^(?:\[\d{1,5}\]|\d{1,5}\s*[.)]|\d{1,5}\s+)\s*\S")) continue;
                     entries.Add(new(entries.Count + 1, group, text, "", "", member.FullName, (string?)element.Attribute("id"), CitationProvenance.Infer(group)));
                 }
             }
@@ -167,9 +169,32 @@ public static class EpubBibliographyReader
 
     private static bool IsReferenceHeading(XElement element) => Clean(element.Value).Equals("References", StringComparison.OrdinalIgnoreCase);
 
-    private static bool IsNotesHeading(XElement element) => IsHeading(element) &&
+    private static bool IsNotesHeading(XElement element) =>
+        (IsHeading(element) || element.Name.LocalName is "p" or "div" &&
+            !element.Descendants().Any(child => child.Name.LocalName is "p" or "div" or "li" || IsHeading(child))) &&
         new[] { "Notes", "Endnotes", "End notes", "Footnotes" }.Contains(HeadingText(element).TrimEnd(':', '.'), StringComparer.OrdinalIgnoreCase) &&
-        !IsNavigationOrTable(element);
+        !IsNavigationOrTable(element) && !element.Ancestors().Any(parent => parent.Name.LocalName == "li") &&
+        !element.Descendants().Any(child => child.Name.LocalName == "a" && child.Attribute("href") is { } href &&
+            Clean(child.Value).Length > 0 && !IsContentsLink(href.Value));
+
+    private static bool IsNotesSubheading(XElement element) => IsHeading(element) ||
+        element.Name.LocalName == "p" && (Regex.IsMatch((string?)element.Attribute("class") ?? "", @"(?:^|\s)h[1-6](?:\s|$)") ||
+            Regex.IsMatch(Clean(element.Value), @"^Chapter\s+\d+\b", RegexOptions.IgnoreCase) ||
+            Regex.IsMatch(Clean(element.Value), @"^\d{1,3}:\s+[A-Z][A-Z\s–—-]+$"));
+
+    private static bool IsSemanticNote(XElement element) => element.Attributes().Any(attribute =>
+        attribute.Name.LocalName is "type" or "role" && attribute.Value.Split(' ').Any(value =>
+            value is "footnote" or "endnote" or "doc-footnote" or "doc-endnote"));
+
+    private static string NoteText(XElement element)
+    {
+        var copy = new XElement(element);
+        foreach (var link in copy.Descendants().Where(child =>
+            ((string?)child.Attribute("role")) == "doc-backlink" || HasClass(child, "link_to_text") ||
+            child.Name.LocalName == "a" && ((string?)child.Attribute("aria-label") ?? "").StartsWith("Go to note reference", StringComparison.OrdinalIgnoreCase)).ToArray())
+            link.Remove();
+        return Clean(copy.Value);
+    }
 
     private static string HeadingText(XElement element) => Clean(string.Concat(element.DescendantNodes().Select(node => node is XText text ? text.Value : node is XElement { Name.LocalName: "br" } ? " " : "")));
     private static bool IsBibliographyLabel(string text) => BibliographyHeadings.Contains(text.TrimEnd(':', '.')) ||
@@ -188,7 +213,8 @@ public static class EpubBibliographyReader
     private static bool IsContentsLink(string href)
     {
         var file = Path.GetFileNameWithoutExtension(href.Split('#', 2)[0]);
-        return file.Contains("contents", StringComparison.OrdinalIgnoreCase) || file.Equals("toc", StringComparison.OrdinalIgnoreCase);
+        return file.Contains("contents", StringComparison.OrdinalIgnoreCase) || file.Equals("toc", StringComparison.OrdinalIgnoreCase) ||
+            file.Equals("nav", StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool IsMarkedCitation(XElement element) =>

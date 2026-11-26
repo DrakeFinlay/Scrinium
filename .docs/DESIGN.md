@@ -577,9 +577,12 @@ editor. Supported edition branding is ignored during work-title matching;
 ambiguous matches remain unresolved. Saved citation readers combine all source
 types and reload after editing. Connections default to the shared network, with
 an explicit single-source option for inspecting individual bibliographies.
-Dedicated EPUB Notes/Endnotes/Footnotes sections contribute complete numbered
-notes with chapter context, excluding abbreviation legends, navigation and
-indexes. Linked Calibre EPUBs start analysis when the import window opens;
+Dedicated EPUB Notes/Endnotes/Footnotes sections contribute numbered paragraphs,
+semantic notes and implicit list items, including paragraph-styled section and
+chapter headings, with chapter context and without duplicate nested paragraphs
+or navigation backlinks. Spaced/bracketed note numbers and suggested-further-reading
+heading variants are supported. Abbreviation legends, navigation and indexes
+remain excluded. Linked Calibre EPUBs start analysis when the import window opens;
 saving remains explicit. Stale Calibre paths can recover from the read-only
 catalog by UUID, and opening an EPUB prefers an installed Calibre viewer.
 Text-PDF extraction, scanned-PDF OCR, manual EPUB section selection, and

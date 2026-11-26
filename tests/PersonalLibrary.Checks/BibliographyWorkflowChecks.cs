@@ -65,6 +65,33 @@ internal static class BibliographyWorkflowChecks
         check(store.ReadBibliographyGraph().Connections.Any(edge => edge.Source == "book:" + source.Id && edge.Target == "book:" + other.Id),
             "Automatically extracted notes use the same interpretation and library matching pipeline as pasted citations");
 
+        var styledNotes = Path.Combine(workspace, "synthetic-styled-notes.epub");
+        using (var zip = ZipFile.Open(styledNotes, ZipArchiveMode.Create))
+        using (var writer = new StreamWriter(zip.CreateEntry("notes.xhtml").Open()))
+            writer.Write("""
+                <html xmlns:epub='http://www.idpf.org/2007/ops'><body>
+                <p><a href='actual-notes.xhtml'>Notes</a></p><p>999. Navigation only.</p>
+                <section><p><a href='nav.xhtml#notes'>NOTES</a></p><p class='h5'>Chapter 1: Winter</p>
+                <p id='s1'>1 . Alex Winter, Synthetic Winter (City: Press, 2001), 42.</p><p id='s2'>[2] Ibid., 43.</p>
+                <p class='h2'>Chapter 2: Summer</p><p id='s3'>1. Ibid., 9.</p></section>
+                <section><h2>Endnotes</h2><h3>APPENDIX</h3><ol>
+                <li id='s4' epub:type='footnote'><p>Morgan Example, Synthetic Summer (Town: Press, 2002).</p>
+                <p class='link_to_text'><a href='chapter.xhtml#x'>GO TO NOTE REFERENCE IN TEXT</a></p></li>
+                <li id='s5'><p>A complete commentary note.</p><a role='doc-backlink' href='chapter.xhtml#y'>↩</a></li>
+                </ol></section><h2>Suggestions for Further Reading</h2>
+                <p>Example, Robin. <i>Synthetic Coast</i>. City: Press, 2003.</p></body></html>
+                """);
+        var styled = EpubBibliographyReader.Read(styledNotes);
+        check(styled.Entries.Length == 6 && styled.Entries.Any(c => c.Anchor == "s1") && styled.Entries.Any(c => c.Title == "Synthetic Coast") && styled.Entries.All(c => !c.Text.Contains("Navigation only")),
+            "Paragraph notes headings, spaced/bracketed numbering and implicit list items extract while outgoing contents links do not start notes sections");
+        check(styled.Entries.Single(c => c.Anchor == "s4").Text == "Morgan Example, Synthetic Summer (Town: Press, 2002)." &&
+            styled.Entries.Single(c => c.Anchor == "s5").Text == "A complete commentary note.",
+            "Implicit endnotes retain complete evidence without duplicate nested paragraphs or navigation backlink labels");
+        var styledProcessed = CitationProcessing.Process(styled.Entries);
+        check(styledProcessed.Any(c => c.Section.Contains("Chapter 2") && c.Interpretation?.Resolution == CitationResolution.NeedsReview) &&
+            styled.Entries.Single(c => c.Anchor == "s1").Section != styled.Entries.Single(c => c.Anchor == "s3").Section,
+            "Styled paragraph chapter headings reset short-note interpretation context");
+
         var calibreRoot = Path.Combine(workspace, "calibre-moved-files");Directory.CreateDirectory(calibreRoot);
         var id = Guid.NewGuid();
         using(var db = new SqliteConnection($"Data Source={Path.Combine(calibreRoot,"metadata.db")};Pooling=False"))

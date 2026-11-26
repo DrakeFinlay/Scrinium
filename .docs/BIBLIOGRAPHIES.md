@@ -88,9 +88,15 @@ Extraction recognizes dedicated bibliography/reference headings, including
 Reading** headings (also Suggested/Further Reading), including headings split by
 line breaks. Publication/reprint years before an italicized title stay out of the
 author field. Extraction retains complete citation text even when
-the title or author cannot be recognized. It also reads numbered paragraphs in
-dedicated **Notes**, **Endnotes** and **Footnotes** sections, preserving complete
-notes and chapter context for short references. Abbreviation legends, navigation
+the title or author cannot be recognized. It also reads numbered paragraphs,
+semantic footnotes and list items in dedicated **Notes**, **Endnotes** and
+**Footnotes** sections, including section titles styled as paragraphs. Spaced
+numbers (`1 .`) and bracketed numbers (`[1]`) are supported. Chapter headings
+styled as `h1`–`h6` paragraphs, explicit Chapter labels and numbered uppercase
+chapter labels preserve short-reference context. Navigation backlinks are removed
+from note text; list items are retained once rather than duplicating their nested
+paragraphs. **Suggested Further Reading** and **Suggestions for Further Reading**
+headings are also recognized. Abbreviation legends, navigation
 and indexes are excluded. It does not unlock encrypted content, read image-only
 notes, or guarantee every publisher's layout. A file without
 an extractable section reports that automatic extraction failed; this does not
@@ -105,6 +111,23 @@ If an earlier attempt missed a combined bibliography/reading-list section, choos
 the EPUB again and **Analyze bibliography** with the updated app. Review the new
 preview and use **Back up and save bibliography** to apply it. This update does
 not automatically replace previously saved personal bibliographies.
+
+### After the Calibre bibliography rescan
+
+The assisted November 26 rescan has already saved its reviewed imports. Open
+**Bibliographies** to inspect them, or reopen **Connections & citation stats**
+and **Discovery → Shared reading leads** to load the updated evidence. Enable
+**Include single-source references** to inspect references from just one source.
+Retained note/reference blocks can contain commentary, repeated citations,
+articles and unresolved short forms; their count is not a count of distinct books.
+
+The rescan preserved older source-backed entries where automatic extraction would
+omit them. Four additional layouts were imported with source-specific assistance;
+the app does not now understand every bibliographical essay, split section or
+publisher-specific notes layout automatically. Reimporting such a file through
+the ordinary preview can still yield fewer entries: compare the preview before
+replacing saved evidence. The rescan was a one-time activity, not a new automatic
+Calibre-wide import button. PDF extraction was not part of this EPUB pass.
 
 ## Import photos of bibliographies or chapter notes
 
