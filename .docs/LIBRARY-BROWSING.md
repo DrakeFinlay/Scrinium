@@ -78,6 +78,35 @@ To refine a subject later, open the book, edit its shelves, and save. The
 one-time operation created a verified full backup and retained a private
 per-book additions report outside Git in `.local/shelf-cleanup/`.
 
+## Reviewed duplicate cleanup
+
+The November 26, 2026 one-time cleanup combined 26 reviewed duplicate pairs.
+For 23 pairs, the Goodreads-linked record remained, with its title, status,
+rating, review, selected edition, ordering and reading history preserved. Three
+pairs without Goodreads links were merged only after the user approved the
+surviving records and physical-copy decisions. Editions, ownership, shelf/group
+memberships, plans and personal writing were carried into the retained record.
+
+Fourteen undated markers from duplicate records are retained as **Superseded by
+Goodreads import**, rather than counted as extra completed or partial readings.
+The original states remain in change history and the verified pre-cleanup
+backup. Bibliographies from four duplicate records were copied intact to their
+retained records. Original evidence files remain intact as well.
+
+Use **Refresh library** in My Books to reload the results. Search the retained
+title, open the book, and use **Book & editions** to inspect its editions and
+ownership. Its **Change history** includes events from both records. Close and
+reopen Statistics or Discovery if either was open before the cleanup.
+
+The Japanese reading goal the user wanted separate was retained. Different
+authors' similarly titled works, distinct volumes, and collections containing
+additional works also remain separate. The private per-pair report, decisions,
+source evidence, ID mapping and verification are in ignored
+`.local/duplicate-cleanup/`; the inventory is not in Git. This was a reviewed
+data cleanup, not an automatic merge rule or a change to the app's normal
+**Review duplicates** workflow. Future warnings still require checking identity,
+volume and collection scope before merging.
+
 ## Positions, dates, and Goodreads recovery
 
 Open a book and edit **Book & editions → To-read position** or **Date added to

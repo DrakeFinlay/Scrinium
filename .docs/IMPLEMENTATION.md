@@ -1243,6 +1243,51 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   `.local/shelf-cleanup/`; no personal inventory is committed. This is a one-time
   cleanup, not an automatic classifier or a claim of exhaustive subject tagging.
 
+## One-time Goodreads-priority duplicate cleanup (November 26, 2026)
+
+- Scanned the current 858-book library across all statuses/shelves using saved
+  ISBN/work identifiers, normalized and approximate titles, authors, edition
+  metadata and manually reviewed aliases. Consolidated 26 duplicate pairs into
+  832 records: retained the Goodreads record for 23 pairs and used explicitly
+  user-approved survivor/copy decisions for three pairs without Goodreads.
+  All 476 Goodreads record IDs and source references remain unchanged.
+- Preserved canonical Goodreads titles/authors, statuses, ratings, reviews,
+  selected editions, ordering and reading histories. Carried over alternate
+  editions, Calibre links, shelf/group memberships, plans and personal writing.
+  Fourteen undated markers from duplicates remain as Superseded rather than
+  additional completion/partial events; their original outcomes remain in the
+  backup and historical before-documents. Three approved physical-copy pairs
+  were consolidated to one owned copy each; the active reading and selected
+  purchase details were retained. Alternate edition identities remain available.
+- Created and validated a full pre-cleanup backup; rejected the initial stale
+  preview before saving, then inspected changes and refreshed the snapshot.
+  Applied the reviewed merges in one database transaction with an ID mapping
+  and repeat guard. Reassigned both records' change events to the survivor;
+  copied eight bibliography/source files from four duplicates to the retained
+  IDs without altering the originals. No bibliography destination collisions
+  occurred. Historical import/shelf audit mappings remain historical, with the
+  new consolidation mapping identifying their surviving IDs.
+- Verified every saved record against the prepared result. All 806 books outside
+  the pairs stayed unchanged; all 1,087 pre-existing evidence/cover files retained
+  their hashes, all 1,863 existing history rows retained their contents (apart
+  from the intended book-ID reassignment), and all 317 existing settings remained
+  unchanged. Database integrity check passed. Synthetic validation covered the
+  exact transaction, rollback on repeats, canonical priority, activity, notes,
+  shelves/plans, bibliography/history transfer and single-copy purchase handling.
+  All 311 executable regression checks passed. No app code or packaging changed;
+  no build/package update was needed.
+- Retained the user's separate Japanese reading goal, separate volumes,
+  different-author titles, and broader collections/omnibuses. The broad final
+  scan's 32 remaining candidates were reviewed as distinct works/volumes or
+  component-versus-collection cases. Poorly identified records can still hide
+  duplicates; this does not claim exhaustive identity resolution. The app's
+  ordinary merge workflow was not changed to apply this batch's stronger
+  Goodreads/history or physical-copy policies automatically.
+- Updated [library browsing](LIBRARY-BROWSING.md#reviewed-duplicate-cleanup) with
+  refresh, edition/history inspection and scope notes. Per-pair reports,
+  rationale, source evidence, snapshots and verification stay ignored in
+  `.local/duplicate-cleanup/`; no personal inventory entered Git.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
