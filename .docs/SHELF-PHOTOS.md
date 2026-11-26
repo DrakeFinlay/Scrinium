@@ -79,3 +79,38 @@ inventory, matching decisions, source hashes, import results and verification
 reports are retained in the ignored `.local/shelf-review/` workspace directory.
 The profile also records an import marker and source-to-book audit mapping to
 prevent an accidental repeated application. These private files are not in Git.
+
+## Reviewing the final November 26 batch
+
+The second reviewed photo batch contains **135 eligible titles**: 77 new works
+and 58 existing works. This includes a readable title on a lower background shelf.
+All 135 have an explicit owned physical-copy record and a physical edition
+selected by default. To find them, refresh **My Books**, clear the search, choose
+**All** statuses and all to-read groups, select **Final shelf photos 2026-11-26**,
+then choose **Show all books**.
+
+Japanese titles retain their original script and the photographed edition's
+Japanese language. The batch distinguishes prose novels, memoirs, poetry and
+criticism from manga and software. Art/photography books, reference books and a
+hymnal are eligible under the library's separate categories. New ordinary works
+start Unclassified; existing reading status, ratings, notes, history and previous
+editions remain intact. Photographing a physical game package does not make it
+a book. Six identified manga/graphic-novel volumes and four software/game
+packages were omitted, along with stationery/product packaging.
+
+At the user's explicit request, the Newtype magazine supplement and the
+Evangelion screenshot/dialogue film book were included as **Reference only**.
+This is a decision for these two items, not a change to the general comic
+exclusion. Three poorly identified items/groups remain in the private review
+report: a mostly hidden booklet, a music volume whose visible text is only section
+headings, and tucked thin books/papers without identifiable titles. They were not
+given invented library records.
+
+Private item-by-item classification, Japanese bibliographic sources, matching
+decisions, omitted items, backup details and saved-record verification are under
+ignored `.local/shelf-final/`. The normal profile records source hashes and an
+import audit mapping. Verified backups precede both the main import and the
+background-title supplement. Existing recorded purchase amounts and evidence
+files were preserved. Exact ISBNs, edition metadata, some contributors and a
+field guide's regional volume remain unverified; no prices or reading activity
+were inferred from the photos.

@@ -1138,6 +1138,45 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   remain unverified; one work with two visible spines still has one recorded copy
   pending edition/copy review.
 
+### Final multilingual shelf-photo inventory (November 26, 2026)
+
+- Visually reviewed ten more user-supplied photos and compared identified works
+  with the saved 827-book library. Imported 77 new works and reconciled 58 existing
+  works, including one readable lower-shelf title caught in the final review.
+  The library now has 904 books. All 135 batch works use Final shelf photos
+  2026-11-26 and have an explicit owned physical-copy record and physical default
+  edition. Existing editions and reading-history edition links remain intact.
+- Retained 22 Japanese titles in original script with Japanese edition language.
+  Checked Japanese bibliographic/publisher sources to distinguish prose novels,
+  memoirs, criticism, interviews, poetry and cookery references from comics and
+  software. Art/photography and music books remain eligible in separate categories.
+  New works comprise 42 Unclassified, 23 Reference only, 11 Photography / art and
+  one Music book. Existing user classifications and writing were preserved.
+- Omitted six identified manga/graphic-novel volumes and four packaged games,
+  along with stationery/product packaging. The user explicitly chose Reference
+  only for the two queried borderline items: a magazine supplement and a
+  screenshot/dialogue film book. Their inclusion is recorded as a batch-specific
+  decision. Three poorly identified items/groups remain in a private unresolved
+  report, without fabricated titles or library records.
+- Verified complete pre-import and pre-supplement backups and used transactional
+  saves with source-hash/book-ID audit mappings and repeat-import guards. Checked
+  every saved result, physical default/copy, old book/edition/reading fields and
+  unaffected records. Known current/lifetime purchase amounts stayed unchanged;
+  all 1,079 pre-existing non-database evidence/cover files retained their hashes.
+  Original source photo hashes also stayed unchanged. No reading activity or
+  purchase details were inferred.
+- Isolated synthetic validation covered Unicode/Japanese, special categories,
+  scope rejection, approved reference cases, explicit copies, physical default
+  editions, legacy purchase migration, field/history preservation, backup,
+  persistence and idempotency. All 291 executable regression checks passed.
+  No application code, packaging or launch behavior changed; no build/package
+  update was required. Private inventory, source citations, matching decisions,
+  omitted items, helper programs and verification reports stay ignored in
+  `.local/shelf-final/`. Updated the shelf-photo usage guide with review steps.
+- Some contributors, exact ISBNs/editions and one field guide's regional volume
+  remain unverified. The existing experimental OCR importer was not changed;
+  this was an authorized one-time AI-assisted operation.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
