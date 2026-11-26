@@ -1208,6 +1208,41 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   Actual extracted word counts, language-specific speed defaults, resale
   valuation and a full high-DPI/theme sweep remain outside this change.
 
+## One-time subject shelf cleanup (November 26, 2026)
+
+- Inspected the current 878-book library and reviewed all 372 non-excluded
+  Unclassified/To read records against existing subject-shelf examples. Applied
+  176 additive memberships across 150 works: 50 Unclassified and 100 To read.
+  The other 222 reviewed records received no changes. The user explicitly
+  approved two new shelves: politics-and-society (45 books) and education
+  (10 books). Existing subject additions: history 34, philosophy 29, biography
+  18, parenting 14, christian 13, buddhism 5, grammar-and-linguistics 4, music 3,
+  and photography 1. Counts overlap where a book fits several subjects.
+- Preserved every existing membership, including exact protected memberships
+  for favorites, university, college, partially-read and did-not-finish. Only
+  clearly explicit nonfiction philosophy was added; philosophical fiction and
+  borderline essays were left alone, per the user's clarification. No new
+  general fiction/literature shelf was created. Uncertain identities and books
+  without a fitting approved subject remain without a new subject membership.
+- Created and validated a complete pre-change backup before transactional saving.
+  Required the saved library to match the reviewed snapshot; retained the policy
+  and book-ID additions manifest atomically with the batch. Verified every saved
+  book: only intended shelf additions and update timestamps changed on targets,
+  all other book fields stayed intact, and all 728 unrelated records stayed
+  unchanged. All 1,079 existing non-database profile files retained their hashes.
+  Reapplying the same additions is idempotent, and a batch marker blocks repeats.
+- Isolated synthetic validation passed for persistence, preservation, scope,
+  protected/unapproved-shelf rejection, backup validation and idempotency. All
+  311 executable regression checks passed. No application code, packaging or
+  launch behavior changed, so no new build/package was necessary.
+- Updated [library browsing](LIBRARY-BROWSING.md#subject-shelves-and-the-one-time-cleanup)
+  with filtering steps and the distinction between subjects and reading status.
+  Statuses, To-read groups, order, reading history, ratings, ownership and writing
+  were preserved. Private snapshots, rationale, consulted publisher sources,
+  per-book additions/unchanged reports and verification remain ignored in
+  `.local/shelf-cleanup/`; no personal inventory is committed. This is a one-time
+  cleanup, not an automatic classifier or a claim of exhaustive subject tagging.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

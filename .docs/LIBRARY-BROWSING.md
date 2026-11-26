@@ -46,6 +46,38 @@ the same filters and result limit. **Display…** controls the cover layout and 
 View and filter choices last for the app session; a new session starts at To read
 and Table.
 
+## Subject shelves and the one-time cleanup
+
+A subject shelf is independent of reading status. A book can be **Unclassified**
+and still belong to **history**, for example. Adding a subject does not mark it
+To read, start a reading, or change its position. Several subject shelves may
+overlap on the same book.
+
+The authorized November 26, 2026 cleanup added subject memberships to selected
+Unclassified and To read books. It introduced **politics-and-society** for
+political institutions, public affairs and social criticism, and **education**
+for schooling and educational theory. It also used the established subject
+shelves. This was a one-time reviewed data operation; the app does not classify
+future additions automatically.
+
+To see the results, open **My Books**, clear the search, and select one of the
+new or existing subjects from **All shelves**. Choose **To read** for that
+reading list, **Unclassified** for books whose status is still unclassified,
+or **All** to see both. Use **Refresh library** if the view was already open.
+These are shelf names, not To-read groups.
+
+The cleanup preserved all existing memberships, including **favorites**,
+**university**, **college**, **partially-read**, and **did-not-finish**. It did
+not change reading statuses, history, ownership or personal writing. Philosophy
+additions used clearly explicit nonfiction philosophy; philosophical fiction
+and borderline essays were left without new philosophy memberships. Older
+memberships were retained even where they differ from this rule. Books without
+a clear fit remain without a new subject, which is an acceptable result.
+
+To refine a subject later, open the book, edit its shelves, and save. The
+one-time operation created a verified full backup and retained a private
+per-book additions report outside Git in `.local/shelf-cleanup/`.
+
 ## Positions, dates, and Goodreads recovery
 
 Open a book and edit **Book & editions → To-read position** or **Date added to
