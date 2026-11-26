@@ -4,17 +4,22 @@ public sealed record LocalCitedBook(Book Book, IReadOnlyList<CitationEvidence> E
 
 public static class BibliographyMatches
 {
+    // Edition/series branding is not part of a work's title. Keep meaningful
+    // parenthetical subtitles and volume numbers intact.
+    internal static string TitleKey(string title) => CitedRecommendations.TextKey(System.Text.RegularExpressions.Regex.Replace(title.Trim(),
+        @"\s*\((?:Penguin Classics|Oxford (?:World['’]s )?Classics|Modern Library Classics|Everyman['’]s Library)\)\s*$", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+
     public static Book[] Find(EpubCitation citation, IEnumerable<Book> library)
     {
         if (citation.Interpretation?.Excluded == true) return [];
-        var title = CitedRecommendations.TextKey(citation.Title);
-        var shortTitle = CitedRecommendations.TextKey(citation.Title.Split(':', 2)[0]);
+        var title = TitleKey(citation.Title);
+        var shortTitle = TitleKey(citation.Title.Split(':', 2)[0]);
         var surname = CitedRecommendations.Surname(citation.Author);
         if (shortTitle.Length < 2 || shortTitle.Length < 6 && surname.Length < 2) return [];
         return library.Where(book => !book.Excluded &&
-            (CitedRecommendations.TextKey(book.Title) == title || CitedRecommendations.TextKey(book.Title.Split(':', 2)[0]) == shortTitle ||
+            (TitleKey(book.Title) == title || TitleKey(book.Title.Split(':', 2)[0]) == shortTitle ||
                 shortTitle.Replace(" ", "").Length >= 8 && surname.Length > 1 &&
-                CitedRecommendations.TextKey(book.Title.Split(':', 2)[0]).Replace(" ", "") == shortTitle.Replace(" ", "")) &&
+                TitleKey(book.Title.Split(':', 2)[0]).Replace(" ", "") == shortTitle.Replace(" ", "")) &&
             (surname.Length == 0 || $" {CitedRecommendations.TextKey(book.Author)} ".Contains($" {surname} ", StringComparison.Ordinal))).ToArray();
     }
 
@@ -23,16 +28,14 @@ public static class BibliographyMatches
         var citations = CitationProcessing.ReadText(text, identities, evidenceSource).ToList();
         // OCR loses italics and may wrap a reference over several lines. Match known
         // titles only with author evidence inside the same bounded text block.
-        var separated = System.Text.RegularExpressions.Regex.Replace(text.Replace("\r", ""),
-            @"\n(?=[\p{L}’'\- ]{2,60},\s+[\p{L}])", "\n\n");
-        var blocks = separated.Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
+        var blocks = CitationProcessing.TextBlocks(text);
+        var known = library.Where(book => !book.Excluded).Select(book => (Book: book, Title: TitleKey(book.Title.Split(':', 2)[0]), Surname: CitedRecommendations.Surname(book.Author))).ToArray();
         foreach (var block in blocks)
         {
             var key = $" {CitedRecommendations.TextKey(block)} ";
-            foreach (var book in library.Where(book => !book.Excluded))
+            foreach (var item in known)
             {
-                var title = CitedRecommendations.TextKey(book.Title.Split(':', 2)[0]);
-                var surname = CitedRecommendations.Surname(book.Author);
+                var book = item.Book; var title = item.Title; var surname = item.Surname;
                 var position = key.IndexOf($" {title} ", StringComparison.Ordinal);
                 if (position < 0 && title.Replace(" ", "").Length >= 8 && surname.Length >= 2)
                 {

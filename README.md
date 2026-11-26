@@ -10,6 +10,12 @@ The offline tracker includes Calibre and Goodreads imports and optional online
 book lookup, statistics, recommendations, and offline bibliography OCR.
 Development uses synthetic fixtures. Cover Flow remains planned.
 
+**Bibliographies → Add Bibliography** interprets pasted title–author lists and
+supported notes, shows matching counts, and updates citation connections when
+saved. Linked EPUB imports automatically analyze bibliography and numbered Notes
+sections. Enable **Include single-source references** in the graph to inspect a
+new bibliography. See the [bibliography guide](.docs/BIBLIOGRAPHIES.md).
+
 **Statistics → Shame stats** shows owned unread books, remaining pages, recorded
 spending and estimated reading hours. Adjust the reading-speed slider or switch
 to physical copies only; both preferences save automatically. See

@@ -571,6 +571,17 @@ alongside candidate publication references and possible library matches. Retain
 the original photo, prepared area, crop coordinates, rotation/layout evidence and
 raw OCR geometry on save. All detection/recognition stays offline and cancellable.
 Warn about possible missing note numbers; never fill in missing evidence.
+Yearless title–author dash lists and compact numbered notes are interpreted by
+the app on save/read, with identified/local/unresolved feedback in the paste
+editor. Supported edition branding is ignored during work-title matching;
+ambiguous matches remain unresolved. Saved citation readers combine all source
+types and reload after editing. Connections default to the shared network, with
+an explicit single-source option for inspecting individual bibliographies.
+Dedicated EPUB Notes/Endnotes/Footnotes sections contribute complete numbered
+notes with chapter context, excluding abbreviation legends, navigation and
+indexes. Linked Calibre EPUBs start analysis when the import window opens;
+saving remains explicit. Stale Calibre paths can recover from the read-only
+catalog by UUID, and opening an EPUB prefers an installed Calibre viewer.
 Text-PDF extraction, scanned-PDF OCR, manual EPUB section selection, and
 accepted citation edges remain later work.
 

@@ -7,6 +7,33 @@ external works remain blue and unresolved library matches amber. Ownership
 does not affect these colors. Closing a book editor opened from the graph
 reloads the connections and their reading markers.
 
+## Paste a bibliography or notes
+
+Open **Bibliographies → Add Bibliography**, choose the source book, and paste
+the references. A numbered `Title — Author` or `Title – Author` list needs no
+publication year or italic formatting. Supported publication-style notes and
+Markdown bibliographies also work. After a short pause, the editor shows
+identified-reference, My Books match, and unresolved counts.
+
+Choose **Save bibliography and update connections**. The saved text is
+interpreted automatically whenever citations/connections are read; there is no
+separate per-reference acceptance step for clearly identified references.
+Original text stays intact. Edits to saved text replace its inferred links when
+the view reloads. The book editor's **Personal bibliography Markdown** field
+uses the same pipeline when you save the book. Saved citation readers combine
+pasted, EPUB and online evidence and refresh after returning from an edit.
+
+Matching ignores supported edition branding such as `(Penguin Classics)` and
+accent differences in names. Author evidence remains required when supplied;
+equally matching books stay ambiguous. Unsupported, malformed or incomplete
+passages stay available for review rather than silently creating work links.
+
+Open **Connections & citation stats** and enable **Include single-source
+references** to see a reference even when only this bibliography cites it.
+The default graph still emphasizes shared connections. **Reviewed original-text
+citations only** is a separate, stricter filter; newly pasted evidence has not
+yet received that attribution review.
+
 ## Import a bibliography from an EPUB
 
 1. Open **Bibliographies → Import bibliography from EPUB…**.
@@ -25,9 +52,18 @@ reloads the connections and their reading markers.
    bibliographies remain separate.
 
 The same import button is available in a saved book's **Bibliography** tab.
-If the book has a linked Calibre EPUB, its path is filled in automatically; you
-can choose a different file. Each import requires analysis and an explicit save.
+If the book has a linked Calibre EPUB, its path is filled in and analysis starts
+automatically when you open the import window; you can choose a different file.
+Each import still requires an explicit save.
 Closing the preview leaves the saved bibliography unchanged.
+
+Calibre file access and extraction are separate steps. **Book → Calibre → Open
+EPUB** uses an installed Calibre ebook viewer when available, with Windows'
+reader association as a fallback. A present file that cannot launch a reader now
+reports that distinction. If Calibre renamed a title/author folder, the app
+can resolve its current file by the saved Calibre UUID from `metadata.db`, read
+only, without importing or modifying Calibre metadata. A missing file still
+needs its library drive restored or the Calibre connection refreshed.
 
 Reimporting replaces only the current EPUB bibliography. Earlier saved citation
 text remains in Change history and the backup; retained source files stay in the
@@ -39,12 +75,16 @@ Extraction recognizes dedicated bibliography/reference headings, including
 Reading** headings (also Suggested/Further Reading), including headings split by
 line breaks. Publication/reprint years before an italicized title stay out of the
 author field. Extraction retains complete citation text even when
-the title or author cannot be recognized. It does not scan arbitrary endnotes,
-unlock encrypted content, or guarantee every publisher's layout. A file without
+the title or author cannot be recognized. It also reads numbered paragraphs in
+dedicated **Notes**, **Endnotes** and **Footnotes** sections, preserving complete
+notes and chapter context for short references. Abbreviation legends, navigation
+and indexes are excluded. It does not unlock encrypted content, read image-only
+notes, or guarantee every publisher's layout. A file without
 an extractable section reports that automatic extraction failed; this does not
 establish that the book has no bibliography. Existing saved data is preserved. The
 preview is read-only; use personal bibliography Markdown for manual corrections
-or unsupported layouts. Local matches are suggestions, not confirmed links.
+or unsupported layouts. Identified references create inferred connections;
+ambiguous identities still need review.
 Unusually large editions are rejected and oversized or malformed individual
 documents are reported as unreadable; check that count before saving.
 
@@ -154,9 +194,9 @@ independently of original-author attribution and leaves source text unchanged.
 
 Open **Bibliographies → Connections & citation stats**. This reads all saved EPUB,
 online, and pasted/scanned bibliographies locally. It includes cited works outside
-My Books. The graph is limited to works cited by at least two source books and
+My Books. By default the graph shows works cited by at least two source books and
 the source books that connect to them. Unrelated single-source leaf citations
-are hidden. A source cited only once can still appear as a bridge in a deeper
+are hidden; **Include single-source references** shows them. A source cited only once can still appear as a bridge in a deeper
 chain. Nothing is changed by opening or exploring the graph.
 
 An arrow means **source bibliography → listed work**. Incoming/outgoing details

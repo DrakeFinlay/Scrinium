@@ -135,5 +135,5 @@ public sealed class BibliographyGraph
             citations.Count(pair => pair.Value.Length > 0), textOnly);
     }
 
-    private static string Key(string title) => CitedRecommendations.TextKey(title).Replace(" ", "");
+    private static string Key(string title) => BibliographyMatches.TitleKey(title).Replace(" ", "");
 }

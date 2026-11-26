@@ -69,6 +69,31 @@ public static class EpubBibliographyReader
                 var context = section.Descendants().TakeWhile(element => element != heading).LastOrDefault(IsHeading)?.Value ?? "";
                 ReadSection(blocks.ToArray(), member.FullName, chapter, entries, introductoryNotes, CitationProvenance.Infer(heading.Value + " " + context));
             }
+            // Endnotes commonly contain the actual publication references rather
+            // than a separately headed bibliography. Chapter headings within the
+            // notes reset short-reference context, not the extraction itself.
+            foreach (var heading in document.Descendants().Where(IsNotesHeading))
+            {
+                var section = heading.Ancestors().FirstOrDefault(parent => parent.Name.LocalName is "section" or "body");
+                if (section == null) continue;
+                var group = "Notes";
+                foreach (var element in section.Descendants().SkipWhile(element => element != heading).Skip(1))
+                {
+                    if (IsNotesHeading(element) || IsBibliographyHeading(element)) break;
+                    if (IsNavigationOrTable(element)) continue;
+                    var text = Clean(element.Value); if (text.Length == 0) continue;
+                    if (IsHeading(element))
+                    {
+                        if (BackMatterHeadings.Contains(text.TrimEnd(':', '.'))) break;
+                        group = "Notes · " + text; continue;
+                    }
+                    if (element.Name.LocalName is not ("p" or "li") || element.Ancestors().Any(parent => parent.Name.LocalName == "li")) continue;
+                    // Preserve complete numbered notes, including non-book text;
+                    // do not turn the notes' abbreviation legend into citations.
+                    if (!Regex.IsMatch(text, @"^\d{1,5}(?:[.)]\s*|\s+)\p{L}")) continue;
+                    entries.Add(new(entries.Count + 1, group, text, "", "", member.FullName, (string?)element.Attribute("id"), CitationProvenance.Infer(group)));
+                }
+            }
         }
         if (entries.Count == 0)
             throw new InvalidDataException("No bibliography section could be extracted automatically from this EPUB. This does not establish that the book has no bibliography; its layout or section heading may be unsupported. Its notes can still be added as Markdown.");
@@ -141,6 +166,10 @@ public static class EpubBibliographyReader
             Clean(child.Value).Length > 0 && !IsContentsLink(href.Value));
 
     private static bool IsReferenceHeading(XElement element) => Clean(element.Value).Equals("References", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsNotesHeading(XElement element) => IsHeading(element) &&
+        new[] { "Notes", "Endnotes", "End notes", "Footnotes" }.Contains(HeadingText(element).TrimEnd(':', '.'), StringComparer.OrdinalIgnoreCase) &&
+        !IsNavigationOrTable(element);
 
     private static string HeadingText(XElement element) => Clean(string.Concat(element.DescendantNodes().Select(node => node is XText text ? text.Value : node is XElement { Name.LocalName: "br" } ? " " : "")));
     private static bool IsBibliographyLabel(string text) => BibliographyHeadings.Contains(text.TrimEnd(':', '.')) ||

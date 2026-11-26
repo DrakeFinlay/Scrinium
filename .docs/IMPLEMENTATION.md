@@ -1288,6 +1288,54 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   rationale, source evidence, snapshots and verification stay ignored in
   `.local/duplicate-cleanup/`; no personal inventory entered Git.
 
+## Bibliography paste, matching and linked notes repair (November 26, 2026)
+
+- Diagnosed the reported failures using saved evidence, without rewriting the
+  personal profile. The existing yearless title–author paste produced no
+  connectable references; edition branding prevented a local title match. The
+  linked Calibre EPUB was present and readable, but its dedicated Notes section
+  was unsupported. These were application pipeline gaps, not evidence of a file
+  permission failure. External reader launching failure was not reproduced.
+- Added numbered, yearless Title — Author / Title – Author interpretation,
+  including compact note prefixes and longer note numbers. Raw source text stays
+  intact. Bounded note blocks also prevent OCR/local suggestions from using an
+  entire pasted list as evidence. Supported edition branding is normalized in
+  both library matching and graph indexing; accents remain normalized, while
+  wrong authors, meaningful parenthetical differences and ambiguous records are
+  preserved as distinct/uncertain. No per-book identity overrides were used.
+- Paste editor now reports identified references, distinct local matches and
+  unresolved counts after typing. Save explicitly says it updates connections.
+  Saved readers combine pasted/EPUB/online evidence and reload after editing,
+  preserving the selected evidence where possible. Graph source-bibliography
+  edits reload connections. Added Include single-source references while
+  retaining the default shared-network view and separate attribution scope.
+- EPUB extraction now handles complete numbered notes in dedicated
+  Notes/Endnotes/Footnotes sections, chapter contexts and linked headings. It
+  excludes navigation, abbreviation legends and indexes. Structured notes pass
+  through the same reference/short-reference/Ibid processing as pasted text.
+  Linked EPUB import starts analysis automatically, retaining explicit backed-up
+  saving and source-hash/stale-preview protection.
+- Added read-only Calibre UUID lookup when a stored file path has moved. EPUB
+  opening prefers an installed Calibre ebook viewer; missing-reader errors are
+  distinguished from missing files. Original Calibre libraries are not changed.
+- Read-only real-example evaluation identified 337 of 338 supplied list entries,
+  uniquely matched the reported existing work, and extracted 857 numbered notes
+  from the linked EPUB. The already-pasted long notes yielded 532 connectable
+  references; unidentified/non-book prose remains preserved. These are inferred
+  references, not verified original-author attributions or an exhaustive audit.
+- All 324 checks passed, including 13 new end-to-end cases for paste/save/replace
+  graph behavior, edition/author/ambiguity safeguards, endnotes context and moved
+  Calibre paths with catalog byte preservation. Release build passed. Isolated
+  TEST PROFILE UI verification confirmed live 1-reference/1-match feedback,
+  saving, the resulting single-source graph edge, automatic linked-EPUB
+  analysis and backed-up saving. Local Windows package rebuilt.
+- Updated README, bibliography, citation-processing and design documentation. No personal
+  bibliography or Calibre source was manually repaired. Private diagnosis and
+  isolated fixtures remain ignored in `.local/bibliography-repair/`. Image-only
+  notes, arbitrary publisher layouts, unsupported citation styles and genuinely
+  ambiguous identities still require review; no background scan of every EPUB
+  on startup was introduced.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
