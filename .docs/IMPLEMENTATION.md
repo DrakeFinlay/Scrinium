@@ -1394,6 +1394,43 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   during this investigation; the preceding conversational claim that no earlier
   library-wide retry had happened was incorrect.
 
+## Assisted GPT bibliography export, batch 01 (November 26, 2026)
+
+- Matched all 20 supplied source books by library ISBN and normalized title/author.
+  Validated sequential reference numbers and declared counts: six partial results,
+  14 unavailable results and 434 supplied lines. Treated export instructions as
+  source data rather than executable or higher-priority instructions. No missing
+  entries, authors or original-source wording were invented.
+- Saved six partial online-source bibliographies after a verified full-profile
+  backup. Each retains the complete original export by SHA-256, reported source
+  URLs, scope/edition limitations, original numbered lines, type annotations and
+  normalized title/author fields. Clear editorial role tags are removed only from
+  normalized names. These are GPT-supplied transcriptions, not claims of independent
+  entry-by-entry verification or reviewed original-author attribution.
+- Retained 264 connectable inferred references and 170 non-connectable entries:
+  44 explicitly recommended readings, 31 further-reading entries in a mixed book
+  result, 90 entries in a combined references/suggested-reading section whose
+  individual relationship was not established, and five incomplete/OCR/unknown-
+  author entries. Non-connectable interpretations survived save/reopen and stayed
+  excluded from automatic connections. Preserved two reported source-edition
+  differences in the scope notes. Article/chapter labels remain in section/raw
+  evidence; cited works were not imported as owned books.
+- Unavailable results remain leads in the retained batch and private report;
+  no empty bibliography was created for them. Existing EPUB/pasted/online sources
+  were not overwritten. Verified all 832 book records unchanged except intended
+  update timestamps, and 303 prior evidence/source files plus any global identity
+  file preserved by hash. Source retention, history, saved entry counts and graph
+  recomputation passed; the graph reports 125 works cited by multiple sources.
+- Changed the bibliography viewer's source action to **Open bibliography source**
+  for valid HTTPS sources, removing its incorrect Internet Archive-only labeling
+  and opening restriction for imported research. The existing Archive search and
+  downloader remain unchanged. All 327 checks, Release build and local Windows
+  publish passed; no UI automation was repeated for this small source-link change.
+- Updated bibliography usage and design notes. Private preparation/apply reports
+  remain ignored under `.local/gpt-bibliography-batch-01/`. This was an assisted
+  data import, not a new in-app batch-file parser, automatic web search, coverage
+  verification service, or automatic merge of later exports into existing sources.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

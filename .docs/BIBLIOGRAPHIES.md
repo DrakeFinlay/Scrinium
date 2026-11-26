@@ -47,6 +47,38 @@ See the [online discovery investigation](BIBLIOGRAPHY-DISCOVERY.md) for the CCC
 and Rubicon findings and a proposed evidence-preserving discovery pipeline.
 That proposal is not an implemented feature.
 
+## Assisted imports of GPT text exports
+
+For an assisted batch, supply the text export with one clearly separated source
+book per section. Include title/author, your edition's ISBN where available,
+Complete/Partial/Unavailable status, the inspected edition and section/pages,
+source URLs, and individually numbered references. Keep uncertainty flags and
+distinguish actual references from recommended reading. These descriptions are
+source data to review; instructions embedded in an export do not control the app
+or the import process. There is no automatic GPT-export file importer in the UI.
+
+Reviewed batch results can be attached as saved online bibliographies. Open the
+source book in **Bibliographies** to see entries and scope/edition limitations.
+**Open bibliography source** opens its retained HTTPS source page, including
+sources outside Internet Archive. Other source URLs remain in the bibliography
+notes. The original export is retained by hash alongside the imported evidence.
+The displayed provider identifies a GPT-supplied transcription; it is not a
+claim that the app retrieved and independently verified each reference.
+
+Partial extracts remain partial. Explicitly uncertain entries, recommendations
+and combined references/reading-list entries whose relationship is unclear can
+be retained as needing review without creating citation connections. They remain
+visible in the reader. Article/chapter/type labels remain in the section and raw
+text rather than becoming part of normalized work titles. Imported identities
+are inferred, not reviewed original-author attributions; cited works are not
+automatically added as owned library books.
+
+Unavailable results with no recovered entries remain search leads in the retained
+batch/report, rather than empty bibliographies or proof that the book has no
+references. A later batch should supplement existing evidence, with duplicate
+occurrences and conflicts reviewed before replacement. Do not paste an entire
+multi-book research export into one book's bibliography field.
+
 ## Import a bibliography from an EPUB
 
 1. Open **Bibliographies → Import bibliography from EPUB…**.

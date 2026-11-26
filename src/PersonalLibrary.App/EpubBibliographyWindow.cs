@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Windows;
@@ -36,8 +37,10 @@ internal sealed class EpubBibliographyWindow : Window
         var actions = new WrapPanel();
         header.Children.Add(actions);
         var onlineSource = bibliography.OnlineSource;
-        if (onlineSource != null && Uri.TryCreate(onlineSource.ItemUrl, UriKind.Absolute, out var sourcePage))
-            actions.Children.Add(Ui.Button("Open Internet Archive edition", () => PublicBibliographyWindow.OpenArchivePage(sourcePage)));
+        if (onlineSource != null && Uri.TryCreate(onlineSource.ItemUrl, UriKind.Absolute, out var sourcePage) &&
+            sourcePage.Scheme == Uri.UriSchemeHttps && sourcePage.UserInfo.Length == 0 && sourcePage.IsDefaultPort)
+            actions.Children.Add(Ui.Button("Open bibliography source", () =>
+                Process.Start(new ProcessStartInfo(sourcePage.AbsoluteUri) { UseShellExecute = true })));
         if (showAlternate)
         {
             var alternate = onlineSource == null ? store.ReadOnlineBibliography(book.Id) : store.ReadEpubBibliography(book.Id);

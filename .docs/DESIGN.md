@@ -593,6 +593,14 @@ Archive's public editions. Preview an identifiable bibliography from the
 chosen EPUB or public scan text, then save it with the edition link and source
 hash. Preserve local EPUB citations and editable Markdown alongside it.
 
+Assisted imports of supplied research exports can reuse the saved online-source
+reader, preserving the original export by hash, URLs, partial coverage and edition
+limitations. Recommended reading, mixed lists with unknown citation relationships
+and explicitly uncertain identities can retain non-connectable interpretations.
+Unavailable searches do not become empty bibliographies. The reader's source
+button opens the supplied HTTPS source page rather than assuming Internet Archive;
+this does not add general web discovery or a GPT-export file importer to the app.
+
 External incoming discovery may use OpenAlex/OpenCitations/Crossref after measuring
 coverage. An empty result means no known indexed result, not no citations. A
 citation is a relationship, not evidence of endorsement. A local interactive
