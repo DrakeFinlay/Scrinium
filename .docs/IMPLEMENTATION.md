@@ -1336,6 +1336,24 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   ambiguous identities still require review; no background scan of every EPUB
   on startup was introduced.
 
+## Online bibliography discovery investigation (November 26, 2026)
+
+- Audited the online lookup, retrieval, citation and matching paths. Discovery is
+  Internet Archive-only, followed by public EPUB/scan-text retrieval; Open Library
+  and Google Books metadata are separate. No model client, API-key/model setup or
+  general search integration exists in the executable.
+- Live read-only title/author searches returned zero Rubicon editions and one
+  CCC modifications document, not a verified full edition. Web research verified
+  a primary CCC citation on the Vatican site and an indexed USCCB citation-index
+  lead. A complete Rubicon bibliography was not verified; publisher/catalog leads
+  cannot substitute for reference text.
+- Recorded source links, gaps, provider options, evidence/coverage rules and a
+  staged implementation proposal in [BIBLIOGRAPHY-DISCOVERY.md](BIBLIOGRAPHY-DISCOVERY.md).
+  Updated the user guide with the current online limits. No application behavior,
+  personal data, credentials or paid-service configuration changed. Build/check
+  scripts were not rerun for this documentation-only investigation; validation
+  comprised code inspection, the live existing-lookup harness and source checks.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

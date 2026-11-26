@@ -34,6 +34,19 @@ The default graph still emphasizes shared connections. **Reviewed original-text
 citations only** is a separate, stricter filter; newly pasted evidence has not
 yet received that attribution review.
 
+## Current online lookup limits
+
+The online bibliography window searches **Internet Archive only**. It can read
+public EPUB and scan-text downloads there; it does not search the wider web or
+use an AI service. No result means that this lookup did not find a usable edition,
+not that the book has no bibliography. Publisher HTML, online citation indexes
+and previews can therefore be accessible in a browser yet unavailable to this
+feature. For now, paste their reference text or import a local EPUB/photo.
+
+See the [online discovery investigation](BIBLIOGRAPHY-DISCOVERY.md) for the CCC
+and Rubicon findings and a proposed evidence-preserving discovery pipeline.
+That proposal is not an implemented feature.
+
 ## Import a bibliography from an EPUB
 
 1. Open **Bibliographies → Import bibliography from EPUB…**.
