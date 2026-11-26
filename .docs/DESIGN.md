@@ -288,6 +288,19 @@ follow in a later release.
 6. Estimated height of the completed-book stack, with a simple visual and readable
    units such as centimeters, meters, or kilometers according to the total.
 
+### Owned unread backlog (Shame stats)
+
+Statistics shows owned unread works, remaining pages, recorded spending with
+separate MSRP, and estimated reading hours. All owned formats is the default;
+physical-only scope is also available. Sold copies, loans, completed works
+(including rereads), reference/music/art collections and excluded records do
+not contribute. Reading effort counts a work once; costs count held copies.
+Started/partial/DNF progress reduces remaining pages proportionally using its
+reading edition; To read begins a fresh full-length plan. Missing metadata and
+edition fallbacks are disclosed. Hours use 250 estimated words/page and a saved
+50–600 wpm slider, defaulting to the 238 wpm adult English nonfiction benchmark.
+See [Shame stats](SHAME-STATS.md) for usage, the source and calculation details.
+
 ### Library purchases
 
 Each saved edition can record an MSRP, a price paid, a vendor, and whether it

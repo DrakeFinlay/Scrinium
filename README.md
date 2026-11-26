@@ -10,6 +10,11 @@ The offline tracker includes Calibre and Goodreads imports and optional online
 book lookup, statistics, recommendations, and offline bibliography OCR.
 Development uses synthetic fixtures. Cover Flow remains planned.
 
+**Statistics → Shame stats** shows owned unread books, remaining pages, recorded
+spending and estimated reading hours. Adjust the reading-speed slider or switch
+to physical copies only; both preferences save automatically. See
+[how shame stats are calculated](.docs/SHAME-STATS.md), including missing-data coverage.
+
 **Import shelf photos…** is an experimental offline OCR tool with editable text
 and a reviewed find/add workflow for each book. Full shelf photos with decorated
 or light-on-dark spines can produce unusable results. See the

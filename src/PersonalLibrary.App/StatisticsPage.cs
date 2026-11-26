@@ -28,6 +28,7 @@ internal sealed class StatisticsPage : ScrollViewer
         body.SetBinding(WidthProperty, new Binding(nameof(ViewportWidth)) { Source = this });
         Content = body;
         body.Children.Add(Ui.Heading("Statistics"));
+        body.Children.Add(new ShameStatistics(store, books));
 
         var lifetime = new StackPanel();
         lifetime.Children.Add(Ui.Heading("Lifetime pages read", 20));

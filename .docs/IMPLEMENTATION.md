@@ -1177,6 +1177,37 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   remain unverified. The existing experimental OCR importer was not changed;
   this was an authorized one-time AI-assisted operation.
 
+## Owned unread backlog / Shame stats (November 26, 2026)
+
+- Added four cards at the top of Statistics: owned unread works, remaining
+  pages, recorded spending in CAD (with separate MSRP), and estimated reading
+  hours. Scope switches between all owned formats and physical copies only;
+  sold copies, loans, completed works/rereads, reference/music/art collections
+  and excluded records do not contribute. Works count once, while money counts
+  held copies/editions. Gifts contribute no spending.
+- Remaining pages subtract latest recorded current/partial/DNF progress using
+  the reading edition's fraction. Owned-edition fallbacks, missing pages,
+  unconvertible progress, missing amounts and pending currency conversion have
+  explicit coverage counts. Unowned editions never provide fallback page counts.
+  All-unknown page/time data remains unknown; an empty backlog is zero.
+- Added an immediate 50–600 wpm slider with a 238 wpm default and reset button.
+  Speed and ownership scope save per profile. The rough hours calculation
+  explicitly assumes 250 words/page; the English reading-rate source and
+  language/layout/audiobook limitations are documented in the new usage guide.
+  Foreign money uses the existing dated cached Bank of Canada rates; reopening
+  Statistics after refreshing rates updates the cards.
+- All 311 executable checks passed, including 20 new backlog cases covering
+  ownership, multiple copies, scope, categories, progress, edition fallbacks,
+  missing metadata, foreign money, speed scaling and saved preferences.
+  Release build passed with no warnings/errors; local self-contained Windows
+  package rebuilt. Computer-use verification in `.local/shame-ui/` confirmed
+  the TEST PROFILE banner, four-book/640-page/CAD33 totals, physical-only
+  three-book/540-page/CAD30 totals, live inverse speed scaling and preference
+  restoration after leaving/reopening Statistics. No personal records changed.
+- Updated README, approved design, and [Shame stats usage](SHAME-STATS.md).
+  Actual extracted word counts, language-specific speed defaults, resale
+  valuation and a full high-DPI/theme sweep remain outside this change.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
