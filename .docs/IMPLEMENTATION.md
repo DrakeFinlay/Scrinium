@@ -1058,6 +1058,29 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   visually verified purple completed and rereading nodes beside green unread
   nodes and a blue external node. Updated the bibliography usage guide.
 
+### Shelf-photo book import (November 26, 2026)
+
+- Added Import shelf photos beside Add a book. Multiple photos run through the
+  existing offline Windows OCR at all four reading orientations after EXIF
+  correction. Editable result tabs retain every orientation, with cancellation,
+  completed-result retention and per-file/orientation failures. Original photos
+  are unchanged; temporary prepared images are cleaned after the batch.
+- Select recognized text into title/author fields, correct it, then use the normal
+  local/catalog/optional online lookup and book editor. Existing books can be
+  opened without changing their ownership/history; new entries default to Physical.
+  Each book requires an explicit save and closing refreshes the library.
+- All 291 executable checks and the Release build passed, with zero build
+  warnings/errors. An isolated TEST PROFILE verified a synthetic two-title image,
+  four result tabs, reviewed title/author transfer into lookup, offline manual
+  entry, saving and the new title appearing in the refreshed library. The local
+  self-contained Windows package was rebuilt successfully with both changes.
+- Added [SHELF-PHOTOS.md](SHELF-PHOTOS.md); updated README and design. This is a
+  reviewed OCR-assisted importer: automatic spine segmentation, title/author
+  pairing and bulk adding are not implemented. Wide shelves, mixed or decorative
+  type, blur and glare can need cropped close-ups or manual correction. Recognition
+  quality on real shelf photos has not been measured. Unsaved OCR is session-only;
+  photos are not retained in the profile. No personal books were imported for tests.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

@@ -10,6 +10,11 @@ The offline tracker includes Calibre and Goodreads imports and optional online
 book lookup, statistics, recommendations, and offline bibliography OCR.
 Development uses synthetic fixtures. Cover Flow remains planned.
 
+**Import shelf photos…** scans book spines offline, with editable OCR results
+and a reviewed find/add workflow for each book. See the
+[shelf photo guide](.docs/SHELF-PHOTOS.md). Read books appear purple with a
+**Read** badge in bibliography connection graphs.
+
 Stack: C#/.NET 10, WPF, and SQLite, consistent with the neighboring projects.
 Personal profiles, downloads, models, backups, and build output stay outside Git.
 

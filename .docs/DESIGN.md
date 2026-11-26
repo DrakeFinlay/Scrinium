@@ -387,6 +387,14 @@ totals. Cumulative books/pages-over-time charts are outside initial scope.
 
 ## 7. Adding books and importing sources
 
+Shelf photos use offline Windows OCR in all four reading orientations, with
+editable result tabs. The reader selects and corrects a title/author, searches
+existing books/catalogs, then explicitly saves each book through the normal
+editor. New entries default to physical ownership; existing records preserve
+their ownership/history. Automatic spine segmentation and bulk identity inference
+remain follow-ups. Photos are not copied into the profile and unsaved OCR is
+session-only. See [SHELF-PHOTOS.md](SHELF-PHOTOS.md).
+
 ### Manual entry and online search
 
 Search title, author, or ISBN locally first and offer online results when available.

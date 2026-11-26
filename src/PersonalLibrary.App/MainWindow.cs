@@ -48,6 +48,12 @@ public sealed partial class MainWindow : Window
         }
         var header = new DockPanel { Margin = new Thickness(0, 10, 0, 16) };
         var add = Ui.Button("+ Add a book", AddBook, true); DockPanel.SetDock(add, Dock.Right); header.Children.Add(add);
+        var shelfPhotos = Ui.Button("Import shelf photos…", () =>
+        {
+            new ShelfPhotoImportWindow(store) { Owner = this }.ShowDialog();
+            libraryPage = null; RefreshPage();
+        });
+        DockPanel.SetDock(shelfPhotos, Dock.Right); header.Children.Add(shelfPhotos);
         header.Children.Add(Ui.Heading("personal library", 31)); DockPanel.SetDock(header, Dock.Top); root.Children.Add(header);
         var nav = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 18) };
         foreach (var name in new[] { "Home", "My Books", "Recommendations", "Discovery", "Bibliographies", "Statistics", "Goals", "Settings" })
