@@ -10,8 +10,9 @@ The offline tracker includes Calibre and Goodreads imports and optional online
 book lookup, statistics, recommendations, and offline bibliography OCR.
 Development uses synthetic fixtures. Cover Flow remains planned.
 
-**Import shelf photos…** scans book spines offline, with editable OCR results
-and a reviewed find/add workflow for each book. See the
+**Import shelf photos…** is an experimental offline OCR tool with editable text
+and a reviewed find/add workflow for each book. Full shelf photos with decorated
+or light-on-dark spines can produce unusable results. See the
 [shelf photo guide](.docs/SHELF-PHOTOS.md). Read books appear purple with a
 **Read** badge in bibliography connection graphs.
 

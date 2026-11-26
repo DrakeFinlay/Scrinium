@@ -1,5 +1,13 @@
 # Add books from shelf photos
 
+The current importer is experimental. Evaluation of actual shelf photos on
+November 26, 2026 found that whole-photo recognition missed most titles, including
+readable decorated and light-on-dark spines. Disabling the page-oriented contrast
+processing and cropping improved a few results but did not produce a usable
+automatic inventory. Four orientation tabs do not reliably identify individual
+books. This limitation is still unresolved; the one-time reviewed import described
+below does not change the app's OCR behavior.
+
 Select **Import shelf photos…** beside **+ Add a book** at the top of the app.
 Choose one or more JPG, PNG, BMP, or TIFF photos. Scanning starts immediately
 and runs offline with your installed Windows OCR language.
@@ -37,3 +45,34 @@ open. Original photos are read without modification and are not copied into the
 profile. Save the photos separately if you want to keep them. Temporary prepared
 images are removed after scanning when possible. Saved books use the ordinary
 book storage, history, and backup workflow; no OCR model is downloaded.
+
+## Reviewing the November 26 shelf inventory
+
+The authorized one-time AI-assisted import added 68 new works and recorded a
+separate physical edition for 28 existing works. Four other works were already
+marked physical. All 100 identified works have the **Shelf photos 2026-11-26**
+shelf. To inspect them:
+
+1. Open **My Books** and choose **Refresh library** if it was already open.
+2. Clear the search, choose **All** reading statuses and all to-read groups,
+   and select **Shelf photos 2026-11-26** in the shelf menu.
+3. Choose **Show all books** to see all 100 titles.
+4. Open any new book to check its author and metadata and choose its reading
+   status. New works start **Unclassified**, with physical ownership recorded.
+   Existing reading status, history, ratings, reviews and notes were preserved.
+5. In an existing book's **Book & editions** tab, select the newly recorded
+   physical edition to complete its details. Its label says **physical edition
+   unverified**; the previously selected edition remains selected until changed.
+
+Titles and available authors were read visually from the photos. Some author
+names remain partial or unknown. ISBNs, publication dates, prices, covers and
+reading activity were not inferred. Overlapping photo content was deduplicated;
+two visible copies of one title were represented once, without inventing an
+edition or copy count. Unreadable/mostly hidden books and an identifiable graphic
+novel outside the project's scope were omitted. The original photos are unchanged.
+
+A complete verified profile backup was made before saving. Private per-title
+inventory, matching decisions, source hashes, import results and verification
+reports are retained in the ignored `.local/shelf-review/` workspace directory.
+The profile also records an import marker and source-to-book audit mapping to
+prevent an accidental repeated application. These private files are not in Git.

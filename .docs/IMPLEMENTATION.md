@@ -1081,6 +1081,39 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   quality on real shelf photos has not been measured. Unsaved OCR is session-only;
   photos are not retained in the profile. No personal books were imported for tests.
 
+### Shelf-photo evaluation and one-time inventory import (November 26, 2026)
+
+- Examined five user-supplied real shelf photos. The whole-scene Windows OCR
+  pipeline missed most visually readable titles. Sample comparisons in both
+  rotation directions, with/without page contrast and with cropping, recovered
+  only fragments. No reliable importer improvement is claimed. README and the
+  shelf guide now explicitly describe the experimental tool's observed failure.
+- Used the user's authorized one-time AI-assisted fallback: visually transcribed
+  100 identifiable works, deduplicated overlapping views and reviewed each match
+  against the 759-book library. Added 68 new Unclassified works with physical
+  ownership, separate unverified physical editions for 28 existing works, and an
+  inventory shelf for four already-physical works. All 100 use Shelf photos
+  2026-11-26. The saved library now contains 827 books.
+- Verified a full pre-import backup before the transactional save. Checked every
+  existing book for preservation of personal fields, reading history, old editions
+  and selected edition; only the inventory shelf, intended appended physical
+  editions and change timestamps differ. Verified all 1,079 existing non-database
+  profile evidence/cover files retained their hashes. No original photo changed.
+  A source-hash/book-ID audit mapping and repeat-import guard were saved atomically.
+- Isolated validation exercised all 100 planned results with separate test-profile
+  storage, existing-field preservation, physical ownership, backup validation and
+  repeated saving without duplication. All 291 executable regression checks passed.
+  No application code, packaging or launch behavior changed, so no build/package
+  update was needed. Private manifests, helper programs and per-title results
+  remain ignored in `.local/shelf-review/`; no personal inventory entered Git.
+- Some author names remain partial or unknown. Exact editions, ISBNs, publication
+  dates, covers, prices and reading status were not invented. Unreadable/mostly
+  hidden books and a graphic novel outside scope were omitted. Two visible copies
+  of one work do not establish verified edition/copy records. This completes the
+  one-time import; reliable spine detection/recognition and bulk review still need
+  a larger importer redesign. The shelf guide documents how to find and review
+  the imported books and complete their metadata.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
