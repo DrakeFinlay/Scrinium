@@ -1114,6 +1114,30 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   a larger importer redesign. The shelf guide documents how to find and review
   the imported books and complete their metadata.
 
+### Explicit physical copies and default editions (November 26, 2026)
+
+- Audited the 100 shelf-photo inventory IDs directly in the saved database.
+  All had an edition-level Physical holding, but none had an explicit physical
+  copy record and 28 still defaulted to the older nonphysical edition. The earlier
+  ownership check did not verify the book editor's default edition or copy records.
+- Following the user's correction request, recorded one explicit owned physical
+  copy for each inventory work and selected its physical edition by default.
+  Changed 28 default edition IDs. Preserved old ebook editions and all reading
+  history edition links. Migrated existing edition-level purchase information
+  into its physical copy where applicable, preserving recorded spending/retail
+  amounts without duplicating purchases. Unknown purchase details stay unknown.
+- Created and verified a complete pre-correction backup. Verified persisted
+  results for all 100 IDs, exact preservation of all 727 unrelated books, and
+  only the planned copy/purchase migration, default-edition and timestamp changes
+  on the inventory books. Reapplying the correction makes no further changes.
+  Isolated synthetic checks covered persistence, history/notes preservation,
+  legacy purchase migration, unchanged recorded purchase totals, backup validation
+  and idempotency. Private audits and reports remain in `.local/shelf-review/`.
+- Updated the shelf-photo guide's review steps. No application code or packaging
+  changed, so no new build or package was required. Exact photographed editions
+  remain unverified; one work with two visible spines still has one recorded copy
+  pending edition/copy review.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

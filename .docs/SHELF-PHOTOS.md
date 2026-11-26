@@ -60,16 +60,19 @@ shelf. To inspect them:
 4. Open any new book to check its author and metadata and choose its reading
    status. New works start **Unclassified**, with physical ownership recorded.
    Existing reading status, history, ratings, reviews and notes were preserved.
-5. In an existing book's **Book & editions** tab, select the newly recorded
-   physical edition to complete its details. Its label says **physical edition
-   unverified**; the previously selected edition remains selected until changed.
+5. Open **Book & editions** to inspect physical ownership and complete edition
+   details. Following the ownership correction, all 100 inventory books default
+   to a physical edition with an explicit owned **Physical copy 1** record.
+   Newly observed editions still say **physical edition unverified**. Older ebook
+   editions and the edition links in reading history remain available.
 
 Titles and available authors were read visually from the photos. Some author
 names remain partial or unknown. ISBNs, publication dates, prices, covers and
 reading activity were not inferred. Overlapping photo content was deduplicated;
-two visible copies of one title were represented once, without inventing an
-edition or copy count. Unreadable/mostly hidden books and an identifiable graphic
-novel outside the project's scope were omitted. The original photos are unchanged.
+two visible copies of one title were represented as one work with one confirmed
+owned copy; a second copy/edition remains unverified. Unreadable/mostly hidden
+books and an identifiable graphic novel outside the project's scope were omitted.
+The original photos are unchanged.
 
 A complete verified profile backup was made before saving. Private per-title
 inventory, matching decisions, source hashes, import results and verification
