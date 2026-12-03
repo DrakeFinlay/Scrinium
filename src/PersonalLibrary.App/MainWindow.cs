@@ -148,9 +148,8 @@ public sealed partial class MainWindow : Window
         homeReadingScroll = Ui.Scroll(reading);
         homeReadingScroll.ScrollToVerticalOffset(offset);
         columns.Children.Add(homeReadingScroll);
-        var sidebar = new StackPanel();
-        AddShortList(sidebar, "Recently changed books", ReadingGoals.RecentlyChanged(books));
-        var scroll = Ui.Scroll(sidebar); Grid.SetColumn(scroll, 1); columns.Children.Add(scroll); return columns;
+        var sidebar = RecentBooks();
+        Grid.SetColumn(sidebar, 1); columns.Children.Add(sidebar); return columns;
     }
 
     private void AddReadingSection(Panel reading, string? title, List<Book> items, IReadOnlyList<ReadingSection> sections)
@@ -205,10 +204,13 @@ public sealed partial class MainWindow : Window
         return button;
     }
 
-    private void AddShortList(Panel parent, string title, IEnumerable<Book> source)
+    private UIElement RecentBooks()
     {
-        var panel = new StackPanel(); panel.Children.Add(Ui.Heading(title, 21)); var items = source.ToList();
-        if (items.Count == 0) panel.Children.Add(Ui.Text("No books here yet.", 13, "MutedBrush"));
+        var panel = new DockPanel();
+        var heading = Ui.Heading("Recently changed books", 21);
+        DockPanel.SetDock(heading, Dock.Top); panel.Children.Add(heading);
+        var list = new StackPanel(); var items = ReadingGoals.RecentlyChanged(books).ToList();
+        if (items.Count == 0) list.Children.Add(Ui.Text("No books here yet.", 13, "MutedBrush"));
         foreach (var book in items)
         {
             var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
@@ -232,9 +234,10 @@ public sealed partial class MainWindow : Window
             summary.Children.Add(labels);
             button.Content = summary;
             row.Children.Add(button);
-            panel.Children.Add(row);
+            list.Children.Add(row);
         }
-        parent.Children.Add(Ui.Card(panel));
+        panel.Children.Add(Ui.Scroll(list));
+        return Ui.Card(panel);
     }
 
     private void Move(Book book, List<Book> items, int offset)

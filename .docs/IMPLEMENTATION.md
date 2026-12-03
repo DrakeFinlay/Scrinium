@@ -1465,6 +1465,34 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   Reported reference identities and completeness were not independently verified
   against every underlying publication; ambiguity and coverage limits remain visible.
 
+## New-book To-read order and Home sidebar height (December 2, 2026)
+
+- New eligible To read books saved through the book editor receive the highest
+  current non-excluded To read position plus one when the field is blank, starting
+  at 1 for an empty numbered list. The assigned position is local and the editor
+  updates its field after saving. Explicit numbers, existing unknown values and
+  source-managed import behavior remain preserved; other books are not renumbered.
+  Assignment and save share the store lock, and exhausting the integer range gives
+  a clear error without creating a partial book.
+- Home's Recently changed books card now fills its available column height. The
+  heading stays fixed above an internal scroll viewer; the ten most recent books
+  and their ordering are preserved. Reading cards retain independent scrolling.
+- All 333 executable checks passed, including six new checks for first/sequential
+  appends, gaps, ignored Read/excluded positions, explicit/existing positions,
+  non-To-read additions and overflow rejection. Release build and local Windows
+  publish passed. A test-only variable naming conflict in the initial check build
+  was corrected before the successful run.
+- Isolated TEST PROFILE UI verification added a book with a blank position through
+  the normal manual add workflow and confirmed positions 1, 7, 8 in My Books;
+  reopening the isolated store after closing the app confirmed position 8/local.
+  Visually checked the full-height sidebar at restored and maximized sizes, and
+  scrolled its contents while its heading and the reading column stayed in place.
+  Synthetic data and build logs remain ignored under `.local/dec02-ui/` and
+  `.local/dec02-*.log`; the normal personal profile was not used for verification.
+- Updated README, library browsing usage and design documentation. Existing
+  unknown ranks are not backfilled automatically; they remain last under the
+  established unknown-position sorting rule.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

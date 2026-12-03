@@ -68,6 +68,8 @@ persists across rereads. Removing a section returns its books to Other books.
 The sidebar shows **Recently changed books**: the ten most recently saved books
 across reading statuses, excluding out-of-scope records. Reading updates, edits,
 imports, and batch saves count as changes. Cards open the book editor.
+The sidebar card stretches to the available height; its heading stays fixed
+above an independently scrolling recent-book list.
 Currently-reading books retain manual order. The Read next interface is retired.
 
 ### Discovery
@@ -121,7 +123,11 @@ The table defaults to numeric To-read position ascending, with a reversible
 direction control. Unknown positions sort last in both directions. Position,
 Date added, Title, and Author headers are sortable. Date added is an optional
 library-addition date independent of the last-change timestamp and shelf changes.
-Both fields are editable. Local corrections survive future imports. Goodreads
+Both fields are editable. Local corrections survive future imports.
+Editor-added new To read books with no entered position receive the highest
+current eligible To read position plus one (or 1 for an empty numbered list),
+stored as a local choice. Explicit positions and existing unknown/imported ranks
+are preserved; automatic append does not renumber other books. Goodreads
 supplies the canonical to-read shelf's position and its Date Added field;
 unrelated shelf positions are not global priority ranks. Recovery from saved
 source fields fills missing values only after a verified backup and records the

@@ -5,6 +5,35 @@ internal static class GoodreadsOrderChecks
 {
     public static void Run(string workspace, Action<bool, string> check, Action<Action, string> reject)
     {
+        using (var editorStore = new LibraryStore(Path.Combine(workspace, "editor-to-read-order")))
+        {
+            var first = new Book { Title = "First new book" }; editorStore.SaveFromEditor(first);
+            check(first is { ToReadPosition: 1, ToReadPositionIsLocal: true } && editorStore.FindBook(first.Id)!.ToReadPosition == 1,
+                "An editor-added To-read book with blank order starts an empty list at one and persists a local position");
+            var last = new Book { Title = "Existing last numbered book", ToReadPosition = 8 };
+            var read = new Book { Title = "Read book with old order", ToReadPosition = 500 };
+            ReadingRules.Start(read, null); ReadingRules.Finish(read, null, ReadingOutcome.Completed);
+            var excluded = new Book { Title = "Excluded high position", ToReadPosition = 900, Excluded = true };
+            var legacyUnknown = new Book { Title = "Legacy unknown order" };
+            editorStore.SaveBatch([last, read, excluded, legacyUnknown]);
+            var next = new Book { Title = "Next new book" }; editorStore.SaveFromEditor(next);
+            var following = new Book { Title = "Following new book" }; editorStore.SaveFromEditor(following);
+            check(next.ToReadPosition == 9 && following.ToReadPosition == 10 && editorStore.FindBook(last.Id)!.ToReadPosition == 8,
+                "Consecutive editor additions append after the highest eligible To-read position, preserving gaps and ignoring Read/excluded positions");
+            var explicitOrder = new Book { Title = "Explicit manual position", ToReadPosition = 3 }; editorStore.SaveFromEditor(explicitOrder);
+            next.Title = "Edited appended book"; editorStore.SaveFromEditor(next);
+            legacyUnknown.Title = "Edited legacy unknown book"; editorStore.SaveFromEditor(legacyUnknown);
+            check(explicitOrder.ToReadPosition == 3 && next.ToReadPosition == 9 && legacyUnknown.ToReadPosition == null,
+                "Editor saves preserve explicit positions, previously appended positions and existing unknown orders");
+            var nonToRead = new Book { Title = "New reference book", Status = ReadingStatus.ReferenceOnly }; editorStore.SaveFromEditor(nonToRead);
+            check(nonToRead.ToReadPosition == null && editorStore.Browse(new(Status: ReadingStatus.ToRead)).Books
+                .Where(book => book.ToReadPosition != null).Last().Id == following.Id,
+                "Non-To-read additions stay unnumbered and the newest default addition is last among numbered To-read books");
+            var maximum = new Book { Title = "Maximum rank", ToReadPosition = int.MaxValue }; editorStore.Save(maximum);
+            var overflow = new Book { Title = "Would overflow" };
+            reject(() => editorStore.SaveFromEditor(overflow), "Appending beyond the maximum To-read position reports an error without wrapping");
+            check(editorStore.FindBook(overflow.Id) == null, "A failed append does not save a partial new book");
+        }
         using var store = new LibraryStore(Path.Combine(workspace, "order-recovery"));
         Book Linked(string title, string id, string positions, string added)
         {

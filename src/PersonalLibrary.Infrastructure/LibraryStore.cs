@@ -101,6 +101,26 @@ public sealed partial class LibraryStore : IDisposable
 
     public void Save(Book book) => SaveBatch([book]);
 
+    public void SaveFromEditor(Book book)
+    {
+        lock (gate)
+        {
+            ReadingRules.Validate(book);
+            var library = Books();
+            if (!book.Excluded && book.Status == ReadingStatus.ToRead && book.ToReadPosition == null &&
+                library.All(saved => saved.Id != book.Id))
+            {
+                var last = library.Where(saved => !saved.Excluded && saved.Status == ReadingStatus.ToRead)
+                    .Select(saved => saved.ToReadPosition ?? 0).DefaultIfEmpty(0).Max();
+                if (last == int.MaxValue)
+                    throw new InvalidOperationException("The To-read order has reached its maximum number. Enter a position for this book.");
+                book.ToReadPosition = last + 1;
+                book.ToReadPositionIsLocal = true;
+            }
+            Save(book);
+        }
+    }
+
     public void PlanReading(Guid bookId, int year, bool include)
     {
         if (year is < 1 or > 9999) throw new InvalidOperationException("Enter a year from 1 to 9999.");

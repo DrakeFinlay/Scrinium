@@ -11,6 +11,17 @@ Blank positions remain last in both directions. The table also shows **Date
 added** and can sort by that date, Title, or Author. Date added is the known
 library-addition date, not the date of the latest edit or a later status change.
 
+When adding a new **To read** book through **+ Add a book**, leave **Book &
+editions → To-read position** blank to append it after the highest numbered
+To read book. An empty list starts at 1; a highest position of 37 produces 38.
+The assigned number appears after saving. Enter a positive whole number to use
+a specific position. Existing positions are not renumbered, and imported or
+previously saved unknown positions remain unknown unless you edit them.
+
+On **Home**, **Recently changed books** fills the available column height. Its
+heading stays visible while the ten recent entries scroll independently of the
+currently-reading list when necessary.
+
 ## Filter by status, shelf, and group
 
 1. Choose a reading status on the far left: **To read**, **Read**, **Reading**, or

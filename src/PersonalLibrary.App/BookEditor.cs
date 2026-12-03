@@ -64,7 +64,7 @@ internal sealed class BookEditor : Window
         groups = Ui.Input(metadata, "To-read groups (comma separated)", string.Join(", ", book.ToReadGroups));
         ShelfSuggestions.Attach(groups, store.LibraryNames(groups: true));
         groups.ToolTip = "Create your own groups, for example Research for a book. A book can belong to several groups. Clear this field to remove all its groups.";
-        toReadPosition = Ui.Input(metadata, "To-read position (1 or higher; blank if unknown)", book.ToReadPosition?.ToString() ?? "");
+        toReadPosition = Ui.Input(metadata, "To-read position (1 or higher; new books append if blank)", book.ToReadPosition?.ToString() ?? "");
         dateAdded = Ui.Input(metadata, "Date added to library (YYYY-MM-DD; blank if unknown)", book.DateAdded?.ToString("yyyy-MM-dd") ?? "");
         excluded = Check(metadata, "Excluded content (manga/comics or outside this library's scope)", book.Excluded);
         metadata.Children.Add(Ui.Heading("Editions & ownership", 23));
@@ -596,7 +596,8 @@ internal sealed class BookEditor : Window
         ReadingRules.Validate(book);
         foreach (var edition in book.Editions)
             if (pendingCovers.TryGetValue(edition.Id, out var cover)) edition.CoverFile = store.ImportJpegCover(cover);
-        store.Save(book);
+        store.SaveFromEditor(book);
+        toReadPosition.Text = book.ToReadPosition?.ToString() ?? "";
         pendingCovers.Clear();
         if (bibliography.Text != originalBibliography.Text) originalBibliography = store.SaveBibliography(book.Id, bibliography.Text, originalBibliography.Hash);
         changed = false; Title = book.Title;

@@ -58,6 +58,8 @@ My Books starts with **To read** in a compact text **Table**, loading the first
 to-read group above the table. **Show all books** loads the full filtered range.
 It sorts by **To-read position** from 1 upward; **Descending** reverses the order.
 The table shows **Date added** as well. Both fields can be edited in Book & editions.
+When adding a new To read book, leave its position blank to use the next number
+after the current highest position. Enter a number to choose its order yourself.
 **Covers** remains optional. See [library browsing and groups](.docs/LIBRARY-BROWSING.md)
 for selection, sorting, and group-assignment steps.
 
@@ -73,6 +75,8 @@ them after creating a verified backup.
 The Home sidebar shows the ten most recently changed books across reading
 statuses, newest save first. Select a title to open it. Imports and batch saves
 also count as changes; excluded books are omitted.
+Its panel fills the available height, with a fixed heading and an independently
+scrolling list when the window is too short to show all ten books.
 
 Open **Goals** in the top navigation to maintain **Reads for [year]**. Search by
 title or author, then select **Add: [title]** to include a book from My Books.
