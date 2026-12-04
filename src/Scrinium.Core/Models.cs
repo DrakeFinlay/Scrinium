@@ -114,6 +114,9 @@ public sealed class Book
     public Guid SelectedEditionId { get; set; }
     public List<Reading> Readings { get; set; } = [];
     public int? Rating { get; set; }
+    public int? PersonalInterest { get; set; }
+    public int? ReadingObligation { get; set; }
+    public int? WiderCanon { get; set; }
     public string Review { get; set; } = "";
     public string Notes { get; set; } = "";
     public CalibreReference? Calibre { get; set; }
@@ -190,6 +193,8 @@ public static class ReadingRules
     {
         if (string.IsNullOrWhiteSpace(book.Title)) throw new InvalidOperationException("A title is required.");
         if (book.Rating is < 1 or > 5) throw new InvalidOperationException("Ratings must be whole stars from 1 to 5.");
+        if (book.PersonalInterest is < 1 or > 5 || book.ReadingObligation is < 1 or > 5 || book.WiderCanon is < 1 or > 5)
+            throw new InvalidOperationException("To-read reasons must be whole stars from 1 to 5, or unrated.");
         if (!Enum.IsDefined(book.Status)) throw new InvalidOperationException("Unknown reading status.");
         if (book.Editions.Count == 0 || book.Editions.Select(e => e.Id).Distinct().Count() != book.Editions.Count)
             throw new InvalidOperationException("At least one uniquely identified edition is required.");

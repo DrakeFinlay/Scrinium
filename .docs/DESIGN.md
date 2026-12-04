@@ -147,6 +147,15 @@ comma-separated memberships and bulk edit can add a group to selected books.
 Memberships survive status changes, imports, and merges. Select all shown targets
 loaded rows; users must request Show all books to include a larger filtered set.
 
+To-read reasons provide three independent optional whole-star grades (1–5):
+Personal interest to me, Feel obligated to read, and Wider Canon material.
+Unrated is distinct from a low grade. Edit them in Book & editions and compare
+them in sortable Interest, Obligation, and Canon table columns, with unknowns
+last in both directions and sorting before paging. Preserve grades across
+status changes and imports; merges fill missing grades, favor the surviving
+book on conflicts, and retain alternatives in private notes. They do not alter
+overall ratings, queue positions, or recommendation scores.
+
 My Books saves the requested books per cover row and title and detail font sizes.
 Narrow windows use fewer columns to keep cards usable. Bulk selection supports
 Shift ranges in the displayed sort order in either direction. Add to shelf

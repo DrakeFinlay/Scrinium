@@ -1,6 +1,6 @@
 namespace Scrinium.Core;
 
-public enum LibrarySort { ToReadPosition, DateAdded, Title, Author }
+public enum LibrarySort { ToReadPosition, DateAdded, Title, Author, PersonalInterest, ReadingObligation, WiderCanon }
 
 public sealed record LibraryDisplay(int Columns = 10, int TitleSize = 18, int DetailSize = 14)
 {

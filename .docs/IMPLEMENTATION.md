@@ -1614,6 +1614,37 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   can be repaired with the new action; no automatic startup renumbering or
   personal-library cleanup was performed during development.
 
+## To-read reason ratings (December 4, 2026)
+
+- Added independent optional 1–5 whole-star grades for Personal interest to me,
+  Feel obligated to read, and Wider Canon material. Find the three star selectors
+  under Book & editions → To-read reasons, below To-read groups; Save & close
+  saves them. Unrated clears an individual grade. Star-only changes participate
+  in the editor's unsaved-change prompt.
+- My Books shows sortable Interest, Obligation, and Canon columns plus the full
+  criterion names in Sort by. Sorting applies across all filtered records before
+  paging, with unrated last in either direction. Existing documents without the
+  fields remain unrated. Grades stay independent of the overall book rating,
+  queue position, and recommendation scores, and survive status changes,
+  Goodreads imports, Calibre refreshes, backups and reopening. Duplicate merges
+  fill missing grades, prefer the surviving book on conflicts and retain the
+  other grades in private notes. Saved changes use existing book change history.
+- All 377 executable checks passed, including 22 added checks for persistence,
+  each field's range rejection, failed-save preservation, clearing/history,
+  status changes, older documents, backup/restore, reopening, full-library
+  sorting/paging in both directions, merge conflicts and both import sources.
+  Release build passed with zero warnings/errors. NuGet vulnerability access
+  required a network-enabled retry; a new check's expected history display for
+  null was corrected before the successful run.
+- In isolated `.local/to-read-reasons-ui`, verified the TEST PROFILE banner,
+  selected grades 5/1/3, checked the unsaved-edit prompt for star-only edits,
+  saved and inspected the immediate table refresh, sorted through the Interest
+  header, reopened the saved grades and cleared only Obligation. Closed the app
+  afterward. No normal profile or personal imports were used. Logs and fixtures
+  remain ignored under `.local/`. README, browsing guide and design were updated.
+  Batch grading, grade filters, and recommendation weighting are not included.
+  Packaging and launch behavior did not change, so publish was not required.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

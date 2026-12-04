@@ -12,7 +12,8 @@ internal static class GoodreadsChecks
     {
         using var store = new LibraryStore(Path.Combine(workspace, "goodreads-target"));
         var matching = new Book { Title = "Old local title", Author = "Synthetic Writer", Notes = "Private notes", Review = "Old review",
-            Rating = 2, Shelves = ["local shelf"], ToReadGroups = ["Further biblical research"],
+            Rating = 2, PersonalInterest = 5, ReadingObligation = 1, WiderCanon = 3,
+            Shelves = ["local shelf"], ToReadGroups = ["Further biblical research"],
             PlannedReadingYears = [2026], Status = ReadingStatus.ToRead, ReadNext = true };
         matching.SelectedEdition.Isbn = "0-9802004-4-X";
         matching.SelectedEdition.Holdings = ["Ebook"];
@@ -56,6 +57,8 @@ internal static class GoodreadsChecks
         store.ApplyGoodreads(preview);
         var imported = store.Books().ToDictionary(book => book.Id);
         var synced = imported[matching.Id];
+        check(synced.PersonalInterest == 5 && synced.ReadingObligation == 1 && synced.WiderCanon == 3,
+            "Goodreads imports preserve local To-read reason ratings while changing overall rating and status");
         check(synced.Title == "Corrected title" && synced.Rating == 5 && synced.Review == review && synced.OriginalYear == 2001 &&
             synced.Status == ReadingStatus.Read && synced.Shelves.SequenceEqual(new[] { "local shelf", "history", "favorites" }),
             "Goodreads wins overlapping reading and work fields and preserves quoted CSV text");

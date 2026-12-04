@@ -86,6 +86,7 @@ internal static class CalibreChecks
             && CalibreImporter.Preview(store, folder).Unchanged == 2, "Calibre refresh restores a missing cover file even when metadata is unchanged");
 
         first.Title = "Personal title";
+        first.PersonalInterest = 2; first.ReadingObligation = 4; first.WiderCanon = 5;
         first.Shelves.Add("Personal shelf");
         first.ToReadGroups.AddRange(["Research for a book", "Biblical research"]);
         first.SelectedEdition.PageCount = 250;
@@ -115,6 +116,8 @@ internal static class CalibreChecks
         }
         store.ApplyCalibre(CalibreImporter.Preview(store, folder));
         var updated = store.Books().Single(book => book.Id == first.Id);
+        check(updated.PersonalInterest == 2 && updated.ReadingObligation == 4 && updated.WiderCanon == 5,
+            "Calibre refresh preserves all three local To-read reason ratings");
         check(store.Books().Count == 3 && updated.Title == "Personal title" && updated.Author == "Corrected Author, Sample Author"
             && updated.Notes == "Edited after preview" && updated.Shelves.SequenceEqual(["Personal shelf"])
             && updated.ToReadGroups.SequenceEqual(["Research for a book", "Biblical research"])

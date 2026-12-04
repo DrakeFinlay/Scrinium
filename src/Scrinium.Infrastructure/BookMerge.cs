@@ -55,6 +55,16 @@ internal static class BookMerge
         book.PlannedReadingYears = book.PlannedReadingYears.Union(other.PlannedReadingYears).Order().ToList();
         book.Calibre ??= other.Calibre;
         book.Goodreads ??= other.Goodreads;
+        var alternateReasons = new List<string>();
+        int? MergeReason(int? retained, int? incoming, string label)
+        {
+            if (retained.HasValue && incoming.HasValue && retained != incoming)
+                alternateReasons.Add($"Alternate {label} from merged record: {incoming}/5 (kept {retained}/5)");
+            return retained ?? incoming;
+        }
+        book.PersonalInterest = MergeReason(book.PersonalInterest, other.PersonalInterest, "personal interest");
+        book.ReadingObligation = MergeReason(book.ReadingObligation, other.ReadingObligation, "reading obligation");
+        book.WiderCanon = MergeReason(book.WiderCanon, other.WiderCanon, "wider canon rating");
 
         var alternateNotes = book.Notes == other.Notes ? "" : other.Notes;
         var retainedReview = preferred.Review.Length > 0 ? preferred.Review : alternate.Review;
@@ -65,7 +75,7 @@ internal static class BookMerge
             ? $"Alternate rating from merged record: {stars}/5" : "";
         book.Review = retainedReview;
         book.Rating = retainedRating;
-        book.Notes = string.Join("\n\n", new[] { book.Notes, alternateNotes, alternateReview, alternateRating }
+        book.Notes = string.Join("\n\n", new[] { book.Notes, alternateNotes, alternateReview, alternateRating }.Concat(alternateReasons)
             .Where(value => !string.IsNullOrWhiteSpace(value)));
         ReadingRules.Validate(book);
         return book;

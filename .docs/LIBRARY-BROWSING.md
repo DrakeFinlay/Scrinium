@@ -180,6 +180,36 @@ fields only. It does not re-import statuses, ratings, reading records, notes,
 covers, or ownership. It is safe to preview again; filled fields are not replaced.
 The recovery itself is recorded in **Change history** in each book's editor.
 
+## Grade your reasons for reading
+
+Open a book (double-click its row in My Books), then find **To-read reasons** in
+**Book & editions**, below To-read groups. Choose a separate star grade for:
+
+- **Personal interest to me** — how much you want to read it.
+- **Feel obligated to read** — how strongly you feel you should read it.
+- **Wider Canon material** — how much it belongs to the wider canon you want to cover.
+
+Each accepts 1–5 whole stars: 1 is low and 5 is high. Leave any criterion
+**Unrated** until you decide, or choose Unrated to clear an earlier grade.
+Select **Save & close** to keep your changes. Closing without saving prompts
+before discarding edits, including changes made only to these star selectors.
+
+The My Books table shows **Interest**, **Obligation**, and **Canon** columns.
+Click a column header or choose the full criterion name under **Sort by**;
+choose **Descending** to bring the highest grades first. Sorting covers all
+matching books before the first-50 limit. Unrated books stay last in either
+direction. Scroll horizontally if a narrow window hides columns. Shelf and
+to-read group filters still work with this sorting.
+
+For example, grade a book Interest 5, Obligation 1, Canon 2 when enthusiasm is
+your main reason; another might be Interest 2, Obligation 4, Canon 5. These
+grades are independent of your overall book rating and do not change queue
+positions or recommendation scores. They remain saved after status changes,
+Goodreads imports and Calibre refreshes, and appear in Change history/backups.
+When merging duplicates, the surviving book's grades win; missing grades fill
+from the other book, with conflicting grades retained in Private notes.
+Edit grades one book at a time; batch grading and grade filters are not available.
+
 ## Assign your own groups
 
 Open a book and enter names in **Book & editions → To-read groups (comma

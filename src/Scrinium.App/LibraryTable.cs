@@ -17,6 +17,10 @@ internal sealed record LibraryTableRow(Book Book)
     public string Shelves => string.Join(", ", Book.Shelves);
     public string Groups => string.Join(", ", Book.ToReadGroups);
     public string Rating => Book.Rating is { } stars ? $"{stars}/5" : "";
+    public string PersonalInterest => Stars(Book.PersonalInterest);
+    public string ReadingObligation => Stars(Book.ReadingObligation);
+    public string WiderCanon => Stars(Book.WiderCanon);
+    private static string Stars(int? rating) => rating is { } stars ? new string('★', stars) : "";
     public string Pages => Book.SelectedEdition.PageCount?.ToString() ?? "";
 }
 
@@ -41,6 +45,7 @@ internal static class LibraryTable
         table.SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "LineBrush");
         VirtualizingPanel.SetVirtualizationMode(table, VirtualizationMode.Recycling);
         foreach (var (label, property, width) in new[] { ("Position", "ToReadPosition", .55), ("Date added", "DateAdded", .9), ("Title", "Title", 2.5), ("Author", "Author", 1.5),
+            ("Interest", "PersonalInterest", .8), ("Obligation", "ReadingObligation", .8), ("Canon", "WiderCanon", .8),
             ("Status", "Status", 1.0), ("Shelves", "Shelves", 1.5), ("To-read groups", "Groups", 1.5), ("Stars", "Rating", .5), ("Pages", "Pages", .5) })
         {
             var style = new Style(typeof(TextBlock));
@@ -49,8 +54,8 @@ internal static class LibraryTable
             style.Setters.Add(new Setter(FrameworkElement.ToolTipProperty, new Binding(property)));
             style.Setters.Add(new Setter(FrameworkElement.MarginProperty, new Thickness(4, 3, 4, 3)));
             table.Columns.Add(new DataGridTextColumn { Header = label, Binding = new Binding(property),
-                Width = new DataGridLength(width, DataGridLengthUnitType.Star), MinWidth = property == "Title" ? 150 : 60,
-                CanUserSort = property is "Title" or "Author" or "ToReadPosition" or "DateAdded", SortMemberPath = property, ElementStyle = style,
+                Width = new DataGridLength(width, DataGridLengthUnitType.Star), MinWidth = property == "Title" ? 150 : property is "PersonalInterest" or "ReadingObligation" or "WiderCanon" ? 100 : 60,
+                CanUserSort = Enum.TryParse<LibrarySort>(property, out _), SortMemberPath = property, ElementStyle = style,
                 SortDirection = property == sortMode.ToString()
                     ? descending ? System.ComponentModel.ListSortDirection.Descending : System.ComponentModel.ListSortDirection.Ascending : null });
         }

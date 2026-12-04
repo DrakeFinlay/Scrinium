@@ -342,7 +342,7 @@ public sealed partial class MainWindow : Window
         var sortLabel = Ui.Text("Sort by", 13, "MutedBrush");
         sortLabel.Margin = new Thickness(0, 8, 8, 0);
         sort.Children.Add(sortLabel);
-        var sortField = new ComboBox { ItemsSource = new[] { "To-read position", "Date added", "Title", "Author" }, SelectedIndex = (int)sortMode, Width = 165 };
+        var sortField = new ComboBox { ItemsSource = new[] { "To-read position", "Date added", "Title", "Author", "Personal interest to me", "Feel obligated to read", "Wider Canon material" }, SelectedIndex = (int)sortMode, Width = 205 };
         AutomationProperties.SetName(sortField, "Sort by");
         sort.Children.Add(sortField);
         var ascending = new RadioButton { Content = "Ascending ↑", IsChecked = !sortDescending, Style = (Style)FindResource("StatusFilter"), Margin = new Thickness(8, 3, 6, 12) };
