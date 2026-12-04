@@ -4,7 +4,8 @@ Date: November 3, 2026. Status: **Approved for implementation by the user.**
 
 Actual completed work and validation are recorded in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
-Working product name: Personal Library. Repository: `personal-library-analysis`.
+Working product name: Personal Library. Repository: `Scrinium`, formerly
+`personal-library-analysis`.
 The product name can change without changing its storage identity.
 
 ## 1. Purpose and decision status

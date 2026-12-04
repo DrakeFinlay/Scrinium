@@ -32,6 +32,12 @@ Personal profiles, downloads, models, backups, and build output stay outside Git
 
 ## Build and launch
 
+The repository is now **Scrinium**, formerly `personal-library-analysis`. Work
+from `D:\Drake\git-projects\Scrinium` and use the shortcuts in that folder.
+The application and existing profile retain the **Personal Library** name.
+The original checkout is archived under
+`D:\Drake\git-projects\.old\personal-library-analysis`.
+
 Requires Windows and a .NET 10 SDK. Scripts use an installed SDK, an optional
 `.tools/dotnet/dotnet.exe`, or the existing sibling Anki Stats SDK. Set
 `PERSONAL_LIBRARY_DOTNET` to choose an explicit SDK executable.

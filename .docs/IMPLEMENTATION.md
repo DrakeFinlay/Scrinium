@@ -1518,6 +1518,38 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   did not change, so build/publish and UI checks were not repeated for this data
   cleanup. Future new-book auto-append remains the existing editor behavior.
 
+## Scrinium transfer verification (December 4, 2026)
+
+- Compared the former `personal-library-analysis` checkout with Scrinium before
+  archiving it. All 148 tracked files have the same Git tree; all 36 commits
+  referenced by the old repository's refs and reflogs exist in Scrinium. Both
+  working trees were clean before this task. Differences in 76 checked-out text
+  files were line endings only, not missing content.
+- Recovered 27,256 ignored/local files (4,627,068,966 bytes) that the Git checkout
+  had not transferred: local tooling/package caches, synthetic profiles, retained
+  diagnostics and source material, build output, and launch shortcuts. Verified
+  all 27,404 non-Git source files by SHA-256, allowing only the confirmed tracked
+  line-ending differences. Local/personal material remains ignored; no Goodreads
+  or Calibre import or normal-profile update was performed.
+- Moved the complete original checkout to
+  `D:\Drake\git-projects\.old\personal-library-analysis`, retaining its local Git
+  refs, reflogs and objects. Verified all 28,542 archived files (4,632,861,870 bytes)
+  against their original SHA-256 hashes and all 12,628 directories against the
+  inventory. Archived Git integrity passed and the former path is absent. Windows
+  interrupted the initial directory move; verified the partial locations against
+  the inventory before safely completing the move with no failed files.
+- Regenerated both repository-root shortcuts for the Scrinium path and verified
+  their launch-script arguments and working directories. Open **Personal Library**
+  or **Personal Library - Demo** in `D:\Drake\git-projects\Scrinium`; the application
+  name and normal `%LOCALAPPDATA%/PersonalLibrary` profile location remain unchanged.
+- All 333 synthetic executable checks, the Release build (zero warnings/errors),
+  and the self-contained Windows publish passed from Scrinium. The initial
+  restricted-network run could not retrieve NuGet vulnerability data; the retry
+  with network access passed. No UI behavior changed or UI automation was repeated.
+- Updated README folder/launch guidance and the design's repository name. Private
+  inventories, SHA-256 manifests, copy reports and validation logs remain ignored
+  under `.local/transfer-verification/`.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
