@@ -35,6 +35,10 @@ Personal profiles, downloads, models, backups, and build output stay outside Git
 The repository is now **Scrinium**, formerly `personal-library-analysis`. Work
 from `D:\Drake\git-projects\Scrinium` and use the shortcuts in that folder.
 The application, executable, and shortcuts are named **Scrinium**.
+Look for the green book chest surrounded by a gold halo in the app header,
+window/taskbar icon, and normal/demo shortcuts. Close and reopen Scrinium to see
+the updated logo; run `scripts/create-shortcut.ps1` once to update older shortcuts.
+See [logo assets and maintenance](.docs/BRANDING.md).
 The original checkout is archived under
 `D:\Drake\git-projects\.old\personal-library-analysis`.
 

@@ -1614,6 +1614,36 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   can be repaired with the new action; no automatic startup renumbering or
   personal-library cleanup was performed during development.
 
+## Chest-and-books halo logo (December 4, 2026)
+
+- Applied the user-approved open book chest and circular gold halo to the app
+  header, shared window/title-bar and taskbar icon, published executable, and
+  both normal/demo shortcut definitions. Preserved the approved transparent
+  1254 × 1254 PNG byte-for-byte as an embedded WPF resource. The header uses a
+  48-pixel mark beside the existing name, with an accessible image label.
+- Added a tracked Windows ICO with nine transparent PNG frames (16, 20, 24, 32,
+  40, 48, 64, 128, 256 pixels) and a Windows-only maintenance script that rebuilds
+  it from the PNG without extra dependencies. Verified every frame's dimensions,
+  directory bounds and transparent corners, source SHA-256 equality, and
+  byte-for-byte reproducibility. Regenerated and inspected both repository
+  shortcuts and extracted the published executable's icon to verify the artwork.
+- All 355 existing synthetic checks passed. Release build passed with zero
+  warnings/errors and the self-contained Windows publish passed. Restricted
+  NuGet vulnerability requests initially failed; the retries with network access
+  passed. In the published app's isolated TEST PROFILE, visually verified the
+  header/title-bar mark in both light and dark mode and confirmed Settings showed
+  `.local/branding/ui-profile/profile`. Closed the verification app afterward;
+  no normal profile or personal import was used. Logs and icon inspections remain
+  ignored under `.local/branding/`.
+- Repeated all 355 checks, the zero-warning Release build and local Windows
+  publish in an isolated logo-only checkout after another chat changed the
+  shared checkout's branch and source. Committed only logo code/assets/docs on
+  `codex/scrinium-halo-logo`, preserving the other task's branch and edits.
+- Updated README and design notes and added the branding guide with user-facing
+  restart/shortcut-refresh steps, asset locations, provenance and maintenance.
+  The approved art is raster rather than a vector master; small Windows icons
+  retain the silhouette with less book detail. No high-DPI sweep was performed.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

@@ -8,6 +8,13 @@ Product name: Scrinium. Repository: `Scrinium`, formerly
 `personal-library-analysis`.
 The product name can change without changing its storage identity.
 
+The approved logo is an open forest-green chest holding three books, surrounded
+by a circular gold halo to express enlightenment through reading and education.
+Use the same artwork in the app header, window/taskbar icon, executable, and
+normal/demo Windows shortcuts. Keep transparency around the circular emblem;
+the mark remains the same in light and dark themes. Asset details and maintenance
+are in [BRANDING.md](BRANDING.md).
+
 ## 1. Purpose and decision status
 
 Build a personal Windows desktop replacement for the parts of Goodreads that

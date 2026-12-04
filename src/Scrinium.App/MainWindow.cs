@@ -55,7 +55,19 @@ public sealed partial class MainWindow : Window
             libraryPage = null; RefreshPage();
         });
         DockPanel.SetDock(shelfPhotos, Dock.Right); header.Children.Add(shelfPhotos);
-        header.Children.Add(Ui.Heading("Scrinium", 31)); DockPanel.SetDock(header, Dock.Top); root.Children.Add(header);
+        var brand = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        var logo = new Image
+        {
+            Source = (ImageSource)FindResource("ScriniumLogo"), Width = 48, Height = 48,
+            Stretch = Stretch.Uniform, Margin = new Thickness(0, 0, 12, 0)
+        };
+        AutomationProperties.SetName(logo, "Scrinium logo");
+        RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
+        brand.Children.Add(logo);
+        var appName = Ui.Heading("Scrinium", 31);
+        appName.Margin = new Thickness(0); appName.VerticalAlignment = VerticalAlignment.Center;
+        brand.Children.Add(appName);
+        header.Children.Add(brand); DockPanel.SetDock(header, Dock.Top); root.Children.Add(header);
         var nav = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 18) };
         foreach (var name in new[] { "Home", "My Books", "Recommendations", "Discovery", "Bibliographies", "Statistics", "Goals", "Settings" })
             nav.Children.Add(Ui.Button(name, () => { activePage = name; RefreshPage(); }));
