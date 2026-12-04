@@ -1493,6 +1493,31 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   unknown ranks are not backfilled automatically; they remain last under the
   established unknown-position sorting rule.
 
+## One-time To-read position backfill (December 4, 2026)
+
+- At the user's request, assigned positions to all 156 non-excluded To read books
+  whose saved position was null. Appended 136–291 after the highest current rank
+  of 135, ordered by pre-cleanup UpdatedAt from oldest to newest, then title and
+  book ID for stable ties. Marked assigned positions local to preserve them on
+  future imports. Existing ranks, including any prior gaps or ties, were retained.
+- Prepared a read-only snapshot/plan and validated the exact targeted transaction
+  against isolated synthetic data: chronological append, excluded/non-To-read
+  preservation, existing ranks, field scope, settings/history, idempotency and
+  stale-plan rejection. Acquired the profile lock and verified a full-profile
+  backup before applying the transaction; the update also checks original record
+  contents to reject changes since planning.
+- Only ToReadPosition, ToReadPositionIsLocal and UpdatedAt changed on selected
+  books. Verified all 839 book records for scope, per-book change history, settings
+  preservation, zero remaining eligible unnumbered books and database integrity.
+  All 345 existing bibliography/source files were unchanged by hash. A failure
+  in transaction validation would roll back the full batch.
+- Updated library browsing instructions with refresh/sort steps. Private baseline,
+  original modification dates, numbered plan, synthetic validation and backup/
+  verification reports remain ignored under `.local/to-read-rank-backfill/`.
+  Personal inventory/database/backups are not committed. App behavior and package
+  did not change, so build/publish and UI checks were not repeated for this data
+  cleanup. Future new-book auto-append remains the existing editor behavior.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

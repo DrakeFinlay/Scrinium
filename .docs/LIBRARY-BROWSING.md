@@ -22,6 +22,22 @@ On **Home**, **Recently changed books** fills the available column height. Its
 heading stays visible while the ten recent entries scroll independently of the
 currently-reading list when necessary.
 
+### One-time numbering cleanup
+
+The assisted December 4, 2026 cleanup assigned the 156 then-unnumbered To read
+books positions **136–291**, after the existing highest position of 135. It used
+their saved last-modified dates from oldest to newest, breaking date ties by title
+and then book ID. Existing numbers were preserved. Assigned numbers are local
+choices, so later imports preserve them. Excluded books and other reading statuses
+were outside this cleanup.
+
+To see the result, open **My Books → To read**, choose **Refresh library**, and
+sort by **To-read position → Ascending**. Choose **Show all books** to see beyond
+the first 50. The original dates and per-book assignments remain in the private
+cleanup report; the operation records new modification times and change-history
+entries. This was a backed-up, one-time data cleanup, not automatic renumbering
+of existing books whenever the app opens.
+
 ## Filter by status, shelf, and group
 
 1. Choose a reading status on the far left: **To read**, **Read**, **Reading**, or
