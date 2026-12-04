@@ -184,15 +184,16 @@ public sealed partial class LibraryStore : IDisposable
             foreach (var book in books) ReadingRules.Validate(book);
             using var connection = Open();
             using var transaction = connection.BeginTransaction();
-            WriteBooks(connection, transaction, books);
+            if (WriteBooks(connection, transaction, books)) CompactToReadOrder(connection, transaction);
             if (setting is { } entry) WriteSetting(connection, transaction, entry.Key, entry.Value);
             transaction.Commit();
             AutomaticBackup();
         }
     }
 
-    private static void WriteBooks(SqliteConnection connection, SqliteTransaction transaction, IReadOnlyList<Book> books)
+    private static bool WriteBooks(SqliteConnection connection, SqliteTransaction transaction, IReadOnlyList<Book> books)
     {
+        var leftToRead = false;
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = "INSERT INTO books(id,document) VALUES($id,$document) ON CONFLICT(id) DO UPDATE SET document=excluded.document";
@@ -212,6 +213,7 @@ public sealed partial class LibraryStore : IDisposable
             if (prior.ExecuteScalar() is string oldText)
             {
                 var oldBook = JsonSerializer.Deserialize<Book>(oldText, Json)!;
+                leftToRead |= InToRead(oldBook) && !InToRead(book);
                 var candidate = Clone(book); candidate.UpdatedAt = oldBook.UpdatedAt;
                 if (JsonSerializer.Serialize(oldBook, Json) == JsonSerializer.Serialize(candidate, Json))
                 { book.UpdatedAt = oldBook.UpdatedAt; continue; }
@@ -221,6 +223,7 @@ public sealed partial class LibraryStore : IDisposable
             document.Value = JsonSerializer.Serialize(book, Json);
             command.ExecuteNonQuery();
         }
+        return leftToRead;
     }
 
     public bool HasBibliographyFiles(Book book) => Directory.Exists(Path.GetDirectoryName(BibliographyPath(book.Id)));
@@ -250,6 +253,8 @@ public sealed partial class LibraryStore : IDisposable
             moveHistory.CommandText = "UPDATE book_changes SET book_id=$keep WHERE book_id=$other";
             moveHistory.Parameters.AddWithValue("$keep", survivor.Id.ToString()); moveHistory.Parameters.AddWithValue("$other", other.Id.ToString());
             moveHistory.ExecuteNonQuery();
+            if (InToRead(other) || (InToRead(survivor) && !InToRead(merged)))
+                CompactToReadOrder(connection, transaction);
             transaction.Commit();
             AutomaticBackup();
         }
@@ -410,6 +415,7 @@ public sealed partial class LibraryStore : IDisposable
                 if (byId[bookId].Goodreads is { } goodreads)
                     WriteSetting(connection, transaction, RemovedGoodreadsPrefix + goodreads.BookId, "true");
             }
+            if (removed.Any(bookId => InToRead(byId[bookId]))) CompactToReadOrder(connection, transaction);
             transaction.Commit();
             foreach (var bookId in removed)
             {

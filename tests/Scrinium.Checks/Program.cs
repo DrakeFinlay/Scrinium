@@ -27,6 +27,7 @@ try
     GoalChecks.Run(workspace, Check, Reject);
     BookChangeChecks.Run(workspace, Check, Reject);
     GoodreadsOrderChecks.Run(workspace, Check, Reject);
+    ToReadOrderChecks.Run(workspace, Check, Reject);
     EpubImportChecks.Run(workspace, Check, Reject);
     PhotoOcrChecks.Run(workspace, Check, Reject);
     CitationProcessingChecks.Run(workspace, Check, Reject);

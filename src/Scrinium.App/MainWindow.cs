@@ -22,6 +22,7 @@ public sealed partial class MainWindow : Window
     private readonly bool isolated;
     private string activePage = "Home";
     private UIElement? libraryPage;
+    private Action? refreshLibraryView;
     private List<Book> books = [];
     private ScrollViewer? homeReadingScroll;
     private ScrollViewer? recommendationsScroll;
@@ -96,7 +97,8 @@ public sealed partial class MainWindow : Window
                 ?? throw new InvalidOperationException("This book was removed. Refresh the library to update the results.");
         var editor = new BookEditor(store, book) { Owner = this };
         editor.ShowDialog();
-        if (activePage != "My Books") RefreshPage();
+        if (activePage == "My Books") refreshLibraryView?.Invoke();
+        else RefreshPage();
     }
 
     private void AddBook() => AddBook("", "");
@@ -109,7 +111,8 @@ public sealed partial class MainWindow : Window
         var editor = new BookEditor(store, lookup.ManualBook ?? new Book()) { Owner = this };
         if (lookup.SelectedMatch is { } match) editor.ApplyMetadata(match, lookup.SelectedEdition, lookup.SelectedCover);
         editor.ShowDialog();
-        if (activePage != "My Books") RefreshPage();
+        if (activePage == "My Books") refreshLibraryView?.Invoke();
+        else RefreshPage();
     }
 
     private UIElement Home()
@@ -320,12 +323,14 @@ public sealed partial class MainWindow : Window
         libraryActions.Children.Add(Ui.Button("Review duplicates…", () =>
         {
             new LibraryCleanupWindow(store) { Owner = this }.ShowDialog();
+            refreshLibraryView?.Invoke();
         }));
         libraryActions.Children.Add(Ui.Button("Merge two books…", () =>
         {
             var picker = new DuplicatePickerWindow(store.Books(), search.Text) { Owner = this };
             if (picker.ShowDialog() == true)
                 new LibraryCleanupWindow(store, picker.Pair) { Owner = this }.ShowDialog();
+            refreshLibraryView?.Invoke();
         }));
         libraryActions.Children.Add(Ui.Button("Find covers and MSRP…", () =>
         {
@@ -346,6 +351,9 @@ public sealed partial class MainWindow : Window
         AutomationProperties.SetName(descending, "Descending sort order");
         sort.Children.Add(ascending);
         sort.Children.Add(descending);
+        var renumber = Ui.Button("Renumber To-read order", () => { });
+        renumber.ToolTip = "Close gaps in the full numbered To-read list, preserving its current order. Blank positions stay blank. A backup is verified before saving.";
+        sort.Children.Add(renumber);
         top.Children.Add(sort);
         var selected = new HashSet<Guid>();
         Guid? selectionAnchor = null;
@@ -381,6 +389,7 @@ public sealed partial class MainWindow : Window
             var pair = store.Books().Where(book => selected.Contains(book.Id)).ToArray();
             if (pair.Length != 2) return;
             new LibraryCleanupWindow(store, new(pair[0], pair[1], "Selected pair")) { Owner = this }.ShowDialog();
+            refreshLibraryView?.Invoke();
         });
         var results = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
         configure.Click += (_, _) => Ui.Guard(() =>
@@ -397,6 +406,18 @@ public sealed partial class MainWindow : Window
             ReloadLibrary();
         });
         reload.Click += (_, _) => Ui.Guard(ReloadLibrary);
+        renumber.Click += async (_, _) =>
+        {
+            int? renumbered = null;
+            await Busy(() => store.RenumberToReadOrder(), changed =>
+            {
+                renumbered = changed;
+                ReloadLibrary();
+            });
+            if (renumbered is { } resultCount)
+                message.Text = store.LastBackupError ?? (resultCount == 0 ? "To-read order is already consecutive."
+                    : $"Renumbered {resultCount} To-read books. A verified backup was saved first.");
+        };
         apply.Click += (_, _) => Ui.Guard(() =>
         {
             var shelfName = bulkShelf.Text.Trim();
@@ -571,6 +592,7 @@ public sealed partial class MainWindow : Window
         };
         listView.Checked += (_, _) => { showCovers = false; Populate(); };
         coverView.Checked += (_, _) => { showCovers = true; Populate(); };
+        refreshLibraryView = ReloadLibrary;
         Populate(); return root;
     }
 

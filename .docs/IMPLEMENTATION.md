@@ -1576,6 +1576,44 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   isolated `.local/rebrand/ui/profile` path. No normal-profile data was opened.
   Private logs and synthetic fixtures remain ignored under `.local/rebrand/`.
 
+## Consecutive To-read order after removal (December 4, 2026)
+
+- Removing an eligible To-read book now renumbers the entire remaining numbered
+  To-read list from 1, preserving position/title/ID order. This also covers status
+  changes, starting a reading, exclusions, bulk saves and duplicate merges. Only
+  actually removed records count after a partial Calibre removal. Renumbering and
+  the initiating save/deletion commit in the same transaction with change history;
+  a failed rank write rolls back the related database changes.
+- Unknown positions stay unknown; other statuses and excluded records retain
+  their saved values. Shifted ranks become local choices protected from later
+  Goodreads refreshes. Earlier unaffected books receive no unnecessary writes or
+  change events. Browsing filters, result limits and direction do not restrict
+  renumbering.
+- Added **My Books → Renumber To-read order** beside the sort controls to repair
+  gaps and ties from earlier removals. It verifies a full profile backup before
+  saving, refreshes the table and reports the changed count. Repeating it on a
+  consecutive list is a no-op. Editor and merge dialogs now refresh the cached
+  library view on close while retaining search, filters, selection and scroll.
+- All 355 executable checks passed, including 16 new regression checks covering
+  first/middle/last and bulk removals beyond 50 books, field/evidence/history
+  preservation (including raw stored metadata), status/exclusion changes, stale
+  previews, idempotent backed-up repair, transactional rollback on a forced
+  failure, merges and source refreshes.
+  Release build passed with zero warnings/errors; Windows publish passed. Fixed
+  the new button's initial C# closure initialization error before the successful
+  build. The NuGet vulnerability lookup required network access.
+- In an isolated TEST PROFILE, verified repairing fictional positions 2, 4, 7
+  to 1, 2, 3 with a blank retained and a successful backup notice. Started reading
+  the first book through the editor and confirmed the cached To-read table
+  immediately showed remaining positions 1, 2, blank on close. A preliminary UI
+  run exposed the stale-table behavior and prompted the refresh fix. Reopened the
+  final saved store to verify reading state, notes, queue positions and a valid
+  pre-repair backup. No normal profile or personal source data was used.
+- Updated README, the browsing guide and design. Synthetic fixtures, retained
+  prior package and logs remain ignored under `.local/rebrand/`. Existing gaps
+  can be repaired with the new action; no automatic startup renumbering or
+  personal-library cleanup was performed during development.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

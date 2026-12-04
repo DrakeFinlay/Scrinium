@@ -15,8 +15,29 @@ When adding a new **To read** book through **+ Add a book**, leave **Book &
 editions → To-read position** blank to append it after the highest numbered
 To read book. An empty list starts at 1; a highest position of 37 produces 38.
 The assigned number appears after saving. Enter a positive whole number to use
-a specific position. Existing positions are not renumbered, and imported or
-previously saved unknown positions remain unknown unless you edit them.
+a specific position. Adding or editing a position does not renumber other books.
+Imported or previously saved unknown positions remain unknown unless you edit them.
+
+### Automatic order after removal
+
+When you remove a book from **To read**, the remaining numbered books are
+renumbered **1, 2, 3…** in their existing order. Deleting number 1 makes the old
+number 2 become 1; deleting a middle item closes that gap. In a consecutive list,
+deleting the last item leaves earlier numbers alone. This also applies when you start reading a
+book, change its status, exclude it, remove several books, or merge duplicates.
+Deletion/status changes and renumbering save together, including change history.
+
+Renumbering covers the full To-read list, even if you are viewing only one shelf,
+group, search, or the first 50 books. Other statuses, excluded books, and blank
+positions are not numbered. Shifted positions become local choices so a later
+Goodreads refresh preserves them.
+
+To fix gaps already present from earlier removals, open **My Books** and choose
+**Renumber To-read order** beside the sort controls. Scrinium verifies a complete
+profile backup before changing anything, then refreshes the list and reports the
+number of changed books. Equal old numbers retain their displayed title order.
+Running it again on a consecutive list makes no changes. Your normal browsing
+filters do not limit this action. Books and personal writing are preserved.
 
 On **Home**, **Recently changed books** fills the available column height. Its
 heading stays visible while the ten recent entries scroll independently of the
@@ -67,8 +88,10 @@ the Position/Date added/Title/Author headers or the sort controls. Drag column e
 hover a truncated value to see the full title, shelf list, or group list.
 
 Double-click a table row or select it and press Enter to open the book editor.
-Closing the editor keeps your view. **Refresh library** reloads saved values while
-keeping filters and the current result limit. **Covers** remains available with
+Closing the editor refreshes saved values while keeping your view, so status
+changes and shifted To-read positions appear immediately. **Refresh library**
+reloads saved values while keeping filters and the current result limit.
+**Covers** remains available with
 the same filters and result limit. **Display…** controls the cover layout and fonts.
 View and filter choices last for the app session; a new session starts at To read
 and Table.

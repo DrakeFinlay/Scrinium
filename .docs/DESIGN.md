@@ -118,8 +118,9 @@ search defaults to Entire library. A nonempty global query bypasses status,
 shelf, group, and missing-cover filters while retaining the excluded-records
 choice and result limit. Current filters searches within the chosen range;
 clearing the query resumes filtered browsing. Clicking a cover in bulk edit toggles its selection.
-My Books keeps the current search, filters, selections, and scroll position when
-the book editor closes. Refresh library reloads the saved records in that view.
+My Books refreshes saved values while keeping the current search, filters,
+selections, and scroll position when the book editor closes. Refresh library
+also reloads the saved records in that view.
 The table defaults to numeric To-read position ascending, with a reversible
 direction control. Unknown positions sort last in both directions. Position,
 Date added, Title, and Author headers are sortable. Date added is an optional
@@ -133,6 +134,12 @@ supplies the canonical to-read shelf's position and its Date Added field;
 unrelated shelf positions are not global priority ranks. Recovery from saved
 source fields fills missing values only after a verified backup and records the
 changes. The table opens rows with a double-click or Enter.
+When an eligible book leaves To read through removal, status change, exclusion
+or merge, renumber all remaining numbered eligible books from 1 in their existing
+position/title/ID order, in the same transaction. Keep unknown positions unknown
+and non-To-read/excluded books unchanged. Mark shifted positions local. My Books
+also offers Renumber To-read order to repair earlier gaps after verifying a full
+profile backup; filters and display limits do not restrict renumbering.
 Covers show available selected-edition images and placeholders. Cover Flow is later work.
 
 User-named to-read groups overlap independently of shelves. The editor saves

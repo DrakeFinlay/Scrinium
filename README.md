@@ -78,6 +78,10 @@ It sorts by **To-read position** from 1 upward; **Descending** reverses the orde
 The table shows **Date added** as well. Both fields can be edited in Book & editions.
 When adding a new To read book, leave its position blank to use the next number
 after the current highest position. Enter a number to choose its order yourself.
+Removing a To read book, changing its status, or excluding it automatically
+renumbers the remaining numbered list from 1. Existing gaps can be repaired with
+**My Books → Renumber To-read order**, which verifies a backup before saving.
+The order is preserved and blank positions stay blank.
 **Covers** remains optional. See [library browsing and groups](.docs/LIBRARY-BROWSING.md)
 for selection, sorting, and group-assignment steps.
 
