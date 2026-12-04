@@ -5,7 +5,8 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'
 $env:NUGET_PACKAGES = Join-Path $projectRoot '.tools/packages'
 $candidates = @(
-    $env:PERSONAL_LIBRARY_DOTNET,
+    $env:SCRINIUM_DOTNET,
+    $env:PERSONAL_LIBRARY_DOTNET, # Legacy SDK override.
     (Join-Path $projectRoot '.tools/dotnet/dotnet.exe'),
     (Join-Path (Split-Path -Parent $projectRoot) 'anki-stats/.tools/dotnet/dotnet.exe'),
     (Join-Path (Split-Path -Parent $projectRoot) '.old/anki-stats/.tools/dotnet/dotnet.exe'),
@@ -18,4 +19,4 @@ foreach ($candidate in $candidates) {
     $sdkList = & $candidate --list-sdks 2>$null
     if ($sdkList -match '^10\.') { $script:LibraryDotnet = $candidate; break }
 }
-if (!$script:LibraryDotnet) { throw 'Install the .NET 10 SDK or set PERSONAL_LIBRARY_DOTNET to its dotnet.exe.' }
+if (!$script:LibraryDotnet) { throw 'Install the .NET 10 SDK or set SCRINIUM_DOTNET to its dotnet.exe.' }

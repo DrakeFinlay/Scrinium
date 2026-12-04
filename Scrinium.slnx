@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Scrinium.Core/Scrinium.Core.csproj" />
+    <Project Path="src/Scrinium.Infrastructure/Scrinium.Infrastructure.csproj" />
+    <Project Path="src/Scrinium.App/Scrinium.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Scrinium.Checks/Scrinium.Checks.csproj" />
+  </Folder>
+</Solution>

@@ -73,18 +73,18 @@ controls. Corrected primary-button contrast, derived-window themes, dark selecte
 tabs/dropdowns, and edition display labels. No personal sources were read or imported.
 
 The published build and package license notices are local under ignored
-`artifacts/PersonalLibrary`. Repository-root normal/demo shortcuts were generated.
+`artifacts/Scrinium`. Repository-root normal/demo shortcuts were generated.
 A Windows GitHub Actions build/check workflow is included but has not run remotely.
 
 ## Library cleanup and EPUB bibliography prototype
 
 - My Books uses visible status toggles and a separate shelf dropdown. Covers
   toggle selection during bulk edit and open details during regular browsing.
-- Bulk removal can remove entries from Personal Library alone or also send their
+- Bulk removal can remove entries from Scrinium alone or also send their
   entire Calibre book folders to Calibre's trash. Combined removal requires a
   selection from one Calibre library. The app previews and rechecks the selected
   source IDs, folders, and formats and backs up the profile before removing records.
-  Personal Library-only removal suppresses future imports of the same Calibre ID.
+  Scrinium-only removal suppresses future imports of the same Calibre ID.
 - The EPUB prototype browses extracted citations by section and text search.
   Possible local matches use normalized title and author evidence. Editable
   Markdown is stored separately. The Dominion EPUB yielded 411 bibliography
@@ -461,10 +461,10 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   ownership, metadata, and any previous reading records. These categories and
   Reference only stay out of reading counts and recommendation evidence.
   Goodreads refresh preserves the two new local categories.
-- Reviewed and removed 191 comic and manga records from Personal Library,
+- Reviewed and removed 191 comic and manga records from Scrinium,
   including 8 without the existing exclusion flag. Verified the pre-removal
   backup, checked that the 761 remaining book records were identical, and
-  reran the candidate audit. The operation used Personal Library-only removal.
+  reran the candidate audit. The operation used Scrinium-only removal.
   Goodreads and Calibre refreshes honor source IDs recorded on removal.
   Calibre also skips new records with explicit comic or manga evidence.
 - All 135 checks passed. Verified the category filters and bulk menu in the
@@ -1016,7 +1016,7 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
 - Reran the current EPUB bibliography reader across all 759 library records:
   207 available unique EPUBs, including retained manual imports, were scanned;
   552 records had no available linked EPUB. This was an explicitly authorized
-  personal-library operation, not an automatic import or a change to app behavior.
+  Scrinium operation, not an automatic import or a change to app behavior.
 - Created and verified a complete pre-rerun profile backup before saving. Applied
   two newly recovered bibliographies (919 entries combined) and 16 updates to
   existing bibliographies (40 additional entries plus extraction metadata changes).
@@ -1538,10 +1538,10 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   inventory. Archived Git integrity passed and the former path is absent. Windows
   interrupted the initial directory move; verified the partial locations against
   the inventory before safely completing the move with no failed files.
-- Regenerated both repository-root shortcuts for the Scrinium path and verified
-  their launch-script arguments and working directories. Open **Personal Library**
-  or **Personal Library - Demo** in `D:\Drake\git-projects\Scrinium`; the application
-  name and normal `%LOCALAPPDATA%/PersonalLibrary` profile location remain unchanged.
+- Regenerated the then-current normal/demo shortcuts for the Scrinium repository
+  path and verified their launch arguments and working directories. This transfer
+  initially retained the legacy application name and profile location; the later
+  full rebrand supersedes those shortcut and product names.
 - All 333 synthetic executable checks, the Release build (zero warnings/errors),
   and the self-contained Windows publish passed from Scrinium. The initial
   restricted-network run could not retrieve NuGet vulnerability data; the retry
@@ -1549,6 +1549,32 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
 - Updated README folder/launch guidance and the design's repository name. Private
   inventories, SHA-256 manifests, copy reports and validation logs remain ignored
   under `.local/transfer-verification/`.
+
+## Full Scrinium rebrand (December 4, 2026)
+
+- Renamed the application, window titles, dialogs, synthetic cover labels,
+  solution, projects, namespaces, assemblies, OCR resources/environment names,
+  HTTP user agents, published package and normal/demo shortcuts to Scrinium.
+  Updated documentation and source links throughout. The published executable is
+  `artifacts/Scrinium/Scrinium.exe`; use **Scrinium** or **Scrinium - Demo** in the
+  repository root. Shortcut generation removes only legacy generated links owned
+  by this checkout.
+- New profiles default to `%LOCALAPPDATA%/Scrinium`. Existing databases under
+  `%LOCALAPPDATA%/PersonalLibrary` continue opening in place when no Scrinium
+  database exists; neither profile is moved, merged, imported, or overwritten.
+  Settings shows the active location. `SCRINIUM_DATA_DIR` and `SCRINIUM_DOTNET`
+  are the current overrides; legacy names remain accepted for saved commands.
+  Normal launch clears both profile overrides. Database and backup formats remain
+  unchanged, preserving old backups and evidence.
+- All 339 checks passed, including six synthetic checks for new/default paths,
+  legacy file-byte preservation, reopening saved books/history/settings/evidence,
+  override precedence, empty-folder fallback and separate existing profiles.
+  Release build passed with zero warnings/errors and Windows publish passed.
+  NuGet vulnerability lookup required a retry with network access.
+- Isolated Windows verification confirmed the **Scrinium — TEST PROFILE** title,
+  visible test banner, Scrinium header and synthetic cover labels, and Settings'
+  isolated `.local/rebrand/ui/profile` path. No normal-profile data was opened.
+  Private logs and synthetic fixtures remain ignored under `.local/rebrand/`.
 
 ## Deliberate limitations and follow-ups
 
@@ -1574,5 +1600,6 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   dates, year-only finishes, or an unknown date. Start dates accept exact dates
   or an unknown date.
 
-The normal profile stays under `%LOCALAPPDATA%/PersonalLibrary`. Synthetic/test
+New normal profiles use `%LOCALAPPDATA%/Scrinium`; existing installations retain
+`%LOCALAPPDATA%/PersonalLibrary` when no Scrinium database exists. Synthetic/test
 profiles stay under ignored `.local/`; they are never copied into the normal profile.

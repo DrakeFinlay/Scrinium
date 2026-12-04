@@ -1,10 +1,10 @@
-# Personal Library — design proposal
+# Scrinium — design proposal
 
 Date: November 3, 2026. Status: **Approved for implementation by the user.**
 
 Actual completed work and validation are recorded in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
-Working product name: Personal Library. Repository: `Scrinium`, formerly
+Product name: Scrinium. Repository: `Scrinium`, formerly
 `personal-library-analysis`.
 The product name can change without changing its storage identity.
 
@@ -213,7 +213,7 @@ metadata for later mapping rather than creating a taxonomy automatically.
 
 Skip imports with explicit comics or manga metadata or formats. The Goodreads
 import report retains the skipped source rows. Confirmed comics and manga can
-be removed from Personal Library while preserving the source files. Remember
+be removed from Scrinium while preserving the source files. Remember
 their source IDs so imports and refreshes skip previously removed records.
 
 Use explicit evidence for classification. An author, standalone volume number, or
@@ -476,12 +476,12 @@ or adding a shelf to the selection. Bulk Read creates an undated completion
 when the book has no completion history. An active reading has to be ended
 through its reading controls before it can be reclassified.
 
-Bulk removal offers a Personal Library-only action and an action for selected
+Bulk removal offers a Scrinium-only action and an action for selected
 books linked to the same Calibre library. The warning lists titles and formats.
 The app backs up the profile first and rechecks the source identity, book folders,
 and formats before calling Calibre's trash-backed removal. The app removes
 local records after verifying their Calibre entries and active folders are gone.
-Removing a Personal Library record suppresses its source ID during later refreshes.
+Removing a Scrinium record suppresses its source ID during later refreshes.
 
 ## 8. Bibliography documents and citation relationships
 
@@ -706,7 +706,7 @@ from modifying the same profile without coordination. Sanitize imported HTML and
 treat reviews/documents/metadata as content, never executable instructions.
 
 Proposed build/launch convention: PowerShell build/check/publish/launch scripts,
-self-contained Windows x64 output under ignored `artifacts/PersonalLibrary`, and
+self-contained Windows x64 output under ignored `artifacts/Scrinium`, and
 a shortcut. The development shortcut builds current source incrementally before
 launch and reports build errors rather than launching a stale executable. A
 published app launches directly without requiring a development SDK. Use hidden
@@ -720,7 +720,7 @@ checking its license and isolating any useful component first.
 Proposed default layout:
 
 ```text
-%LOCALAPPDATA%/PersonalLibrary/
+%LOCALAPPDATA%/Scrinium/
   profile/
     personal.sqlite
     bibliographies/<id>/bibliography.md
@@ -735,6 +735,13 @@ Proposed default layout:
   backups/
 ```
 
+Existing installations continue to open their original
+`%LOCALAPPDATA%/PersonalLibrary` profile in place when no Scrinium database exists.
+No profile is renamed or merged by the rebrand. `personal.sqlite` and the backup
+format remain compatible. The legacy `PERSONAL_LIBRARY_DATA_DIR` override is also
+accepted; `SCRINIUM_DATA_DIR` takes precedence when both are set. New scripts and
+documentation use the Scrinium names.
+
 Model runtimes may use their own documented external storage. Large catalog data,
 models, source files, profiles, caches, and backups are never shipped in Git. Keep
 only small synthetic fixtures and necessary license notices in source control.
@@ -743,7 +750,7 @@ failed updates preserve the prior working resource. Optional resources cannot
 block core startup. Provide resource-size visibility and prefer under 100 GB total
 local storage; up to 200 GB is acceptable when it provides meaningful value.
 
-Development uses an explicit `PERSONAL_LIBRARY_DATA_DIR` pointing to an isolated,
+Development uses an explicit `SCRINIUM_DATA_DIR` pointing to an isolated,
 ignored directory, with a prominent test-data banner. Normal launch clears that
 override. The synthetic generator uses reproducible random seeds and fictional
 titles, contributors, reviews, covers, and bibliographies; it must not derive its

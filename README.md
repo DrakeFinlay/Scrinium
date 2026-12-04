@@ -1,4 +1,4 @@
-# Personal Library
+# Scrinium
 
 A personal Windows desktop book tracker with offline reading history,
 flexible shelves, statistics, bibliographies, and local recommendations.
@@ -34,13 +34,13 @@ Personal profiles, downloads, models, backups, and build output stay outside Git
 
 The repository is now **Scrinium**, formerly `personal-library-analysis`. Work
 from `D:\Drake\git-projects\Scrinium` and use the shortcuts in that folder.
-The application and existing profile retain the **Personal Library** name.
+The application, executable, and shortcuts are named **Scrinium**.
 The original checkout is archived under
 `D:\Drake\git-projects\.old\personal-library-analysis`.
 
 Requires Windows and a .NET 10 SDK. Scripts use an installed SDK, an optional
 `.tools/dotnet/dotnet.exe`, or the existing sibling Anki Stats SDK. Set
-`PERSONAL_LIBRARY_DOTNET` to choose an explicit SDK executable.
+`SCRINIUM_DOTNET` to choose an explicit SDK executable.
 
 ```powershell
 .\scripts\check.ps1
@@ -49,13 +49,25 @@ Requires Windows and a .NET 10 SDK. Scripts use an installed SDK, an optional
 .\scripts\launch.ps1 -Demo
 ```
 
-`Personal Library - Demo.lnk` opens a persistent synthetic library under `.local/demo`.
-The normal `Personal Library.lnk` opens the independent profile under
-`%LOCALAPPDATA%/PersonalLibrary`, initially empty. Shortcuts rebuild current source
+`Scrinium - Demo.lnk` opens a persistent synthetic library under `.local/demo`.
+The normal `Scrinium.lnk` opens your saved library. New installations use
+`%LOCALAPPDATA%/Scrinium`. Existing installations automatically keep using
+`%LOCALAPPDATA%/PersonalLibrary` when no Scrinium database exists, preserving
+books, covers, bibliographies, settings, history, and backups in place. There is
+no re-import or combining of profiles. **Settings → Open profile folder** shows
+the location in use. Close old copies of the app before opening Scrinium.
+Shortcuts rebuild current source
 before launch and write build failures to `.tools/launch.log`. Close running copies
 before publishing a replacement build. The published
-`artifacts/PersonalLibrary/PersonalLibrary.exe` launches directly without an SDK.
+`artifacts/Scrinium/Scrinium.exe` launches directly without an SDK.
 Keep the accompanying binaries, notices, and license files together.
+
+Regenerate shortcuts with `scripts/create-shortcut.ps1` after updating. It creates
+**Scrinium** and **Scrinium - Demo** and removes the old generated shortcuts for
+this checkout. Existing `PERSONAL_LIBRARY_DATA_DIR` and `PERSONAL_LIBRARY_DOTNET`
+overrides remain supported for compatibility; use `SCRINIUM_DATA_DIR` and
+`SCRINIUM_DOTNET` for new commands. Both profile overrides are cleared by normal
+shortcut launch. Existing backup ZIP files remain compatible.
 
 ## Using the first build
 
@@ -121,7 +133,7 @@ shown**, choose a status or enter a shelf or group name, then apply. Changing fi
 keeps only the selected books still in the results. Marking a book Read in bulk
 leaves the date unknown when the book has no prior completion.
 
-Use **Remove selected** in bulk edit to review removal from Personal Library
+Use **Remove selected** in bulk edit to review removal from Scrinium
 or both libraries. The combined action uses Calibre's trash and includes every
 format in each selected Calibre entry. Close Calibre before confirming that
 action. A personal-only removal skips the record on later Calibre refreshes.
@@ -198,7 +210,7 @@ manual backup, and validated restore preview. Daily backups happen after changes
 Backup errors are shown without discarding saved changes. Each backup includes the
 database, covers, and bibliography files/revisions.
 
-For isolated verification, set `PERSONAL_LIBRARY_DATA_DIR` to a folder under
+For isolated verification, set `SCRINIUM_DATA_DIR` to a folder under
 `.local/` and confirm the TEST PROFILE banner. `--demo` seeds only an empty isolated
 profile. Normal shortcut launch clears the override. Do not use personal imports as
 test fixtures or commit them to Git.

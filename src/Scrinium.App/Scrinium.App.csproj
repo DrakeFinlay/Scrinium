@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><AssemblyName>Scrinium</AssemblyName>
+    <Product>Scrinium</Product><Title>Scrinium</Title>
+    <Description>Scrinium — reading history, book collections, and bibliographies.</Description>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Scrinium.Infrastructure/Scrinium.Infrastructure.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="BibliographyOcr.ps1" LogicalName="Scrinium.BibliographyOcr.ps1" /></ItemGroup>
+</Project>
