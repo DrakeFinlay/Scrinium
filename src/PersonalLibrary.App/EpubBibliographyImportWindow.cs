@@ -66,6 +66,7 @@ internal sealed class EpubBibliographyImportWindow : Window
             var selected = candidate;
             await Run(() => store.ApplyEpubBibliography(selected), _ => DialogResult = true);
         };
+        if (!string.IsNullOrWhiteSpace(linkedPath)) Loaded += (_, _) => analyze.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Closing += (_, args) => { if (busy) args.Cancel = true; };
 
         async Task Run<T>(Func<T> work, Action<T> completed)
@@ -85,7 +86,6 @@ internal sealed class EpubBibliographyImportWindow : Window
     public static string? LinkedEpub(Book book)
     {
         if (book.Calibre is not { } source) return null;
-        var file = source.Metadata.Files.FirstOrDefault(file => file.Format.Equals("EPUB", StringComparison.OrdinalIgnoreCase));
-        return file == null ? null : CalibreImporter.ResolvePath(source.LibraryFolder, file.RelativePath);
+        return CalibreFiles.Find(source, "EPUB");
     }
 }

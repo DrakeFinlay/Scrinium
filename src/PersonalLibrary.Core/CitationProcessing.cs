@@ -22,7 +22,7 @@ public static class CitationProcessing
         CitationResolution.FullNote => "Complete note", _ => "Unresolved reference · needs review"
     }) + (info.IdentityReviewed ? " · identity reviewed" : info.CanConnect ? " · identity inferred" : "");
     private static readonly Regex Publication = new(@"\((?<publication>(?:[^()]|\([^()]*\)){3,350}?\b(?<year>1[4-9]\d{2}|20\d{2})\b[^()]{0,60})\)", RegexOptions.CultureInvariant);
-    private static readonly Regex Number = new(@"^\s*(?<number>\d{1,3})[.)]?\s+(?=\p{L})");
+    private static readonly Regex Number = new(@"^\s*(?<number>\d{1,5})(?:[.)]\s*|\s+)(?=\p{L})");
     private static readonly Regex Heading = new(@"^(?:Chapter\s+[\dIVXL]|Notes$|Bibliography$|References$)", RegexOptions.IgnoreCase);
 
     public static string WorkKey(string title, string author) => "work:" + Hash(Compact(title) + "|" + string.Join("|",
@@ -35,8 +35,7 @@ public static class CitationProcessing
     public static EpubCitation[] ReadText(string text, IReadOnlyDictionary<string, CitationWorkIdentity>? identities = null, string evidenceSource = "")
     {
         var inputs = new List<EpubCitation>(); var section = "Pasted or scanned notes"; var source = "bibliography.md";
-        var separated = Regex.Replace(text.Replace("\r", ""), @"\n(?=[\p{L}’'\- ]{2,60},\s+[\p{L}])", "\n\n");
-        foreach (var part in Regex.Split(separated, @"\n\s*\n|\n(?=\d{1,3}[.)]?\s+\p{L})"))
+        foreach (var part in TextBlocks(text))
         {
             var block = part.Trim();
             if (block.StartsWith("## Photo:", StringComparison.Ordinal)) { source = block.TrimStart('#', ' '); continue; }
@@ -45,6 +44,12 @@ public static class CitationProcessing
             inputs.Add(new(inputs.Count + 1, section, block, "", "", source, null, EvidenceSource: evidenceSource));
         }
         return Process(inputs, identities);
+    }
+
+    internal static string[] TextBlocks(string text)
+    {
+        var separated = Regex.Replace(text.Replace("\r", ""), @"\n(?=[\p{L}’'\- ]{2,60},\s+[\p{L}])", "\n\n");
+        return Regex.Split(separated, @"\n\s*\n|\n(?=\d{1,5}(?:[.)]\s*|\s+)\p{L}|[^\r\n]{3,300}\s+[—–]\s+[\p{Lu}\p{Lo}])");
     }
 
     public static EpubCitation[] Process(IEnumerable<EpubCitation> inputs, IReadOnlyDictionary<string, CitationWorkIdentity>? identities = null)

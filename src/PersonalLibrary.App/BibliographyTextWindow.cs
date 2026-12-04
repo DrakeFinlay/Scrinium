@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using Microsoft.Win32;
 using PersonalLibrary.Core;
 using PersonalLibrary.Infrastructure;
@@ -48,6 +49,30 @@ internal sealed class BibliographyTextWindow : Window
         };
         System.Windows.Automation.AutomationProperties.SetName(text, "Bibliography text");
         root.Children.Add(text);
+        var interpretation = Ui.Text("Reading citation text…", 13, "MutedBrush");
+        interpretation.TextWrapping = TextWrapping.Wrap; footer.Children.Insert(0, interpretation);
+        var librarySnapshot = store.Books();
+        var parseTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
+        var draftVersion = 0; var closed = false;
+        text.TextChanged += (_, _) => { draftVersion++; parseTimer.Stop(); parseTimer.Start(); };
+        parseTimer.Tick += async (_, _) =>
+        {
+            parseTimer.Stop(); var version = draftVersion; var draft = text.Text;
+            interpretation.Text = "Interpreting references locally…";
+            try
+            {
+                var result = await Task.Run(() =>
+                {
+                    var entries = BibliographyMatches.ReadText(draft, librarySnapshot, store.CitationIdentities().Entries);
+                    var identified = entries.Where(entry => entry.Interpretation?.CanConnect == true).ToArray();
+                    var matched = identified.SelectMany(entry => BibliographyMatches.Find(entry, librarySnapshot.Where(item => item.Id != book.Id))).Select(item => item.Id).Distinct().Count();
+                    return $"{identified.Length:N0} identified references · {matched:N0} books matched in My Books · {entries.Count(entry => entry.Interpretation is { CanConnect: false, Resolution: not CitationResolution.FullNote }):N0} need interpretation review. Saving updates citation connections automatically; original text is preserved.";
+                });
+                if (!closed && version == draftVersion) interpretation.Text = result;
+            }
+            catch (Exception ex) { if (!closed && version == draftVersion) interpretation.Text = "Could not interpret references: " + ex.Message + " Your text can still be saved."; }
+        };
+        Loaded += (_, _) => parseTimer.Start();
         var edit = new Button { Content = "Edit bibliography" };
         var scan = new Button { Content = "Scan images…" };
         var adjust = new Button { Content = "Adjust photo areas…", ToolTip = "Optional manual retry for photos the automatic scan could not read correctly." };
@@ -63,7 +88,7 @@ internal sealed class BibliographyTextWindow : Window
                 ["Possible matches only. OCR can lose formatting; unrecognized text is preserved in the text editor. Review and correct before saving."], entries, 0);
             new EpubBibliographyWindow(store, book, preview, showAlternate: false, draftPreview: true) { Owner = this }.ShowDialog();
         });
-        var save = Ui.Button("Save bibliography", () =>
+        var save = Ui.Button("Save bibliography and update connections", () =>
         {
             if (string.IsNullOrWhiteSpace(text.Text))
                 throw new InvalidOperationException("Paste citation text or scan images before saving.");
@@ -174,6 +199,7 @@ internal sealed class BibliographyTextWindow : Window
         };
         Closed += (_, _) =>
         {
+            closed = true; parseTimer.Stop();
             try { staging?.Delete(recursive: true); }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }

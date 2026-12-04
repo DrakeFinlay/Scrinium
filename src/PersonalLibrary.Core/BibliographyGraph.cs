@@ -1,6 +1,6 @@
 namespace PersonalLibrary.Core;
 
-public sealed record BibliographyNode(string Key, string Title, string Author, Guid? BookId, bool HasBibliography, string Identity)
+public sealed record BibliographyNode(string Key, string Title, string Author, Guid? BookId, bool HasBibliography, string Identity, bool IsRead = false)
 {
     public string Label => Title + (Author.Length == 0 ? "" : " · " + Author);
 }
@@ -98,7 +98,8 @@ public sealed class BibliographyGraph
         string Local(Book book)
         {
             var key = "book:" + book.Id;
-            nodes.TryAdd(key, new(key, book.Title, book.Author, book.Id, citations[book.Id].Length > 0, "My Books · inferred match")); return key;
+            nodes.TryAdd(key, new(key, book.Title, book.Author, book.Id, citations[book.Id].Length > 0, "My Books · inferred match",
+                book.Status == ReadingStatus.Read || book.Readings.Any(reading => reading.Outcome == ReadingOutcome.Completed))); return key;
         }
         var textOnly = 0;
         foreach (var source in books.Where(book => citations[book.Id].Length > 0))
@@ -134,5 +135,5 @@ public sealed class BibliographyGraph
             citations.Count(pair => pair.Value.Length > 0), textOnly);
     }
 
-    private static string Key(string title) => CitedRecommendations.TextKey(title).Replace(" ", "");
+    private static string Key(string title) => BibliographyMatches.TitleKey(title).Replace(" ", "");
 }

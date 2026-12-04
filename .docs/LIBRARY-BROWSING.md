@@ -11,6 +11,33 @@ Blank positions remain last in both directions. The table also shows **Date
 added** and can sort by that date, Title, or Author. Date added is the known
 library-addition date, not the date of the latest edit or a later status change.
 
+When adding a new **To read** book through **+ Add a book**, leave **Book &
+editions → To-read position** blank to append it after the highest numbered
+To read book. An empty list starts at 1; a highest position of 37 produces 38.
+The assigned number appears after saving. Enter a positive whole number to use
+a specific position. Existing positions are not renumbered, and imported or
+previously saved unknown positions remain unknown unless you edit them.
+
+On **Home**, **Recently changed books** fills the available column height. Its
+heading stays visible while the ten recent entries scroll independently of the
+currently-reading list when necessary.
+
+### One-time numbering cleanup
+
+The assisted December 4, 2026 cleanup assigned the 156 then-unnumbered To read
+books positions **136–291**, after the existing highest position of 135. It used
+their saved last-modified dates from oldest to newest, breaking date ties by title
+and then book ID. Existing numbers were preserved. Assigned numbers are local
+choices, so later imports preserve them. Excluded books and other reading statuses
+were outside this cleanup.
+
+To see the result, open **My Books → To read**, choose **Refresh library**, and
+sort by **To-read position → Ascending**. Choose **Show all books** to see beyond
+the first 50. The original dates and per-book assignments remain in the private
+cleanup report; the operation records new modification times and change-history
+entries. This was a backed-up, one-time data cleanup, not automatic renumbering
+of existing books whenever the app opens.
+
 ## Filter by status, shelf, and group
 
 1. Choose a reading status on the far left: **To read**, **Read**, **Reading**, or
@@ -45,6 +72,67 @@ keeping filters and the current result limit. **Covers** remains available with
 the same filters and result limit. **Display…** controls the cover layout and fonts.
 View and filter choices last for the app session; a new session starts at To read
 and Table.
+
+## Subject shelves and the one-time cleanup
+
+A subject shelf is independent of reading status. A book can be **Unclassified**
+and still belong to **history**, for example. Adding a subject does not mark it
+To read, start a reading, or change its position. Several subject shelves may
+overlap on the same book.
+
+The authorized November 26, 2026 cleanup added subject memberships to selected
+Unclassified and To read books. It introduced **politics-and-society** for
+political institutions, public affairs and social criticism, and **education**
+for schooling and educational theory. It also used the established subject
+shelves. This was a one-time reviewed data operation; the app does not classify
+future additions automatically.
+
+To see the results, open **My Books**, clear the search, and select one of the
+new or existing subjects from **All shelves**. Choose **To read** for that
+reading list, **Unclassified** for books whose status is still unclassified,
+or **All** to see both. Use **Refresh library** if the view was already open.
+These are shelf names, not To-read groups.
+
+The cleanup preserved all existing memberships, including **favorites**,
+**university**, **college**, **partially-read**, and **did-not-finish**. It did
+not change reading statuses, history, ownership or personal writing. Philosophy
+additions used clearly explicit nonfiction philosophy; philosophical fiction
+and borderline essays were left without new philosophy memberships. Older
+memberships were retained even where they differ from this rule. Books without
+a clear fit remain without a new subject, which is an acceptable result.
+
+To refine a subject later, open the book, edit its shelves, and save. The
+one-time operation created a verified full backup and retained a private
+per-book additions report outside Git in `.local/shelf-cleanup/`.
+
+## Reviewed duplicate cleanup
+
+The November 26, 2026 one-time cleanup combined 26 reviewed duplicate pairs.
+For 23 pairs, the Goodreads-linked record remained, with its title, status,
+rating, review, selected edition, ordering and reading history preserved. Three
+pairs without Goodreads links were merged only after the user approved the
+surviving records and physical-copy decisions. Editions, ownership, shelf/group
+memberships, plans and personal writing were carried into the retained record.
+
+Fourteen undated markers from duplicate records are retained as **Superseded by
+Goodreads import**, rather than counted as extra completed or partial readings.
+The original states remain in change history and the verified pre-cleanup
+backup. Bibliographies from four duplicate records were copied intact to their
+retained records. Original evidence files remain intact as well.
+
+Use **Refresh library** in My Books to reload the results. Search the retained
+title, open the book, and use **Book & editions** to inspect its editions and
+ownership. Its **Change history** includes events from both records. Close and
+reopen Statistics or Discovery if either was open before the cleanup.
+
+The Japanese reading goal the user wanted separate was retained. Different
+authors' similarly titled works, distinct volumes, and collections containing
+additional works also remain separate. The private per-pair report, decisions,
+source evidence, ID mapping and verification are in ignored
+`.local/duplicate-cleanup/`; the inventory is not in Git. This was a reviewed
+data cleanup, not an automatic merge rule or a change to the app's normal
+**Review duplicates** workflow. Future warnings still require checking identity,
+volume and collection scope before merging.
 
 ## Positions, dates, and Goodreads recovery
 

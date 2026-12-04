@@ -59,6 +59,7 @@ public static partial class CitedRecommendations
             var line = ListPrefix().Replace(lines[index].Trim(), "");
             var match = MarkedCitation().Match(line);
             if (!match.Success) match = PrintedCitation().Match(line);
+            if (!match.Success) match = TitleAuthorCitation().Match(line);
             if (!match.Success) continue;
             var author = match.Groups["author"].Value.Trim(' ', ',', '.', ':');
             var title = match.Groups["title"].Value.Trim(' ', '.', '*', '_');
@@ -113,6 +114,9 @@ public static partial class CitedRecommendations
 
     [GeneratedRegex(@"^(?<author>[\p{L}’'\- ]+,\s+[\p{L}’'\- ]+)\.\s+(?<title>[^.?!“""\r\n]+)[.!?]\s+[^:.]{2,60}:\s+.+?\b(?:1[4-9]\d{2}|20\d{2})\b")]
     private static partial Regex PrintedCitation();
+
+    [GeneratedRegex(@"^(?<title>[^\r\n]{3,300}?)\s+[—–]\s+(?<author>[\p{Lu}\p{Lo}][\p{L}\p{M}’'.,&;()\- ]{1,99})$")]
+    private static partial Regex TitleAuthorCitation();
 
     [GeneratedRegex(@"\bdoi\s*:|doi\.org/|\b\d+\s*\(\d+\)\s*[:,]|\b(?:vol|no)\.\s*\d+\s*[:,]\s*\d+[-–]\d+", RegexOptions.IgnoreCase)]
     private static partial Regex NonBookCitation();

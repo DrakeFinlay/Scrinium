@@ -64,7 +64,7 @@ internal sealed class BookEditor : Window
         groups = Ui.Input(metadata, "To-read groups (comma separated)", string.Join(", ", book.ToReadGroups));
         ShelfSuggestions.Attach(groups, store.LibraryNames(groups: true));
         groups.ToolTip = "Create your own groups, for example Research for a book. A book can belong to several groups. Clear this field to remove all its groups.";
-        toReadPosition = Ui.Input(metadata, "To-read position (1 or higher; blank if unknown)", book.ToReadPosition?.ToString() ?? "");
+        toReadPosition = Ui.Input(metadata, "To-read position (1 or higher; new books append if blank)", book.ToReadPosition?.ToString() ?? "");
         dateAdded = Ui.Input(metadata, "Date added to library (YYYY-MM-DD; blank if unknown)", book.DateAdded?.ToString("yyyy-MM-dd") ?? "");
         excluded = Check(metadata, "Excluded content (manga/comics or outside this library's scope)", book.Excluded);
         metadata.Children.Add(Ui.Heading("Editions & ownership", 23));
@@ -182,6 +182,8 @@ internal sealed class BookEditor : Window
         references.Children.Add(extracted);
         RenderExtracted();
         bibliography = Ui.Input(references, "Personal bibliography Markdown", originalBibliography.Text, true);
+        var pasteHelp = Ui.Text("Saving interprets pasted references and updates bibliography connections automatically. Title — Author lists and publication-style notes are supported; ambiguous passages remain available for review.", 13, "MutedBrush");
+        pasteHelp.TextWrapping = TextWrapping.Wrap; references.Children.Add(pasteHelp);
         references.Children.Add(Ui.Text(store.BibliographyPath(book.Id), 12, "MutedBrush"));
         AddTab(tabs, "Bibliography", references);
         if (book.Calibre is { } calibre) AddTab(tabs, "Calibre", CalibreDetails(calibre));
@@ -292,14 +294,15 @@ internal sealed class BookEditor : Window
         panel.Children.Add(Ui.Heading("Ebook files", 20));
         foreach (var file in metadata.Files)
         {
-            var path = CalibreImporter.ResolvePath(source.LibraryFolder, file.RelativePath);
+            var path = CalibreFiles.Find(source, file.Format);
             if (File.Exists(path))
             {
                 var canOpen = Path.GetExtension(path).ToLowerInvariant() is ".epub" or ".pdf" or ".mobi" or ".azw3" or ".azw" or ".djvu";
                 panel.Children.Add(Ui.Button(canOpen ? $"Open {file.Format}" : $"Show {file.Format} folder", () =>
                 {
                     if (!File.Exists(path)) throw new IOException("This ebook moved or is unavailable. Refresh the Calibre connection.");
-                    Process.Start(new ProcessStartInfo(canOpen ? path! : Path.GetDirectoryName(path)!) { UseShellExecute = true });
+                    if (canOpen) EbookFileLauncher.Open(path!);
+                    else Process.Start(new ProcessStartInfo(Path.GetDirectoryName(path)!) { UseShellExecute = true });
                 }));
             }
             else panel.Children.Add(Ui.Text($"{file.Format} file unavailable. Refresh the Calibre connection after it is restored.", 13, "MutedBrush"));
@@ -593,7 +596,8 @@ internal sealed class BookEditor : Window
         ReadingRules.Validate(book);
         foreach (var edition in book.Editions)
             if (pendingCovers.TryGetValue(edition.Id, out var cover)) edition.CoverFile = store.ImportJpegCover(cover);
-        store.Save(book);
+        store.SaveFromEditor(book);
+        toReadPosition.Text = book.ToReadPosition?.ToString() ?? "";
         pendingCovers.Clear();
         if (bibliography.Text != originalBibliography.Text) originalBibliography = store.SaveBibliography(book.Id, bibliography.Text, originalBibliography.Hash);
         changed = false; Title = book.Title;

@@ -29,6 +29,15 @@ identity decisions until the source text is saved.
 
 ## What happens automatically
 
+- Yearless `Title — Author` / `Title – Author` lists are interpreted line by
+  line, including numbered entries and note numbers without a following space.
+  Saving pasted text feeds the same matching/connection pipeline as EPUB notes;
+  the paste editor reports identified, locally matched and unresolved counts.
+- Local title matching ignores supported edition branding such as Penguin
+  Classics. Unicode accents normalize consistently in creator comparisons;
+  meaningful parenthetical titles, volume distinctions and author mismatches
+  remain distinct. No arbitrary choice is made between equally matching books.
+
 - Full publication references in supported note patterns are separated, including
   several references separated by semicolons, translation prose, or a page locator
   followed by another publication. Bibliography entries with recognizable author,

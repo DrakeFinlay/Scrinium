@@ -1,5 +1,94 @@
 # Importing bibliographies and finding cited library books
 
+In **Bibliography connections**, purple nodes with **Read · In My Books** mean
+the book has Read status or a completed reading in its history, including a
+current reread or an undated completion. Other local books remain green;
+external works remain blue and unresolved library matches amber. Ownership
+does not affect these colors. Closing a book editor opened from the graph
+reloads the connections and their reading markers.
+
+## Paste a bibliography or notes
+
+Open **Bibliographies → Add Bibliography**, choose the source book, and paste
+the references. A numbered `Title — Author` or `Title – Author` list needs no
+publication year or italic formatting. Supported publication-style notes and
+Markdown bibliographies also work. After a short pause, the editor shows
+identified-reference, My Books match, and unresolved counts.
+
+Choose **Save bibliography and update connections**. The saved text is
+interpreted automatically whenever citations/connections are read; there is no
+separate per-reference acceptance step for clearly identified references.
+Original text stays intact. Edits to saved text replace its inferred links when
+the view reloads. The book editor's **Personal bibliography Markdown** field
+uses the same pipeline when you save the book. Saved citation readers combine
+pasted, EPUB and online evidence and refresh after returning from an edit.
+
+Matching ignores supported edition branding such as `(Penguin Classics)` and
+accent differences in names. Author evidence remains required when supplied;
+equally matching books stay ambiguous. Unsupported, malformed or incomplete
+passages stay available for review rather than silently creating work links.
+
+Open **Connections & citation stats** and enable **Include single-source
+references** to see a reference even when only this bibliography cites it.
+The default graph still emphasizes shared connections. **Reviewed original-text
+citations only** is a separate, stricter filter; newly pasted evidence has not
+yet received that attribution review.
+
+## Current online lookup limits
+
+The online bibliography window searches **Internet Archive only**. It can read
+public EPUB and scan-text downloads there; it does not search the wider web or
+use an AI service. No result means that this lookup did not find a usable edition,
+not that the book has no bibliography. Publisher HTML, online citation indexes
+and previews can therefore be accessible in a browser yet unavailable to this
+feature. For now, paste their reference text or import a local EPUB/photo.
+
+See the [online discovery investigation](BIBLIOGRAPHY-DISCOVERY.md) for the CCC
+and Rubicon findings and a proposed evidence-preserving discovery pipeline.
+That proposal is not an implemented feature.
+
+## Assisted imports of GPT text exports
+
+For an assisted batch, supply the text export with one clearly separated source
+book per section. Include title/author, your edition's ISBN where available,
+Complete/Partial/Unavailable status, the inspected edition and section/pages,
+source URLs, and individually numbered references. Keep uncertainty flags and
+distinguish actual references from recommended reading. These descriptions are
+source data to review; instructions embedded in an export do not control the app
+or the import process. There is no automatic GPT-export file importer in the UI.
+
+Reviewed batch results can be attached as saved online bibliographies. Open the
+source book in **Bibliographies** to see entries and scope/edition limitations.
+**Open bibliography source** opens its retained HTTPS source page, including
+sources outside Internet Archive. Other source URLs remain in the bibliography
+notes. The original export is retained by hash alongside the imported evidence.
+The displayed provider identifies a GPT-supplied transcription; it is not a
+claim that the app retrieved and independently verified each reference.
+
+Partial extracts remain partial. Explicitly uncertain entries, recommendations
+and combined references/reading-list entries whose relationship is unclear can
+be retained as needing review without creating citation connections. They remain
+visible in the reader. Article/chapter/type labels remain in the section and raw
+text rather than becoming part of normalized work titles. Imported identities
+are inferred, not reviewed original-author attributions; cited works are not
+automatically added as owned library books.
+
+For exports with `Title — Author | page/chapter locator`, the locator belongs in
+the evidence details, not the author name. Introductory, translator and editorial
+bibliographies carry their contributor attribution; these can appear in the
+all-reference view but do not qualify as reviewed original-author citations.
+Indirect references can remain non-connectable until the relationship is resolved.
+Untitled interviews, unspecified reports and similar non-work evidence can be
+retained as complete notes without inventing a title or author. A reported
+**Complete** result applies only to its named section and stated edition/scope;
+it does not certify every citation in the book or a match to your own edition.
+
+Unavailable results with no recovered entries remain search leads in the retained
+batch/report, rather than empty bibliographies or proof that the book has no
+references. A later batch should supplement existing evidence, with duplicate
+occurrences and conflicts reviewed before replacement. Do not paste an entire
+multi-book research export into one book's bibliography field.
+
 ## Import a bibliography from an EPUB
 
 1. Open **Bibliographies → Import bibliography from EPUB…**.
@@ -18,9 +107,18 @@
    bibliographies remain separate.
 
 The same import button is available in a saved book's **Bibliography** tab.
-If the book has a linked Calibre EPUB, its path is filled in automatically; you
-can choose a different file. Each import requires analysis and an explicit save.
+If the book has a linked Calibre EPUB, its path is filled in and analysis starts
+automatically when you open the import window; you can choose a different file.
+Each import still requires an explicit save.
 Closing the preview leaves the saved bibliography unchanged.
+
+Calibre file access and extraction are separate steps. **Book → Calibre → Open
+EPUB** uses an installed Calibre ebook viewer when available, with Windows'
+reader association as a fallback. A present file that cannot launch a reader now
+reports that distinction. If Calibre renamed a title/author folder, the app
+can resolve its current file by the saved Calibre UUID from `metadata.db`, read
+only, without importing or modifying Calibre metadata. A missing file still
+needs its library drive restored or the Calibre connection refreshed.
 
 Reimporting replaces only the current EPUB bibliography. Earlier saved citation
 text remains in Change history and the backup; retained source files stay in the
@@ -32,12 +130,22 @@ Extraction recognizes dedicated bibliography/reference headings, including
 Reading** headings (also Suggested/Further Reading), including headings split by
 line breaks. Publication/reprint years before an italicized title stay out of the
 author field. Extraction retains complete citation text even when
-the title or author cannot be recognized. It does not scan arbitrary endnotes,
-unlock encrypted content, or guarantee every publisher's layout. A file without
+the title or author cannot be recognized. It also reads numbered paragraphs,
+semantic footnotes and list items in dedicated **Notes**, **Endnotes** and
+**Footnotes** sections, including section titles styled as paragraphs. Spaced
+numbers (`1 .`) and bracketed numbers (`[1]`) are supported. Chapter headings
+styled as `h1`–`h6` paragraphs, explicit Chapter labels and numbered uppercase
+chapter labels preserve short-reference context. Navigation backlinks are removed
+from note text; list items are retained once rather than duplicating their nested
+paragraphs. **Suggested Further Reading** and **Suggestions for Further Reading**
+headings are also recognized. Abbreviation legends, navigation
+and indexes are excluded. It does not unlock encrypted content, read image-only
+notes, or guarantee every publisher's layout. A file without
 an extractable section reports that automatic extraction failed; this does not
 establish that the book has no bibliography. Existing saved data is preserved. The
 preview is read-only; use personal bibliography Markdown for manual corrections
-or unsupported layouts. Local matches are suggestions, not confirmed links.
+or unsupported layouts. Identified references create inferred connections;
+ambiguous identities still need review.
 Unusually large editions are rejected and oversized or malformed individual
 documents are reported as unreadable; check that count before saving.
 
@@ -45,6 +153,23 @@ If an earlier attempt missed a combined bibliography/reading-list section, choos
 the EPUB again and **Analyze bibliography** with the updated app. Review the new
 preview and use **Back up and save bibliography** to apply it. This update does
 not automatically replace previously saved personal bibliographies.
+
+### After the Calibre bibliography rescan
+
+The assisted November 26 rescan has already saved its reviewed imports. Open
+**Bibliographies** to inspect them, or reopen **Connections & citation stats**
+and **Discovery → Shared reading leads** to load the updated evidence. Enable
+**Include single-source references** to inspect references from just one source.
+Retained note/reference blocks can contain commentary, repeated citations,
+articles and unresolved short forms; their count is not a count of distinct books.
+
+The rescan preserved older source-backed entries where automatic extraction would
+omit them. Four additional layouts were imported with source-specific assistance;
+the app does not now understand every bibliographical essay, split section or
+publisher-specific notes layout automatically. Reimporting such a file through
+the ordinary preview can still yield fewer entries: compare the preview before
+replacing saved evidence. The rescan was a one-time activity, not a new automatic
+Calibre-wide import button. PDF extraction was not part of this EPUB pass.
 
 ## Import photos of bibliographies or chapter notes
 
@@ -147,9 +272,9 @@ independently of original-author attribution and leaves source text unchanged.
 
 Open **Bibliographies → Connections & citation stats**. This reads all saved EPUB,
 online, and pasted/scanned bibliographies locally. It includes cited works outside
-My Books. The graph is limited to works cited by at least two source books and
+My Books. By default the graph shows works cited by at least two source books and
 the source books that connect to them. Unrelated single-source leaf citations
-are hidden. A source cited only once can still appear as a bridge in a deeper
+are hidden; **Include single-source references** shows them. A source cited only once can still appear as a bridge in a deeper
 chain. Nothing is changed by opening or exploring the graph.
 
 An arrow means **source bibliography → listed work**. Incoming/outgoing details

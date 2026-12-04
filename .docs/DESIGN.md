@@ -68,6 +68,8 @@ persists across rereads. Removing a section returns its books to Other books.
 The sidebar shows **Recently changed books**: the ten most recently saved books
 across reading statuses, excluding out-of-scope records. Reading updates, edits,
 imports, and batch saves count as changes. Cards open the book editor.
+The sidebar card stretches to the available height; its heading stays fixed
+above an independently scrolling recent-book list.
 Currently-reading books retain manual order. The Read next interface is retired.
 
 ### Discovery
@@ -121,7 +123,11 @@ The table defaults to numeric To-read position ascending, with a reversible
 direction control. Unknown positions sort last in both directions. Position,
 Date added, Title, and Author headers are sortable. Date added is an optional
 library-addition date independent of the last-change timestamp and shelf changes.
-Both fields are editable. Local corrections survive future imports. Goodreads
+Both fields are editable. Local corrections survive future imports.
+Editor-added new To read books with no entered position receive the highest
+current eligible To read position plus one (or 1 for an empty numbered list),
+stored as a local choice. Explicit positions and existing unknown/imported ranks
+are preserved; automatic append does not renumber other books. Goodreads
 supplies the canonical to-read shelf's position and its Date Added field;
 unrelated shelf positions are not global priority ranks. Recovery from saved
 source fields fills missing values only after a verified backup and records the
@@ -288,6 +294,19 @@ follow in a later release.
 6. Estimated height of the completed-book stack, with a simple visual and readable
    units such as centimeters, meters, or kilometers according to the total.
 
+### Owned unread backlog (Shame stats)
+
+Statistics shows owned unread works, remaining pages, recorded spending with
+separate MSRP, and estimated reading hours. All owned formats is the default;
+physical-only scope is also available. Sold copies, loans, completed works
+(including rereads), reference/music/art collections and excluded records do
+not contribute. Reading effort counts a work once; costs count held copies.
+Started/partial/DNF progress reduces remaining pages proportionally using its
+reading edition; To read begins a fresh full-length plan. Missing metadata and
+edition fallbacks are disclosed. Hours use 250 estimated words/page and a saved
+50–600 wpm slider, defaulting to the 238 wpm adult English nonfiction benchmark.
+See [Shame stats](SHAME-STATS.md) for usage, the source and calculation details.
+
 ### Library purchases
 
 Each saved edition can record an MSRP, a price paid, a vendor, and whether it
@@ -386,6 +405,14 @@ explain overlapping membership so counts are not mistaken for mutually exclusive
 totals. Cumulative books/pages-over-time charts are outside initial scope.
 
 ## 7. Adding books and importing sources
+
+Shelf photos use offline Windows OCR in all four reading orientations, with
+editable result tabs. The reader selects and corrects a title/author, searches
+existing books/catalogs, then explicitly saves each book through the normal
+editor. New entries default to physical ownership; existing records preserve
+their ownership/history. Automatic spine segmentation and bulk identity inference
+remain follow-ups. Photos are not copied into the profile and unsaved OCR is
+session-only. See [SHELF-PHOTOS.md](SHELF-PHOTOS.md).
 
 ### Manual entry and online search
 
@@ -550,6 +577,20 @@ alongside candidate publication references and possible library matches. Retain
 the original photo, prepared area, crop coordinates, rotation/layout evidence and
 raw OCR geometry on save. All detection/recognition stays offline and cancellable.
 Warn about possible missing note numbers; never fill in missing evidence.
+Yearless title–author dash lists and compact numbered notes are interpreted by
+the app on save/read, with identified/local/unresolved feedback in the paste
+editor. Supported edition branding is ignored during work-title matching;
+ambiguous matches remain unresolved. Saved citation readers combine all source
+types and reload after editing. Connections default to the shared network, with
+an explicit single-source option for inspecting individual bibliographies.
+Dedicated EPUB Notes/Endnotes/Footnotes sections contribute numbered paragraphs,
+semantic notes and implicit list items, including paragraph-styled section and
+chapter headings, with chapter context and without duplicate nested paragraphs
+or navigation backlinks. Spaced/bracketed note numbers and suggested-further-reading
+heading variants are supported. Abbreviation legends, navigation and indexes
+remain excluded. Linked Calibre EPUBs start analysis when the import window opens;
+saving remains explicit. Stale Calibre paths can recover from the read-only
+catalog by UUID, and opening an EPUB prefers an installed Calibre viewer.
 Text-PDF extraction, scanned-PDF OCR, manual EPUB section selection, and
 accepted citation edges remain later work.
 
@@ -557,6 +598,14 @@ For books without a local file, offer a user-initiated search of Internet
 Archive's public editions. Preview an identifiable bibliography from the
 chosen EPUB or public scan text, then save it with the edition link and source
 hash. Preserve local EPUB citations and editable Markdown alongside it.
+
+Assisted imports of supplied research exports can reuse the saved online-source
+reader, preserving the original export by hash, URLs, partial coverage and edition
+limitations. Recommended reading, mixed lists with unknown citation relationships
+and explicitly uncertain identities can retain non-connectable interpretations.
+Unavailable searches do not become empty bibliographies. The reader's source
+button opens the supplied HTTPS source page rather than assuming Internet Archive;
+this does not add general web discovery or a GPT-export file importer to the app.
 
 External incoming discovery may use OpenAlex/OpenCitations/Crossref after measuring
 coverage. An empty result means no known indexed result, not no citations. A

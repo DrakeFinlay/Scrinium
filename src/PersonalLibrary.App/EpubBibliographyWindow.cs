@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Windows;
@@ -36,8 +37,10 @@ internal sealed class EpubBibliographyWindow : Window
         var actions = new WrapPanel();
         header.Children.Add(actions);
         var onlineSource = bibliography.OnlineSource;
-        if (onlineSource != null && Uri.TryCreate(onlineSource.ItemUrl, UriKind.Absolute, out var sourcePage))
-            actions.Children.Add(Ui.Button("Open Internet Archive edition", () => PublicBibliographyWindow.OpenArchivePage(sourcePage)));
+        if (onlineSource != null && Uri.TryCreate(onlineSource.ItemUrl, UriKind.Absolute, out var sourcePage) &&
+            sourcePage.Scheme == Uri.UriSchemeHttps && sourcePage.UserInfo.Length == 0 && sourcePage.IsDefaultPort)
+            actions.Children.Add(Ui.Button("Open bibliography source", () =>
+                Process.Start(new ProcessStartInfo(sourcePage.AbsoluteUri) { UseShellExecute = true })));
         if (showAlternate)
         {
             var alternate = onlineSource == null ? store.ReadOnlineBibliography(book.Id) : store.ReadEpubBibliography(book.Id);
@@ -46,7 +49,9 @@ internal sealed class EpubBibliographyWindow : Window
                     new EpubBibliographyWindow(store, book, alternate, showAlternate: false) { Owner = this }.ShowDialog()));
         }
         var personal = Ui.Button("Open pasted or scanned text", () =>
-            new BibliographyTextWindow(store, book) { Owner = this }.ShowDialog());
+        {
+            new BibliographyTextWindow(store, book) { Owner = this }.ShowDialog();
+        });
         personal.Visibility = store.Bibliography(book.Id).Hash == null ? Visibility.Collapsed : Visibility.Visible;
         actions.Children.Add(personal);
         actions.Children.Add(Ui.Button("Add or edit text…", () =>
@@ -56,10 +61,10 @@ internal sealed class EpubBibliographyWindow : Window
         }));
         if (draftPreview) actions.Visibility = Visibility.Collapsed;
         var library = store.Books().Where(candidate => candidate.Id != book.Id).ToArray();
-        Row[] LoadRows() => (processedView ? store.ReadCitationEvidence(book.Id) : store.ProcessCitations(book.Id, bibliography.Entries))
+        Row[] LoadRows() => (!draftPreview ? store.ReadCitationEvidence(book.Id) : store.ProcessCitations(book.Id, bibliography.Entries))
             .Select(citation => new Row(citation, BibliographyMatches.Find(citation, library))).ToArray();
         var rows = LoadRows();
-        var sourceLabel = onlineSource == null ? bibliography.SourceFile
+        var sourceLabel = !draftPreview ? "All saved bibliography sources" : onlineSource == null ? bibliography.SourceFile
             : string.Join(" · ", new[] { onlineSource.Provider, onlineSource.Title, onlineSource.Date }.Where(value => value.Length > 0));
         var summary = Ui.Text("", 14, "MutedBrush"); header.Children.Add(summary);
         void Summary() => summary.Text = $"Identified references: {rows.Count(row => row.Citation.Interpretation?.CanConnect == true)} · Need interpretation review: {rows.Count(row => row.Citation.Interpretation is { CanConnect: false, Resolution: not CitationResolution.FullNote, Excluded: false })} · Possible library matches: {rows.Count(row => row.Matches.Length > 0)} · {sourceLabel}";
@@ -158,6 +163,18 @@ internal sealed class EpubBibliographyWindow : Window
         needsReview.Click += (_, _) => Populate();
         fullNotes.Click += (_, _) => Populate();
         Content = root;
+        var activated = false;
+        Activated += (_, _) =>
+        {
+            if (!activated) { activated = true; return; }
+            var fingerprint = list.SelectedItem is Row current ? CitationProvenance.Fingerprint(current.Citation) : null;
+            var section = sections.SelectedItem as string;
+            library = store.Books().Where(candidate => candidate.Id != book.Id).ToArray(); rows = LoadRows();
+            sections.ItemsSource = new[] { "All sections" }.Concat(rows.Select(row => row.Citation.Section).Distinct());
+            sections.SelectedItem = section; if (sections.SelectedIndex < 0) sections.SelectedIndex = 0;
+            Summary(); Populate();
+            if (fingerprint != null && list.Items.OfType<Row>().FirstOrDefault(row => CitationProvenance.Fingerprint(row.Citation) == fingerprint) is { } prior) list.SelectedItem = prior;
+        };
         Populate();
         if (selectedCitation != null && rows.FirstOrDefault(row => CitationProvenance.Fingerprint(row.Citation) == CitationProvenance.Fingerprint(selectedCitation)) is { } selected)
         {

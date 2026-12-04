@@ -21,12 +21,13 @@ internal sealed class BibliographyConnectionsWindow : Window
         var root = new DockPanel { Margin = new Thickness(18) }; Content = root;
         var header = new StackPanel(); DockPanel.SetDock(header, Dock.Top); root.Children.Add(header);
         header.Children.Add(Ui.Heading("Bibliography connections", 27));
-        var note = Ui.Text("Arrows: source bibliography → listed work. Incoming books list the selected work; outgoing references are listed by it. Shared connections only. Work identity and original-author attribution are separate; inspect the evidence.", 13, "MutedBrush");
+        var note = Ui.Text("Arrows: source bibliography → listed work. Shared connections are shown by default; include single-source references to inspect a new bibliography. Work identity and original-author attribution are separate; inspect the evidence.", 13, "MutedBrush");
         note.TextWrapping = TextWrapping.Wrap; header.Children.Add(note);
         var legend = new WrapPanel(); header.Children.Add(legend);
-        foreach (var (label, color) in new[] { ("In My Books", "#DFF1E3"), ("Not in My Books", "#C1DAFF"), ("Library match unresolved", "#FFE8B6") })
+        foreach (var (label, color) in new[] { ("Read · In My Books", "#E2D3FA"), ("In My Books · no completed reading", "#DFF1E3"), ("Not in My Books", "#C1DAFF"), ("Library match unresolved", "#FFE8B6") })
             legend.Children.Add(new Border { Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color)), Padding = new Thickness(9, 4, 9, 4), Margin = new Thickness(0, 0, 10, 8), Child = new TextBlock { Text = label, Foreground = Brushes.Black } });
         var originalOnly = new CheckBox { Content = "Reviewed original-text citations only (exclude editorial / further reading / chronology warnings)", IsChecked = originalTextOnly, Margin = new Thickness(0, 0, 0, 8) }; header.Children.Add(originalOnly);
+        var allReferences = new CheckBox { Content = "Include single-source references", Margin = new Thickness(0, 0, 0, 8) }; header.Children.Add(allReferences);
         var summary = Ui.Text("Loading saved bibliographies…", 13, "MutedBrush"); header.Children.Add(summary);
         var tabs = new TabControl(); root.Children.Add(tabs);
         var graphTab = new TabItem { Header = "Explore connections" }; var statsTab = new TabItem { Header = "Repeatedly cited works" }; tabs.Items.Add(graphTab); tabs.Items.Add(statsTab);
@@ -115,8 +116,8 @@ internal sealed class BibliographyConnectionsWindow : Window
             if (graph == null) return;
             detail.Children.Clear(); var work = graph.Nodes[key];
             Text(detail, work.Title, 20); Text(detail, work.Author); Text(detail, work.Identity, 12);
-            if (work.BookId is { } id) detail.Children.Add(Ui.Button("Open book", () => { if (store.FindBook(id) is { } book) new BookEditor(store, book) { Owner = this }.ShowDialog(); }));
-            Text(detail, $"Cited by {graph.CitedBy(key).Length} source books · {graph.References(key).Length} references in this shared network", 14);
+            if (work.BookId is { } id) detail.Children.Add(Ui.Button("Open book", async () => { if (store.FindBook(id) is { } book) { new BookEditor(store, book) { Owner = this }.ShowDialog(); await LoadGraph(); } }));
+            Text(detail, $"Cited by {graph.CitedBy(key).Length} source books · {graph.References(key).Length} references in this view", 14);
             Text(detail, "Incoming: bibliographies listing this work", 18);
             foreach (var edge in graph.CitedBy(key).OrderBy(e => graph.Nodes[e.Source].Title))
                 detail.Children.Add(Ui.Button(graph.Nodes[edge.Source].Title + $" ({edge.Evidence.Length} passages)", () => Connection(edge)));
@@ -151,7 +152,7 @@ internal sealed class BibliographyConnectionsWindow : Window
                 Text(detail, $"Source original year: {assessment.SourceOriginalYear?.ToString() ?? "unknown"} · Source edition: {assessment.Attribution.SourceEditionYear?.ToString() ?? "unknown"}\nListed work original year: {assessment.CitedOriginalYear?.ToString() ?? "unknown"} · Reference/edition year: {assessment.ReferenceYear?.ToString() ?? "unknown"}", 12);
                 if (assessment.Warning.Length > 0) Text(detail, assessment.Warning, 13);
                 Text(detail, evidence.Citation.Section + " · " + evidence.Citation.ArchiveEntry, 12); Text(detail, evidence.Citation.Text);
-                detail.Children.Add(Ui.Button("Open source bibliography", () => openSource(evidence.Source, evidence.Citation)));
+                detail.Children.Add(Ui.Button("Open source bibliography", async () => { openSource(evidence.Source, evidence.Citation); await LoadGraph(); }));
                 detail.Children.Add(Ui.Button("Review attribution / dates…", async () =>
                 {
                     if (new CitationReviewWindow(store, evidence.Source, evidence.Citation) { Owner = this }.ShowDialog() == true) await LoadGraph();
@@ -163,10 +164,10 @@ internal sealed class BibliographyConnectionsWindow : Window
         void Filter()
         {
             if (graph == null) return;
-            var found = graph.Nodes.Values.Where(n => graph.CitedBy(n.Key).Length > 1 && n.Label.Contains(search.Text.Trim(), StringComparison.CurrentCultureIgnoreCase))
+            var found = graph.Nodes.Values.Where(n => (allReferences.IsChecked == true || graph.CitedBy(n.Key).Length > 1) && n.Label.Contains(search.Text.Trim(), StringComparison.CurrentCultureIgnoreCase))
                 .OrderByDescending(n => graph.CitedBy(n.Key).Length).ThenBy(n => n.Title, StringComparer.CurrentCultureIgnoreCase).ToArray();
             choices.ItemsSource = found.Take(100).Select(n => new WorkRow(n, graph.CitedBy(n.Key).Length, graph.References(n.Key).Length)).ToArray();
-            searchCount.Text = found.Length > 100 ? $"First 100 of {found.Length} shared works · refine search" : $"{found.Length} shared works";
+            searchCount.Text = found.Length > 100 ? $"First 100 of {found.Length} works · refine search" : $"{found.Length} works";
         }
         search.TextChanged += (_, _) => Filter();
         choices.SelectionChanged += (_, _) =>
@@ -177,7 +178,7 @@ internal sealed class BibliographyConnectionsWindow : Window
         };
         var statistics = new DockPanel { Margin = new Thickness(12) }; statsTab.Content = statistics;
         var statsHeader = new StackPanel(); DockPanel.SetDock(statsHeader, Dock.Top); statistics.Children.Add(statsHeader);
-        Text(statsHeader, "Counts use the chosen attribution scope. All-reference counts include unreviewed/editorial/further-reading material and are not proof of original-author influence. Single-source evidence is statistical only; graph exploration requires a shared work.");
+        Text(statsHeader, "Counts use the chosen attribution scope. All-reference counts include unreviewed/editorial/further-reading material and are not proof of original-author influence. Enable Include single-source references to explore individual bibliographies.");
         statsHeader.Children.Add(Ui.Text("Filter repeated works (title / author)", 12, "MutedBrush")); statsHeader.Children.Add(statsSearch);
         System.Windows.Automation.AutomationProperties.SetName(statsSearch, "Filter repeated works (title / author)");
         statsHeader.Children.Add(includeSingle); statsHeader.Children.Add(statsCount);
@@ -205,11 +206,12 @@ internal sealed class BibliographyConnectionsWindow : Window
         toolbar.Children.Add(Ui.Button("Fit graph", () => Draw(true))); toolbar.Children.Add(zoom);
         async Task LoadGraph()
         {
-            var onlyOriginal = originalOnly.IsChecked == true; originalOnly.IsEnabled = choices.IsEnabled = toolbar.IsEnabled = false;
+            var onlyOriginal = originalOnly.IsChecked == true; var includeAll = allReferences.IsChecked == true;
+            originalOnly.IsEnabled = allReferences.IsEnabled = choices.IsEnabled = toolbar.IsEnabled = false;
             try
             {
                 corpus = await Task.Run(() => store.ReadBibliographyGraph(onlyOriginal));
-                graph = corpus.SharedNetwork();
+                graph = includeAll ? corpus : corpus.SharedNetwork();
                 summary.Text = $"Scope: {(onlyOriginal ? "reviewed original text" : "all reference material")} · {corpus.SourceBooks} bibliography sources · {graph.Statistics().Count(row => row.CitingBooks > 1)} shared cited works · {graph.Nodes.Count} works including connecting sources · {graph.Connections.Length} connections.";
                 Filter(); Stats();
                 var initial = focus != null && graph.Nodes.ContainsKey(focus) ? focus : graph.Statistics().FirstOrDefault()?.Work.Key ?? graph.Nodes.Keys.FirstOrDefault();
@@ -217,9 +219,10 @@ internal sealed class BibliographyConnectionsWindow : Window
                 else { focus = selected = null; visible.Clear(); detail.Children.Clear(); network.Draw(graph, visible, "", null, []); graphStatus.Text = "No shared works in this attribution scope. Review evidence or choose All reference material. Single-source references remain in statistics."; }
             }
             catch (Exception ex) { summary.Text = "Could not load bibliography connections: " + ex.Message; }
-            finally { originalOnly.IsEnabled = choices.IsEnabled = toolbar.IsEnabled = true; }
+            finally { originalOnly.IsEnabled = allReferences.IsEnabled = choices.IsEnabled = toolbar.IsEnabled = true; }
         }
         Loaded += async (_, _) => await LoadGraph();
         originalOnly.Click += async (_, _) => await LoadGraph();
+        allReferences.Click += async (_, _) => await LoadGraph();
     }
 }

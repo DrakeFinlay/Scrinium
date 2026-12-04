@@ -10,6 +10,23 @@ The offline tracker includes Calibre and Goodreads imports and optional online
 book lookup, statistics, recommendations, and offline bibliography OCR.
 Development uses synthetic fixtures. Cover Flow remains planned.
 
+**Bibliographies → Add Bibliography** interprets pasted title–author lists and
+supported notes, shows matching counts, and updates citation connections when
+saved. Linked EPUB imports automatically analyze bibliography and numbered Notes
+sections. Enable **Include single-source references** in the graph to inspect a
+new bibliography. See the [bibliography guide](.docs/BIBLIOGRAPHIES.md).
+
+**Statistics → Shame stats** shows owned unread books, remaining pages, recorded
+spending and estimated reading hours. Adjust the reading-speed slider or switch
+to physical copies only; both preferences save automatically. See
+[how shame stats are calculated](.docs/SHAME-STATS.md), including missing-data coverage.
+
+**Import shelf photos…** is an experimental offline OCR tool with editable text
+and a reviewed find/add workflow for each book. Full shelf photos with decorated
+or light-on-dark spines can produce unusable results. See the
+[shelf photo guide](.docs/SHELF-PHOTOS.md). Read books appear purple with a
+**Read** badge in bibliography connection graphs.
+
 Stack: C#/.NET 10, WPF, and SQLite, consistent with the neighboring projects.
 Personal profiles, downloads, models, backups, and build output stay outside Git.
 
@@ -41,6 +58,8 @@ My Books starts with **To read** in a compact text **Table**, loading the first
 to-read group above the table. **Show all books** loads the full filtered range.
 It sorts by **To-read position** from 1 upward; **Descending** reverses the order.
 The table shows **Date added** as well. Both fields can be edited in Book & editions.
+When adding a new To read book, leave its position blank to use the next number
+after the current highest position. Enter a number to choose its order yourself.
 **Covers** remains optional. See [library browsing and groups](.docs/LIBRARY-BROWSING.md)
 for selection, sorting, and group-assignment steps.
 
@@ -56,6 +75,8 @@ them after creating a verified backup.
 The Home sidebar shows the ten most recently changed books across reading
 statuses, newest save first. Select a title to open it. Imports and batch saves
 also count as changes; excluded books are omitted.
+Its panel fills the available height, with a fixed heading and an independently
+scrolling list when the window is too short to show all ten books.
 
 Open **Goals** in the top navigation to maintain **Reads for [year]**. Search by
 title or author, then select **Add: [title]** to include a book from My Books.

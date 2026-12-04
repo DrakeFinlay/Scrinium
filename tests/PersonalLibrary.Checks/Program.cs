@@ -21,6 +21,8 @@ Book NewBook(string title) { var book = new Book { Title = title }; book.Selecte
 
 try
 {
+    BibliographyWorkflowChecks.Run(workspace, Check);
+    UnreadOwnedChecks.Run(workspace, Check, Reject);
     GoalChecks.Run(workspace, Check, Reject);
     BookChangeChecks.Run(workspace, Check, Reject);
     GoodreadsOrderChecks.Run(workspace, Check, Reject);

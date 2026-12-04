@@ -1045,6 +1045,479 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   the Release build passed with zero warnings/errors. No application code,
   packaging or launch behavior changed, so no new package was required.
 
+### Read markers in bibliography connections (November 26, 2026)
+
+- Connection nodes now use purple and a Read badge when a local book has Read
+  status or any completed reading, including undated history and current rereads.
+  Unread local works remain green, external works blue, and ambiguous matches
+  amber. Reading markers are independent of ownership and retained through the
+  shared-network projection. Closing the graph's book editor reloads the graph.
+- All 291 executable checks passed and the Release build passed with zero
+  warnings/errors. Synthetic graph checks cover source/target completion,
+  rereading, unread/external records and projection. An isolated TEST PROFILE
+  visually verified purple completed and rereading nodes beside green unread
+  nodes and a blue external node. Updated the bibliography usage guide.
+
+### Shelf-photo book import (November 26, 2026)
+
+- Added Import shelf photos beside Add a book. Multiple photos run through the
+  existing offline Windows OCR at all four reading orientations after EXIF
+  correction. Editable result tabs retain every orientation, with cancellation,
+  completed-result retention and per-file/orientation failures. Original photos
+  are unchanged; temporary prepared images are cleaned after the batch.
+- Select recognized text into title/author fields, correct it, then use the normal
+  local/catalog/optional online lookup and book editor. Existing books can be
+  opened without changing their ownership/history; new entries default to Physical.
+  Each book requires an explicit save and closing refreshes the library.
+- All 291 executable checks and the Release build passed, with zero build
+  warnings/errors. An isolated TEST PROFILE verified a synthetic two-title image,
+  four result tabs, reviewed title/author transfer into lookup, offline manual
+  entry, saving and the new title appearing in the refreshed library. The local
+  self-contained Windows package was rebuilt successfully with both changes.
+- Added [SHELF-PHOTOS.md](SHELF-PHOTOS.md); updated README and design. This is a
+  reviewed OCR-assisted importer: automatic spine segmentation, title/author
+  pairing and bulk adding are not implemented. Wide shelves, mixed or decorative
+  type, blur and glare can need cropped close-ups or manual correction. Recognition
+  quality on real shelf photos has not been measured. Unsaved OCR is session-only;
+  photos are not retained in the profile. No personal books were imported for tests.
+
+### Shelf-photo evaluation and one-time inventory import (November 26, 2026)
+
+- Examined five user-supplied real shelf photos. The whole-scene Windows OCR
+  pipeline missed most visually readable titles. Sample comparisons in both
+  rotation directions, with/without page contrast and with cropping, recovered
+  only fragments. No reliable importer improvement is claimed. README and the
+  shelf guide now explicitly describe the experimental tool's observed failure.
+- Used the user's authorized one-time AI-assisted fallback: visually transcribed
+  100 identifiable works, deduplicated overlapping views and reviewed each match
+  against the 759-book library. Added 68 new Unclassified works with physical
+  ownership, separate unverified physical editions for 28 existing works, and an
+  inventory shelf for four already-physical works. All 100 use Shelf photos
+  2026-11-26. The saved library now contains 827 books.
+- Verified a full pre-import backup before the transactional save. Checked every
+  existing book for preservation of personal fields, reading history, old editions
+  and selected edition; only the inventory shelf, intended appended physical
+  editions and change timestamps differ. Verified all 1,079 existing non-database
+  profile evidence/cover files retained their hashes. No original photo changed.
+  A source-hash/book-ID audit mapping and repeat-import guard were saved atomically.
+- Isolated validation exercised all 100 planned results with separate test-profile
+  storage, existing-field preservation, physical ownership, backup validation and
+  repeated saving without duplication. All 291 executable regression checks passed.
+  No application code, packaging or launch behavior changed, so no build/package
+  update was needed. Private manifests, helper programs and per-title results
+  remain ignored in `.local/shelf-review/`; no personal inventory entered Git.
+- Some author names remain partial or unknown. Exact editions, ISBNs, publication
+  dates, covers, prices and reading status were not invented. Unreadable/mostly
+  hidden books and a graphic novel outside scope were omitted. Two visible copies
+  of one work do not establish verified edition/copy records. This completes the
+  one-time import; reliable spine detection/recognition and bulk review still need
+  a larger importer redesign. The shelf guide documents how to find and review
+  the imported books and complete their metadata.
+
+### Explicit physical copies and default editions (November 26, 2026)
+
+- Audited the 100 shelf-photo inventory IDs directly in the saved database.
+  All had an edition-level Physical holding, but none had an explicit physical
+  copy record and 28 still defaulted to the older nonphysical edition. The earlier
+  ownership check did not verify the book editor's default edition or copy records.
+- Following the user's correction request, recorded one explicit owned physical
+  copy for each inventory work and selected its physical edition by default.
+  Changed 28 default edition IDs. Preserved old ebook editions and all reading
+  history edition links. Migrated existing edition-level purchase information
+  into its physical copy where applicable, preserving recorded spending/retail
+  amounts without duplicating purchases. Unknown purchase details stay unknown.
+- Created and verified a complete pre-correction backup. Verified persisted
+  results for all 100 IDs, exact preservation of all 727 unrelated books, and
+  only the planned copy/purchase migration, default-edition and timestamp changes
+  on the inventory books. Reapplying the correction makes no further changes.
+  Isolated synthetic checks covered persistence, history/notes preservation,
+  legacy purchase migration, unchanged recorded purchase totals, backup validation
+  and idempotency. Private audits and reports remain in `.local/shelf-review/`.
+- Updated the shelf-photo guide's review steps. No application code or packaging
+  changed, so no new build or package was required. Exact photographed editions
+  remain unverified; one work with two visible spines still has one recorded copy
+  pending edition/copy review.
+
+### Final multilingual shelf-photo inventory (November 26, 2026)
+
+- Visually reviewed ten more user-supplied photos and compared identified works
+  with the saved 827-book library. Imported 77 new works and reconciled 58 existing
+  works, including one readable lower-shelf title caught in the final review.
+  The library now has 904 books. All 135 batch works use Final shelf photos
+  2026-11-26 and have an explicit owned physical-copy record and physical default
+  edition. Existing editions and reading-history edition links remain intact.
+- Retained 22 Japanese titles in original script with Japanese edition language.
+  Checked Japanese bibliographic/publisher sources to distinguish prose novels,
+  memoirs, criticism, interviews, poetry and cookery references from comics and
+  software. Art/photography and music books remain eligible in separate categories.
+  New works comprise 42 Unclassified, 23 Reference only, 11 Photography / art and
+  one Music book. Existing user classifications and writing were preserved.
+- Omitted six identified manga/graphic-novel volumes and four packaged games,
+  along with stationery/product packaging. The user explicitly chose Reference
+  only for the two queried borderline items: a magazine supplement and a
+  screenshot/dialogue film book. Their inclusion is recorded as a batch-specific
+  decision. Three poorly identified items/groups remain in a private unresolved
+  report, without fabricated titles or library records.
+- Verified complete pre-import and pre-supplement backups and used transactional
+  saves with source-hash/book-ID audit mappings and repeat-import guards. Checked
+  every saved result, physical default/copy, old book/edition/reading fields and
+  unaffected records. Known current/lifetime purchase amounts stayed unchanged;
+  all 1,079 pre-existing non-database evidence/cover files retained their hashes.
+  Original source photo hashes also stayed unchanged. No reading activity or
+  purchase details were inferred.
+- Isolated synthetic validation covered Unicode/Japanese, special categories,
+  scope rejection, approved reference cases, explicit copies, physical default
+  editions, legacy purchase migration, field/history preservation, backup,
+  persistence and idempotency. All 291 executable regression checks passed.
+  No application code, packaging or launch behavior changed; no build/package
+  update was required. Private inventory, source citations, matching decisions,
+  omitted items, helper programs and verification reports stay ignored in
+  `.local/shelf-final/`. Updated the shelf-photo usage guide with review steps.
+- Some contributors, exact ISBNs/editions and one field guide's regional volume
+  remain unverified. The existing experimental OCR importer was not changed;
+  this was an authorized one-time AI-assisted operation.
+
+## Owned unread backlog / Shame stats (November 26, 2026)
+
+- Added four cards at the top of Statistics: owned unread works, remaining
+  pages, recorded spending in CAD (with separate MSRP), and estimated reading
+  hours. Scope switches between all owned formats and physical copies only;
+  sold copies, loans, completed works/rereads, reference/music/art collections
+  and excluded records do not contribute. Works count once, while money counts
+  held copies/editions. Gifts contribute no spending.
+- Remaining pages subtract latest recorded current/partial/DNF progress using
+  the reading edition's fraction. Owned-edition fallbacks, missing pages,
+  unconvertible progress, missing amounts and pending currency conversion have
+  explicit coverage counts. Unowned editions never provide fallback page counts.
+  All-unknown page/time data remains unknown; an empty backlog is zero.
+- Added an immediate 50–600 wpm slider with a 238 wpm default and reset button.
+  Speed and ownership scope save per profile. The rough hours calculation
+  explicitly assumes 250 words/page; the English reading-rate source and
+  language/layout/audiobook limitations are documented in the new usage guide.
+  Foreign money uses the existing dated cached Bank of Canada rates; reopening
+  Statistics after refreshing rates updates the cards.
+- All 311 executable checks passed, including 20 new backlog cases covering
+  ownership, multiple copies, scope, categories, progress, edition fallbacks,
+  missing metadata, foreign money, speed scaling and saved preferences.
+  Release build passed with no warnings/errors; local self-contained Windows
+  package rebuilt. Computer-use verification in `.local/shame-ui/` confirmed
+  the TEST PROFILE banner, four-book/640-page/CAD33 totals, physical-only
+  three-book/540-page/CAD30 totals, live inverse speed scaling and preference
+  restoration after leaving/reopening Statistics. No personal records changed.
+- Updated README, approved design, and [Shame stats usage](SHAME-STATS.md).
+  Actual extracted word counts, language-specific speed defaults, resale
+  valuation and a full high-DPI/theme sweep remain outside this change.
+
+## One-time subject shelf cleanup (November 26, 2026)
+
+- Inspected the current 878-book library and reviewed all 372 non-excluded
+  Unclassified/To read records against existing subject-shelf examples. Applied
+  176 additive memberships across 150 works: 50 Unclassified and 100 To read.
+  The other 222 reviewed records received no changes. The user explicitly
+  approved two new shelves: politics-and-society (45 books) and education
+  (10 books). Existing subject additions: history 34, philosophy 29, biography
+  18, parenting 14, christian 13, buddhism 5, grammar-and-linguistics 4, music 3,
+  and photography 1. Counts overlap where a book fits several subjects.
+- Preserved every existing membership, including exact protected memberships
+  for favorites, university, college, partially-read and did-not-finish. Only
+  clearly explicit nonfiction philosophy was added; philosophical fiction and
+  borderline essays were left alone, per the user's clarification. No new
+  general fiction/literature shelf was created. Uncertain identities and books
+  without a fitting approved subject remain without a new subject membership.
+- Created and validated a complete pre-change backup before transactional saving.
+  Required the saved library to match the reviewed snapshot; retained the policy
+  and book-ID additions manifest atomically with the batch. Verified every saved
+  book: only intended shelf additions and update timestamps changed on targets,
+  all other book fields stayed intact, and all 728 unrelated records stayed
+  unchanged. All 1,079 existing non-database profile files retained their hashes.
+  Reapplying the same additions is idempotent, and a batch marker blocks repeats.
+- Isolated synthetic validation passed for persistence, preservation, scope,
+  protected/unapproved-shelf rejection, backup validation and idempotency. All
+  311 executable regression checks passed. No application code, packaging or
+  launch behavior changed, so no new build/package was necessary.
+- Updated [library browsing](LIBRARY-BROWSING.md#subject-shelves-and-the-one-time-cleanup)
+  with filtering steps and the distinction between subjects and reading status.
+  Statuses, To-read groups, order, reading history, ratings, ownership and writing
+  were preserved. Private snapshots, rationale, consulted publisher sources,
+  per-book additions/unchanged reports and verification remain ignored in
+  `.local/shelf-cleanup/`; no personal inventory is committed. This is a one-time
+  cleanup, not an automatic classifier or a claim of exhaustive subject tagging.
+
+## One-time Goodreads-priority duplicate cleanup (November 26, 2026)
+
+- Scanned the current 858-book library across all statuses/shelves using saved
+  ISBN/work identifiers, normalized and approximate titles, authors, edition
+  metadata and manually reviewed aliases. Consolidated 26 duplicate pairs into
+  832 records: retained the Goodreads record for 23 pairs and used explicitly
+  user-approved survivor/copy decisions for three pairs without Goodreads.
+  All 476 Goodreads record IDs and source references remain unchanged.
+- Preserved canonical Goodreads titles/authors, statuses, ratings, reviews,
+  selected editions, ordering and reading histories. Carried over alternate
+  editions, Calibre links, shelf/group memberships, plans and personal writing.
+  Fourteen undated markers from duplicates remain as Superseded rather than
+  additional completion/partial events; their original outcomes remain in the
+  backup and historical before-documents. Three approved physical-copy pairs
+  were consolidated to one owned copy each; the active reading and selected
+  purchase details were retained. Alternate edition identities remain available.
+- Created and validated a full pre-cleanup backup; rejected the initial stale
+  preview before saving, then inspected changes and refreshed the snapshot.
+  Applied the reviewed merges in one database transaction with an ID mapping
+  and repeat guard. Reassigned both records' change events to the survivor;
+  copied eight bibliography/source files from four duplicates to the retained
+  IDs without altering the originals. No bibliography destination collisions
+  occurred. Historical import/shelf audit mappings remain historical, with the
+  new consolidation mapping identifying their surviving IDs.
+- Verified every saved record against the prepared result. All 806 books outside
+  the pairs stayed unchanged; all 1,087 pre-existing evidence/cover files retained
+  their hashes, all 1,863 existing history rows retained their contents (apart
+  from the intended book-ID reassignment), and all 317 existing settings remained
+  unchanged. Database integrity check passed. Synthetic validation covered the
+  exact transaction, rollback on repeats, canonical priority, activity, notes,
+  shelves/plans, bibliography/history transfer and single-copy purchase handling.
+  All 311 executable regression checks passed. No app code or packaging changed;
+  no build/package update was needed.
+- Retained the user's separate Japanese reading goal, separate volumes,
+  different-author titles, and broader collections/omnibuses. The broad final
+  scan's 32 remaining candidates were reviewed as distinct works/volumes or
+  component-versus-collection cases. Poorly identified records can still hide
+  duplicates; this does not claim exhaustive identity resolution. The app's
+  ordinary merge workflow was not changed to apply this batch's stronger
+  Goodreads/history or physical-copy policies automatically.
+- Updated [library browsing](LIBRARY-BROWSING.md#reviewed-duplicate-cleanup) with
+  refresh, edition/history inspection and scope notes. Per-pair reports,
+  rationale, source evidence, snapshots and verification stay ignored in
+  `.local/duplicate-cleanup/`; no personal inventory entered Git.
+
+## Bibliography paste, matching and linked notes repair (November 26, 2026)
+
+- Diagnosed the reported failures using saved evidence, without rewriting the
+  personal profile. The existing yearless title–author paste produced no
+  connectable references; edition branding prevented a local title match. The
+  linked Calibre EPUB was present and readable, but its dedicated Notes section
+  was unsupported. These were application pipeline gaps, not evidence of a file
+  permission failure. External reader launching failure was not reproduced.
+- Added numbered, yearless Title — Author / Title – Author interpretation,
+  including compact note prefixes and longer note numbers. Raw source text stays
+  intact. Bounded note blocks also prevent OCR/local suggestions from using an
+  entire pasted list as evidence. Supported edition branding is normalized in
+  both library matching and graph indexing; accents remain normalized, while
+  wrong authors, meaningful parenthetical differences and ambiguous records are
+  preserved as distinct/uncertain. No per-book identity overrides were used.
+- Paste editor now reports identified references, distinct local matches and
+  unresolved counts after typing. Save explicitly says it updates connections.
+  Saved readers combine pasted/EPUB/online evidence and reload after editing,
+  preserving the selected evidence where possible. Graph source-bibliography
+  edits reload connections. Added Include single-source references while
+  retaining the default shared-network view and separate attribution scope.
+- EPUB extraction now handles complete numbered notes in dedicated
+  Notes/Endnotes/Footnotes sections, chapter contexts and linked headings. It
+  excludes navigation, abbreviation legends and indexes. Structured notes pass
+  through the same reference/short-reference/Ibid processing as pasted text.
+  Linked EPUB import starts analysis automatically, retaining explicit backed-up
+  saving and source-hash/stale-preview protection.
+- Added read-only Calibre UUID lookup when a stored file path has moved. EPUB
+  opening prefers an installed Calibre ebook viewer; missing-reader errors are
+  distinguished from missing files. Original Calibre libraries are not changed.
+- Read-only real-example evaluation identified 337 of 338 supplied list entries,
+  uniquely matched the reported existing work, and extracted 857 numbered notes
+  from the linked EPUB. The already-pasted long notes yielded 532 connectable
+  references; unidentified/non-book prose remains preserved. These are inferred
+  references, not verified original-author attributions or an exhaustive audit.
+- All 324 checks passed, including 13 new end-to-end cases for paste/save/replace
+  graph behavior, edition/author/ambiguity safeguards, endnotes context and moved
+  Calibre paths with catalog byte preservation. Release build passed. Isolated
+  TEST PROFILE UI verification confirmed live 1-reference/1-match feedback,
+  saving, the resulting single-source graph edge, automatic linked-EPUB
+  analysis and backed-up saving. Local Windows package rebuilt.
+- Updated README, bibliography, citation-processing and design documentation. No personal
+  bibliography or Calibre source was manually repaired. Private diagnosis and
+  isolated fixtures remain ignored in `.local/bibliography-repair/`. Image-only
+  notes, arbitrary publisher layouts, unsupported citation styles and genuinely
+  ambiguous identities still require review; no background scan of every EPUB
+  on startup was introduced.
+
+## Online bibliography discovery investigation (November 26, 2026)
+
+- Audited the online lookup, retrieval, citation and matching paths. Discovery is
+  Internet Archive-only, followed by public EPUB/scan-text retrieval; Open Library
+  and Google Books metadata are separate. No model client, API-key/model setup or
+  general search integration exists in the executable.
+- Live read-only title/author searches returned zero Rubicon editions and one
+  CCC modifications document, not a verified full edition. Web research verified
+  a primary CCC citation on the Vatican site and an indexed USCCB citation-index
+  lead. A complete Rubicon bibliography was not verified; publisher/catalog leads
+  cannot substitute for reference text.
+- Recorded source links, gaps, provider options, evidence/coverage rules and a
+  staged implementation proposal in [BIBLIOGRAPHY-DISCOVERY.md](BIBLIOGRAPHY-DISCOVERY.md).
+  Updated the user guide with the current online limits. No application behavior,
+  personal data, credentials or paid-service configuration changed. Build/check
+  scripts were not rerun for this documentation-only investigation; validation
+  comprised code inspection, the live existing-lookup harness and source checks.
+
+## Calibre EPUB rescan and additional note layouts (November 26, 2026)
+
+- Re-scanned 220 distinct linked/retained EPUB files using the current extractor,
+  resolving moved Calibre paths by UUID. Inspected the full Calibre EPUB catalog
+  as well: 229 EPUB records, including 28 without a current app UUID link. Three
+  unlinked files yielded automatic extractions but lacked a clear title/author
+  match to an existing eligible app book; they were not imported as new books or
+  assigned speculatively. Calibre catalogs and source editions were read only.
+- Added automatic support for paragraph-styled Notes headings, spaced/bracketed
+  numbering, semantic notes and implicit list items. Notes preserve chapter
+  context from supported styled paragraphs, omit navigation backlinks and avoid
+  duplicate nested paragraphs. Suggested Further Reading and Suggestions for
+  Further Reading headings are recognized. Regression fixtures use synthetic data.
+- Reviewed remaining failures and imported four source-specific layouts as
+  complete raw note/essay blocks with EPUB member provenance; this does not add
+  generic essay/div-notes extraction to the app. Combined fresh and prior evidence
+  from identical source hashes for three books where replacement would omit
+  earlier entries. Preserved the reviewed bibliography whose automatic output
+  contained only introductory commentary; another previously imported split
+  bibliography remains preserved despite automatic extraction failure.
+- Verified a full-profile backup before applying 47 imports: 27 new and 20
+  expanded collections, zero failed saves. Saved EPUB evidence grew from 9,698
+  to 31,296 blocks across 64 collections, an increase of 21,598. These are raw
+  note/reference blocks, not distinct or fully resolved cited books. Graph and
+  discovery recomputation succeeded with 120 shared works and 112 reading leads.
+- Verified all book metadata except intended update timestamps remained identical,
+  and 197 existing non-EPUB evidence/source files plus any global work-identity
+  file were preserved by hash. Source copies and bibliography change history were
+  checked for every saved import. Private plans, adapters, diagnostics, retained
+  samples, reports and backup location remain ignored under
+  `.local/calibre-bibliography-rescan/` and `.local/calibre-bibliography-audit/`.
+- All 327 executable checks passed, including three new layout/context checks;
+  Release build and local Windows publish passed. Updated bibliography usage and
+  design documentation. No UI flow changed; UI automation was not repeated.
+  Unsupported/malformed/image-only layouts, split sections, and PDF-only editions
+  can still require assistance; this is not exhaustive bibliography recovery or
+  a new automatic library-wide import feature. Earlier batch reports were found
+  during this investigation; the preceding conversational claim that no earlier
+  library-wide retry had happened was incorrect.
+
+## Assisted GPT bibliography export, batch 01 (November 26, 2026)
+
+- Matched all 20 supplied source books by library ISBN and normalized title/author.
+  Validated sequential reference numbers and declared counts: six partial results,
+  14 unavailable results and 434 supplied lines. Treated export instructions as
+  source data rather than executable or higher-priority instructions. No missing
+  entries, authors or original-source wording were invented.
+- Saved six partial online-source bibliographies after a verified full-profile
+  backup. Each retains the complete original export by SHA-256, reported source
+  URLs, scope/edition limitations, original numbered lines, type annotations and
+  normalized title/author fields. Clear editorial role tags are removed only from
+  normalized names. These are GPT-supplied transcriptions, not claims of independent
+  entry-by-entry verification or reviewed original-author attribution.
+- Retained 264 connectable inferred references and 170 non-connectable entries:
+  44 explicitly recommended readings, 31 further-reading entries in a mixed book
+  result, 90 entries in a combined references/suggested-reading section whose
+  individual relationship was not established, and five incomplete/OCR/unknown-
+  author entries. Non-connectable interpretations survived save/reopen and stayed
+  excluded from automatic connections. Preserved two reported source-edition
+  differences in the scope notes. Article/chapter labels remain in section/raw
+  evidence; cited works were not imported as owned books.
+- Unavailable results remain leads in the retained batch and private report;
+  no empty bibliography was created for them. Existing EPUB/pasted/online sources
+  were not overwritten. Verified all 832 book records unchanged except intended
+  update timestamps, and 303 prior evidence/source files plus any global identity
+  file preserved by hash. Source retention, history, saved entry counts and graph
+  recomputation passed; the graph reports 125 works cited by multiple sources.
+- Changed the bibliography viewer's source action to **Open bibliography source**
+  for valid HTTPS sources, removing its incorrect Internet Archive-only labeling
+  and opening restriction for imported research. The existing Archive search and
+  downloader remain unchanged. All 327 checks, Release build and local Windows
+  publish passed; no UI automation was repeated for this small source-link change.
+- Updated bibliography usage and design notes. Private preparation/apply reports
+  remain ignored under `.local/gpt-bibliography-batch-01/`. This was an assisted
+  data import, not a new in-app batch-file parser, automatic web search, coverage
+  verification service, or automatic merge of later exports into existing sources.
+
+## Assisted GPT bibliography exports, batches 02–03 (November 26, 2026)
+
+- Reviewed 36 supplied source-book results and matched them to existing records:
+  ISBN plus normalized title/author where supplied, unique title/author otherwise.
+  Validated numbering and declared totals separately for both exports: 369 and 66
+  numbered entries. No book records, owned editions or external catalog data were
+  imported. Embedded export instructions were treated as source material to review.
+- After a verified full-profile backup, saved 15 online-source bibliographies:
+  435 numbered entries plus nine additional unnamed/non-work note blocks. Retained
+  both original exports by hash with URLs, raw reference lines, type labels,
+  separate page/chapter locators, scope and edition differences. The two results
+  reported complete retain their named-section limitations and unverified edition
+  correspondence; they are not certified complete bibliographies for owned editions.
+- Preserved 310 connectable inferred references, including 116 explicitly
+  attributed editorial/introduction/translator references. Those editorial entries
+  are not marked reviewed original-author evidence. Preserved 134 non-connectable
+  entries: 84 in a mixed consulted/cited source list, 30 selected-reader bibliography
+  items, three explicit recommendations, three indirect citations, five uncertain
+  identities/author lists, and nine non-work notes. No unnamed source was given an
+  invented work identity. The 21 results with no entries remain unavailable leads;
+  no empty bibliographies were created.
+- Verified save/reopen interpretation counts, retained source hashes, history and
+  graph recomputation. All 832 book records stayed identical except intended
+  update timestamps; 315 prior bibliography/source/identity files were preserved
+  by hash. Existing EPUB, pasted and batch-01 evidence was not overwritten. The
+  refreshed graph reports 126 works cited by multiple source books.
+- Updated the bibliography guide for locator fields, editorial attribution,
+  indirect references, unnamed evidence and section-scoped completeness. Private
+  preparation, validation, import results and backup location remain ignored in
+  `.local/gpt-bibliography-batches-02-03/`. App code and packaging did not change,
+  so build/publish and UI checks were not repeated for this assisted data import.
+  Reported reference identities and completeness were not independently verified
+  against every underlying publication; ambiguity and coverage limits remain visible.
+
+## New-book To-read order and Home sidebar height (December 2, 2026)
+
+- New eligible To read books saved through the book editor receive the highest
+  current non-excluded To read position plus one when the field is blank, starting
+  at 1 for an empty numbered list. The assigned position is local and the editor
+  updates its field after saving. Explicit numbers, existing unknown values and
+  source-managed import behavior remain preserved; other books are not renumbered.
+  Assignment and save share the store lock, and exhausting the integer range gives
+  a clear error without creating a partial book.
+- Home's Recently changed books card now fills its available column height. The
+  heading stays fixed above an internal scroll viewer; the ten most recent books
+  and their ordering are preserved. Reading cards retain independent scrolling.
+- All 333 executable checks passed, including six new checks for first/sequential
+  appends, gaps, ignored Read/excluded positions, explicit/existing positions,
+  non-To-read additions and overflow rejection. Release build and local Windows
+  publish passed. A test-only variable naming conflict in the initial check build
+  was corrected before the successful run.
+- Isolated TEST PROFILE UI verification added a book with a blank position through
+  the normal manual add workflow and confirmed positions 1, 7, 8 in My Books;
+  reopening the isolated store after closing the app confirmed position 8/local.
+  Visually checked the full-height sidebar at restored and maximized sizes, and
+  scrolled its contents while its heading and the reading column stayed in place.
+  Synthetic data and build logs remain ignored under `.local/dec02-ui/` and
+  `.local/dec02-*.log`; the normal personal profile was not used for verification.
+- Updated README, library browsing usage and design documentation. Existing
+  unknown ranks are not backfilled automatically; they remain last under the
+  established unknown-position sorting rule.
+
+## One-time To-read position backfill (December 4, 2026)
+
+- At the user's request, assigned positions to all 156 non-excluded To read books
+  whose saved position was null. Appended 136–291 after the highest current rank
+  of 135, ordered by pre-cleanup UpdatedAt from oldest to newest, then title and
+  book ID for stable ties. Marked assigned positions local to preserve them on
+  future imports. Existing ranks, including any prior gaps or ties, were retained.
+- Prepared a read-only snapshot/plan and validated the exact targeted transaction
+  against isolated synthetic data: chronological append, excluded/non-To-read
+  preservation, existing ranks, field scope, settings/history, idempotency and
+  stale-plan rejection. Acquired the profile lock and verified a full-profile
+  backup before applying the transaction; the update also checks original record
+  contents to reject changes since planning.
+- Only ToReadPosition, ToReadPositionIsLocal and UpdatedAt changed on selected
+  books. Verified all 839 book records for scope, per-book change history, settings
+  preservation, zero remaining eligible unnumbered books and database integrity.
+  All 345 existing bibliography/source files were unchanged by hash. A failure
+  in transaction validation would roll back the full batch.
+- Updated library browsing instructions with refresh/sort steps. Private baseline,
+  original modification dates, numbered plan, synthetic validation and backup/
+  verification reports remain ignored under `.local/to-read-rank-backfill/`.
+  Personal inventory/database/backups are not committed. App behavior and package
+  did not change, so build/publish and UI checks were not repeated for this data
+  cleanup. Future new-book auto-append remains the existing editor behavior.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
