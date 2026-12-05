@@ -1,5 +1,7 @@
 # Citation interpretation and work identities
 
+[App overview](../README.md) · [Bibliographies](BIBLIOGRAPHIES.md) · [Discovery](DISCOVERY.md)
+
 The app processes saved citation evidence before matching it to My Books:
 
 **Photo/EPUB text → interpreted references → work identities → library matches.**

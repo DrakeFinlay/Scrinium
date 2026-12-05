@@ -1,4 +1,10 @@
-# Browsing My Books and to-read groups
+# My Books, editions, and To-read priorities
+
+[App overview](../README.md) · [Editor and reading](READING-AND-GOALS.md) · [Imports and covers](IMPORTS.md)
+
+Use this guide for current browsing, ordering, reason grades, groups and batch
+changes. [Earlier assisted cleanups](#earlier-assisted-cleanups) are retained at
+the end as historical operations on an existing personal library.
 
 My Books initially opens **To read** in a compact **Table** with no cover images.
 It loads the first 50 matching books, with the total shown above the table. This
@@ -43,46 +49,6 @@ On **Home**, **Recently changed books** fills the available column height. Its
 heading stays visible while the ten recent entries scroll independently of the
 currently-reading list when necessary.
 
-### One-time numbering cleanup
-
-The assisted December 4, 2026 cleanup assigned the 156 then-unnumbered To read
-books positions **136–291**, after the existing highest position of 135. It used
-their saved last-modified dates from oldest to newest, breaking date ties by title
-and then book ID. Existing numbers were preserved. Assigned numbers are local
-choices, so later imports preserve them. Excluded books and other reading statuses
-were outside this cleanup.
-
-To see the result, open **My Books → To read**, choose **Refresh library**, and
-sort by **To-read position → Ascending**. Choose **Show all books** to see beyond
-the first 50. The original dates and per-book assignments remain in the private
-cleanup report; the operation records new modification times and change-history
-entries. This was a backed-up, one-time data cleanup, not automatic renumbering
-of existing books whenever the app opens.
-
-## Assisted page-count cleanup
-
-The December 4, 2026 assisted cleanup filled previously blank page counts using
-matching ISBNs, publisher and library records, known counts from other saved
-editions, and identifiable paginated copies. The user permitted another edition
-when an exact match was unavailable. Those counts are representative: different
-translations, notes, layouts, and print sizes can have different lengths. Existing
-page counts and the editions selected in the library were preserved.
-
-Open **My Books → Refresh library** to load the saved counts. Double-click a book,
-open **Book & editions**, and choose an edition to inspect its **Page count**.
-Counts belong to editions, including editions linked to earlier readings. Close
-and reopen **Statistics** to refresh page totals; no new readings were created.
-You can correct a representative count later when you have the actual copy.
-
-The source report records the edition/ISBN used, source link or local PDF,
-alternate-edition choices, and reasons for entries left blank. It is retained in
-the active profile at `profile/metadata/page-count-cleanup-20261204.json` and in
-the verified completed profile backup. Find the active location in **Settings**.
-The readable private report remains under ignored
-`.local/page-count-cleanup/page-count-report.html` in the working checkout.
-Per-book **Change history** and the verified pre-cleanup backup retain the prior
-values. This was a one-time data cleanup; it did not add automatic page lookup.
-
 ## Filter by status, shelf, and group
 
 1. Choose a reading status on the far left: **To read**, **Read**, **Reading**, or
@@ -92,6 +58,11 @@ values. This was a one-time data cleanup; it did not add automatic page lookup.
    now switches from To read history books to Read history books, keeping history.
 3. Optionally select a **To-read group** to narrow the same results further.
    **All shelves** and **All to-read groups** remove their respective filters.
+
+A shelf is independent of reading status: an Unclassified book can still belong
+to history, and shelves can overlap. Edit comma-separated **Shelves** in the book
+editor; existing names are suggested and new names are accepted. To-read groups
+are a separate set of overlapping project/reading-list labels, described below.
 
 Choose **Show all books** to load every book matching the current filters;
 **Show first 50** returns to the short list. Changing status, shelf, group, or
@@ -120,66 +91,25 @@ the same filters and result limit. **Display…** controls the cover layout and 
 View and filter choices last for the app session; a new session starts at To read
 and Table.
 
-## Subject shelves and the one-time cleanup
+## Editions, covers, and ownership
 
-A subject shelf is independent of reading status. A book can be **Unclassified**
-and still belong to **history**, for example. Adding a subject does not mark it
-To read, start a reading, or change its position. Several subject shelves may
-overlap on the same book.
+The book editor's **Book & editions** tab selects the edition used for the next
+reading. Existing readings keep their own edition links. Use **+ Add another
+edition**, edit ISBN/publisher/language/year/pages, and **Save & close**. Unknown
+values can stay blank. The work's original publication year is separate from
+the edition publication year; negative original years represent BCE dates.
 
-The authorized November 26, 2026 cleanup added subject memberships to selected
-Unclassified and To read books. It introduced **politics-and-society** for
-political institutions, public affairs and social criticism, and **education**
-for schooling and educational theory. It also used the established subject
-shelves. This was a one-time reviewed data operation; the app does not classify
-future additions automatically.
+Physical, Ebook and Audiobook holdings are independent of reading status.
+**+ Add physical copy** records individual purchases, gifts, loans and sold
+copies. See [copies and purchase details](STATISTICS.md#record-editions-copies-and-purchase-details).
 
-To see the results, open **My Books**, clear the search, and select one of the
-new or existing subjects from **All shelves**. Choose **To read** for that
-reading list, **Unclassified** for books whose status is still unclassified,
-or **All** to see both. Use **Refresh library** if the view was already open.
-These are shelf names, not To-read groups.
-
-The cleanup preserved all existing memberships, including **favorites**,
-**university**, **college**, **partially-read**, and **did-not-finish**. It did
-not change reading statuses, history, ownership or personal writing. Philosophy
-additions used clearly explicit nonfiction philosophy; philosophical fiction
-and borderline essays were left without new philosophy memberships. Older
-memberships were retained even where they differ from this rule. Books without
-a clear fit remain without a new subject, which is an acceptable result.
-
-To refine a subject later, open the book, edit its shelves, and save. The
-one-time operation created a verified full backup and retained a private
-per-book additions report outside Git in `.local/shelf-cleanup/`.
-
-## Reviewed duplicate cleanup
-
-The November 26, 2026 one-time cleanup combined 26 reviewed duplicate pairs.
-For 23 pairs, the Goodreads-linked record remained, with its title, status,
-rating, review, selected edition, ordering and reading history preserved. Three
-pairs without Goodreads links were merged only after the user approved the
-surviving records and physical-copy decisions. Editions, ownership, shelf/group
-memberships, plans and personal writing were carried into the retained record.
-
-Fourteen undated markers from duplicate records are retained as **Superseded by
-Goodreads import**, rather than counted as extra completed or partial readings.
-The original states remain in change history and the verified pre-cleanup
-backup. Bibliographies from four duplicate records were copied intact to their
-retained records. Original evidence files remain intact as well.
-
-Use **Refresh library** in My Books to reload the results. Search the retained
-title, open the book, and use **Book & editions** to inspect its editions and
-ownership. Its **Change history** includes events from both records. Close and
-reopen Statistics or Discovery if either was open before the cleanup.
-
-The Japanese reading goal the user wanted separate was retained. Different
-authors' similarly titled works, distinct volumes, and collections containing
-additional works also remain separate. The private per-pair report, decisions,
-source evidence, ID mapping and verification are in ignored
-`.local/duplicate-cleanup/`; the inventory is not in Git. This was a reviewed
-data cleanup, not an automatic merge rule or a change to the app's normal
-**Review duplicates** workflow. Future warnings still require checking identity,
-volume and collection scope before merging.
+The Table loads no cover images. Covers and other screens use a locally available
+cover from the selected edition, with another saved edition as fallback and a
+placeholder when none is usable. **Missing local cover** filters by cover-file
+availability. Use **Find metadata or a cover…** or **Choose cover image…** in
+the editor, or [Find covers and MSRP](IMPORTS.md#metadata-covers-and-the-offline-catalog)
+for a library-wide lookup. **Display…** saves cover-column count and title/detail
+font sizes; narrower windows fit fewer columns. Cover Flow is not implemented.
 
 ## Positions, dates, and Goodreads recovery
 
@@ -304,3 +234,149 @@ remove memberships. Commas separate group names in the individual editor.
 The fast table avoids reading cover files. Other screens still load the records
 needed for their calculations, and explicitly checking **Missing local cover**
 must inspect cover-file availability. No personal-data benchmark has been run.
+
+## Bulk changes and duplicate review
+
+Enable **Bulk edit** to show the selection and batch tools. In Table, use
+Ctrl-click for individual rows and Shift-click for a range in the displayed sort
+order, including descending order. In Covers, click covers to toggle selection.
+**Select all shown** includes only loaded matches; use **Show all books** first
+if you want the full filtered set. **Clear selection** removes the selection.
+Changing filters drops selected books that leave the results.
+
+Choose a status, enter **Add to shelf** or **Add to group**, and select **Apply
+to selected**. Shelf/group additions preserve existing memberships. The Gift or
+Library choice applies to each selected edition's relevant copy. Bulk Read adds
+an undated completion when needed; end an active reading through its editor
+before changing its status. Removing books from To read also closes numbered
+order gaps across the full list, independently of the current selection limit.
+
+**Configure selected…** offers language, publisher, author, work/edition years,
+pages, overall rating, status and additional shelves. Only checked fields apply;
+a checked blank clears an optional value. Edition fields affect each book's
+selected edition. Review the chosen fields and use **Save to selected books**.
+Unselected books and other editions remain unchanged. Reason-star batch grading
+is not included.
+
+**Review duplicates…** proposes possible pairs. **Merge two books…** lets you
+search for a pair yourself; **Review selected pair…** uses exactly two selected
+books. Inspect titles, authors, editions, source links and reading histories.
+Choose **Combine into this record** under the record to keep, then confirm.
+The app backs up first, keeps editions/history and combines shelves/groups/plans
+and writing. Both histories are retained. Overlapping readings can still count
+twice, so inspect them before merging. Conflicting source links, active readings
+or bibliography sets can prevent a merge. There is no one-click unmerge; use
+the [backup workflow](SETUP.md#back-up-and-restore) if necessary.
+
+**Remove selected…** reviews a separate removal operation with a backup.
+**Scrinium only** leaves original Calibre files in place; **Both Scrinium and
+Calibre** can move linked files to Calibre's trash. See
+[Calibre removal](IMPORTS.md#calibre) before choosing the combined action.
+
+## Earlier assisted cleanups
+
+These records describe one-time operations on an existing personal library. They
+are not automatic startup behavior or features required to use a new profile.
+See the implementation log for their original validation; inventory and source
+reports remain private and outside Git.
+
+### One-time numbering cleanup
+
+The assisted December 4, 2026 cleanup assigned the 156 then-unnumbered To read
+books positions **136–291**, after the existing highest position of 135. It used
+their saved last-modified dates from oldest to newest, breaking date ties by title
+and then book ID. Existing numbers were preserved. Assigned numbers are local
+choices, so later imports preserve them. Excluded books and other reading statuses
+were outside this cleanup.
+
+To see the result, open **My Books → To read**, choose **Refresh library**, and
+sort by **To-read position → Ascending**. Choose **Show all books** to see beyond
+the first 50. The original dates and per-book assignments remain in the private
+cleanup report; the operation records new modification times and change-history
+entries. This was a backed-up, one-time data cleanup, not automatic renumbering
+of existing books whenever the app opens.
+
+### Assisted page-count cleanup
+
+The December 4, 2026 assisted cleanup filled previously blank page counts using
+matching ISBNs, publisher and library records, known counts from other saved
+editions, and identifiable paginated copies. The user permitted another edition
+when an exact match was unavailable. Those counts are representative: different
+translations, notes, layouts, and print sizes can have different lengths. Existing
+page counts and the editions selected in the library were preserved.
+
+Open **My Books → Refresh library** to load the saved counts. Double-click a book,
+open **Book & editions**, and choose an edition to inspect its **Page count**.
+Counts belong to editions, including editions linked to earlier readings. Close
+and reopen **Statistics** to refresh page totals; no new readings were created.
+You can correct a representative count later when you have the actual copy.
+
+The source report records the edition/ISBN used, source link or local PDF,
+alternate-edition choices, and reasons for entries left blank. It is retained in
+the active profile at `profile/metadata/page-count-cleanup-20261204.json` and in
+the verified completed profile backup. Find the active location in **Settings**.
+The readable private report remains under ignored
+`.local/page-count-cleanup/page-count-report.html` in the working checkout.
+Per-book **Change history** and the verified pre-cleanup backup retain the prior
+values. This was a one-time data cleanup; it did not add automatic page lookup.
+
+### Subject shelves and the one-time cleanup
+
+A subject shelf is independent of reading status. A book can be **Unclassified**
+and still belong to **history**, for example. Adding a subject does not mark it
+To read, start a reading, or change its position. Several subject shelves may
+overlap on the same book.
+
+The authorized November 26, 2026 cleanup added subject memberships to selected
+Unclassified and To read books. It introduced **politics-and-society** for
+political institutions, public affairs and social criticism, and **education**
+for schooling and educational theory. It also used the established subject
+shelves. This was a one-time reviewed data operation; the app does not classify
+future additions automatically.
+
+To see the results, open **My Books**, clear the search, and select one of the
+new or existing subjects from **All shelves**. Choose **To read** for that
+reading list, **Unclassified** for books whose status is still unclassified,
+or **All** to see both. Use **Refresh library** if the view was already open.
+These are shelf names, not To-read groups.
+
+The cleanup preserved all existing memberships, including **favorites**,
+**university**, **college**, **partially-read**, and **did-not-finish**. It did
+not change reading statuses, history, ownership or personal writing. Philosophy
+additions used clearly explicit nonfiction philosophy; philosophical fiction
+and borderline essays were left without new philosophy memberships. Older
+memberships were retained even where they differ from this rule. Books without
+a clear fit remain without a new subject, which is an acceptable result.
+
+To refine a subject later, open the book, edit its shelves, and save. The
+one-time operation created a verified full backup and retained a private
+per-book additions report outside Git in `.local/shelf-cleanup/`.
+
+### Reviewed duplicate cleanup
+
+The November 26, 2026 one-time cleanup combined 26 reviewed duplicate pairs.
+For 23 pairs, the Goodreads-linked record remained, with its title, status,
+rating, review, selected edition, ordering and reading history preserved. Three
+pairs without Goodreads links were merged only after the user approved the
+surviving records and physical-copy decisions. Editions, ownership, shelf/group
+memberships, plans and personal writing were carried into the retained record.
+
+Fourteen undated markers from duplicate records are retained as **Superseded by
+Goodreads import**, rather than counted as extra completed or partial readings.
+The original states remain in change history and the verified pre-cleanup
+backup. Bibliographies from four duplicate records were copied intact to their
+retained records. Original evidence files remain intact as well.
+
+Use **Refresh library** in My Books to reload the results. Search the retained
+title, open the book, and use **Book & editions** to inspect its editions and
+ownership. Its **Change history** includes events from both records. Close and
+reopen Statistics or Discovery if either was open before the cleanup.
+
+The Japanese reading goal the user wanted separate was retained. Different
+authors' similarly titled works, distinct volumes, and collections containing
+additional works also remain separate. The private per-pair report, decisions,
+source evidence, ID mapping and verification are in ignored
+`.local/duplicate-cleanup/`; the inventory is not in Git. This was a reviewed
+data cleanup, not an automatic merge rule or a change to the app's normal
+**Review duplicates** workflow. Future warnings still require checking identity,
+volume and collection scope before merging.

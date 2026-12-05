@@ -1,5 +1,7 @@
 # Add books from shelf photos
 
+[App overview](../README.md) · [Other imports](IMPORTS.md) · [Bibliography page OCR](BIBLIOGRAPHIES.md#import-photos-of-bibliographies-or-chapter-notes)
+
 The current importer is experimental. Evaluation of actual shelf photos on
 November 26, 2026 found that whole-photo recognition missed most titles, including
 readable decorated and light-on-dark spines. Disabling the page-oriented contrast
@@ -47,6 +49,10 @@ images are removed after scanning when possible. Saved books use the ordinary
 book storage, history, and backup workflow; no OCR model is downloaded.
 
 ## Reviewing the November 26 shelf inventory
+
+This and the final batch below are historical assisted operations. They describe
+how to inspect records already saved in that personal profile, not a bulk import
+feature or steps required for a new library.
 
 The authorized one-time AI-assisted import added 68 new works and recorded a
 separate physical edition for 28 existing works. Four other works were already

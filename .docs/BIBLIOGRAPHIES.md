@@ -1,11 +1,21 @@
 # Importing bibliographies and finding cited library books
 
-In **Bibliography connections**, purple nodes with **Read · In My Books** mean
-the book has Read status or a completed reading in its history, including a
-current reread or an undated completion. Other local books remain green;
-external works remain blue and unresolved library matches amber. Ownership
-does not affect these colors. Closing a book editor opened from the graph
-reloads the connections and their reading markers.
+[App overview](../README.md) · [Discovery](DISCOVERY.md) · [Citation review](CITATION-PROCESSING.md)
+
+Use **Bibliographies** in the top navigation to open saved sources or attach
+evidence to a book already in My Books. EPUB, saved online and editable
+pasted/scanned bibliographies remain separate sources and are combined when
+reading citation evidence. Recognizing a cited work does not add it to My Books.
+
+| Task | Start here |
+| --- | --- |
+| Paste or correct reference text | [Paste a bibliography or notes](#paste-a-bibliography-or-notes) |
+| Extract a local ebook | [Import an EPUB](#import-a-bibliography-from-an-epub) |
+| Scan page images offline | [Import photos](#import-photos-of-bibliographies-or-chapter-notes) |
+| Understand online availability | [Lookup limits](#current-online-lookup-limits) |
+| Follow saved relationships | [Connections graph](#explore-citation-chains-and-cross-connections) |
+| Separate an author's citations from editorial material | [Attribution and dates](#review-attribution-and-publication-dates) |
+| Compare citing sources | [Repeated-work statistics](#statistics-for-repeatedly-cited-works) |
 
 ## Paste a bibliography or notes
 
@@ -194,8 +204,8 @@ Calibre-wide import button. PDF extraction was not part of this EPUB pass.
    and My Books matches. A note can yield several references; **Full note
    (review)** entries retain its entire text, including commentary, short forms,
    articles, and unrecognized references. Close the review to correct the draft.
-8. Choose **Save bibliography**. The saved text appears under the source book in
-   Bibliographies. The profile retains the original photos, selected/straightened
+8. Choose **Save bibliography and update connections**. The saved text appears
+   under the source book in Bibliographies. The profile retains the original photos, selected/straightened
    PNG areas, crop coordinates, automatic rotation/layout evidence, raw OCR words
    and positions, and text revisions.
    These are included in profile backups and bibliography Change history records
@@ -308,10 +318,12 @@ mean that its first source directly cites every work farther along it.
    bibliography** opens the original reader. **Select citing work** and **Select
    cited work** let you continue exploring either end of that connection.
 
-Light green nodes are **In My Books**, blue nodes are **Not in My Books**, and
-amber nodes have a **Library match unresolved**. Each node also has a text label.
-Colors describe library membership independently of physical ownership. External
-works remain in chains when saved evidence supplies the connections; the app
+Purple nodes marked **Read · In My Books** have Read status or a completed reading,
+including an undated completion or a current reread. Green nodes are other local
+books, blue nodes are **Not in My Books**, and amber nodes have a **Library match
+unresolved**. Each node also has a text label. Colors are independent of physical
+ownership. Closing a book editor opened from the graph refreshes reading markers.
+External works remain in chains when saved evidence supplies the connections; the app
 does not automatically discover missing bibliographies.
 Identities are inferred from citation titles and author evidence;
 these are not accepted citation relationships. Ambiguous matches remain separate
@@ -326,13 +338,16 @@ example, citations naming **Inferno** and **Paradiso** remain those works, rathe
 than being relabeled as **The Divine Comedy**. Only identifiable saved citations
 create edges; missing or unrecognized bibliographies cannot supply a chain yet.
 
-The search lists shared cited works only, showing the first 100 matches if needed.
+By default the search lists shared cited works; **Include single-source references**
+also lets you find other works in the full graph. It shows the first 100 matches
+if needed, after applying title/author search.
 A focused view shows up to 120 works, and expansion up to 160. Hidden-neighbor
 messages explain when a limit is reached; focus a narrower branch to continue.
 All retained shared-network cross connections between visible nodes are drawn.
-Shortest paths use the entire shared network. Statistics still use all saved
-citations in the chosen attribution scope, independently of graph display limits. Close and reopen the
-window after changing bibliography data to load a fresh snapshot.
+Shortest paths use the entire network for the chosen shared/full graph scope.
+Statistics still use all saved citations in the chosen attribution scope,
+independently of graph display limits. Close and reopen the window after changing
+bibliography data to load a fresh snapshot.
 
 ## Review attribution and publication dates
 

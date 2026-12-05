@@ -1,8 +1,46 @@
 # Implementation status
 
 Implementation authorized November 3, 2026. The user accepted the design and its
-proposed defaults. Stage A is runnable, and the Calibre portion of Stage B is
-available with the first authorized real-profile import.
+proposed defaults. The overview below describes the consolidated app as of
+December 4, 2026. The delivery entries that follow are historical: their counts,
+old interfaces and validation results describe that change at that time, and
+later entries can supersede them. One-time assisted personal-data operations do
+not imply equivalent automatic app features.
+
+## Current app at a glance
+
+| Area | Available now | Guide |
+| --- | --- | --- |
+| Reading and planning | Home sections, reading/reread history, pages/percent progress, exact/year-only/unknown completion dates, reviews/notes, yearly title plans and numeric challenge. | [Reading and goals](READING-AND-GOALS.md) |
+| My Books | First-50 Table and Covers, whole-library search, status/shelf/group filters, numeric To-read order/repair, independent reason stars, batch edits, editions/ownership, duplicate review and covers/MSRP lookup. | [Library browsing](LIBRARY-BROWSING.md) |
+| Imports and lookup | Previewed Calibre/Goodreads reconciliation, optional Goodreads session ZIP and recovery, Open Library lookup and an optional local reference index. | [Imports](IMPORTS.md) |
+| Recommendations | Two ten-pick sections based on rated completed books, author/topic matches, physical ownership and weighted To-read reasons; one-year snooze and dismissal. | [Recommendations](READING-AND-GOALS.md#recommendations) |
+| Bibliographies and Discovery | Pasted text, EPUB bibliography/notes extraction, offline page OCR, saved online evidence, citation interpretation/identity/attribution review, shared/full graphs and citation-based reading leads. | [Bibliographies](BIBLIOGRAPHIES.md), [Discovery](DISCOVERY.md) |
+| Statistics | Lifetime pages, annual books/pages, publication-year chart, reading highlights, purchase scopes/copies/currencies, owned unread backlog and reading-time estimates. | [Statistics](STATISTICS.md) |
+| Storage and launch | Local SQLite schema 2, saved change history, profile locks, checksummed backup/restore, light/dark theme, self-contained Windows package, normal/demo shortcuts and Scrinium logo. | [Setup](SETUP.md), [change history](CHANGE-HISTORY.md), [branding](BRANDING.md) |
+
+Stage A's original core has been delivered and expanded. Stage B's imports,
+statistics and bibliography work are partly delivered; words/stack estimates
+and quotation/vocabulary capture remain open. Stage C has an explainable local
+baseline and reason weighting; embeddings, review interpretation and broader
+catalog recommendations remain open. Stage D has table/cover browsing, EPUB/photo
+extraction and inferred citation graphs; Cover Flow, direct PDF extraction,
+external Markdown watching, broader identities/graph export and Anki remain open.
+Shelf-photo OCR is experimental and its recorded whole-shelf evaluation missed
+most titles. The optional production-sized catalog, 10,000-book performance,
+high-DPI sweep and personal recommendation quality remain unvalidated.
+
+Most recent application validation: branch consolidation passed **399 synthetic
+checks**, a **zero-warning/error Release build**, and **Windows x64 publish**.
+Feature entries below record their isolated TEST PROFILE UI checks. Documentation
+maintenance is recorded separately and does not imply that app checks or UI tests
+were rerun.
+
+## Historical delivery log
+
+The following entries preserve the development and assisted-operation record.
+Use the guides above for current instructions and the final limitations section
+for remaining work.
 
 ## Implemented in the first build
 
@@ -1828,6 +1866,33 @@ star tab below; the saved ratings and sortable table columns are preserved.
   no additional application behavior or data migration was introduced here.
   Consolidation is local; no branches were pushed or deleted.
 
+## Documentation alignment (December 4, 2026)
+
+- Replaced the first-build README walkthrough with a current overview of all
+  eight screens, a short add/read workflow, guide links and explicit limits.
+  Added practical setup/profile/backup, reading/goals/recommendation, import/
+  metadata and statistics/purchase guides under `.docs/`.
+- Expanded the My Books guide for editions, covers, ownership, batch changes
+  and duplicate review; moved its assisted cleanup history after everyday
+  instructions while retaining existing anchors and provenance. Reconciled
+  bibliography graph colors and optional single-source scope, the text-save
+  button label, and reading/date versus independent-star save behavior. Linked
+  the existing focused guides into the current documentation path.
+- Added a current implementation snapshot above the historical delivery log
+  and clarified partial stage completion. Updated the design's current Settings,
+  storage and graph descriptions while retaining its approved roadmap and
+  source history. Planned features and historical assisted operations remain
+  explicitly separate from available app workflows.
+- Validation comprised comparison with current UI/source labels, scripts,
+  storage/import/backup code and domain rules, and diff review. Documentation
+  checks passed for 16 Markdown files, 116 local links/anchors, three PowerShell
+  example blocks and 18 script references, including code-fence/conflict scans;
+  56 documented navigation/action labels matched their current source files.
+  No app behavior, package or profile changed, so the app check/build/publish
+  scripts and UI automation were not
+  repeated. The preceding 399-check integration validation remains the latest
+  application run. Work stayed on `codex/consolidate-active-work`.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
@@ -1839,14 +1904,14 @@ star tab below; the saved ratings and sortable table columns are preserved.
   grid, broader citation identifiers/part grouping, and Anki integration remain later stages.
 - Initial backups contain complete profile copies. The retention policy keeps 14
   daily and 4 weekly archives; manual/pre-restore archives are retained. Large-source
-  deduplication is deferred until document import makes it useful.
+  deduplication remains deferred; backups still copy the complete retained evidence.
 - Open Library online lookup and downloading new covers require an internet
   connection. The published app and installed metadata index work offline.
 - No 10,000-book benchmark, startup timing, high-DPI sweep, or recommendation-quality
   evaluation has been performed. The design's performance targets remain unmeasured.
-- Contributor names use an editable display string initially. Structured ordered
-  contributor roles and full date precision/provenance arrive with catalog imports.
-- Settings live inside `personal.sqlite` initially. The optional Open Library
+- Contributor names use an editable display string. Structured ordered
+  contributor roles and broader date precision/provenance remain planned.
+- Settings live inside `personal.sqlite`. The optional Open Library
   index lives under `resources/open-library.sqlite` outside profile backups.
 - Publication year fields accept signed years. Completion dates support exact
   dates, year-only finishes, or an unknown date. Start dates accept exact dates

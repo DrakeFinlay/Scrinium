@@ -1,5 +1,7 @@
 # Shame stats
 
+[App overview](../README.md) · [All statistics and purchases](STATISTICS.md)
+
 Open **Statistics** and look for **Shame stats** at the top. The four cards show
 your owned unread books, pages left, money in those books, and estimated reading
 hours. Use **All owned formats** for physical, ebook and audiobook ownership, or

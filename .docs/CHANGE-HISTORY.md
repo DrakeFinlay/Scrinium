@@ -1,5 +1,7 @@
 # Book change history
 
+[App overview](../README.md) · [Editor and reading actions](READING-AND-GOALS.md) · [Backups](SETUP.md#back-up-and-restore)
+
 Open a book from My Books or Home and select **Change history** at the bottom of
 its editor. Select an entry on the left to see the saved before-and-after values.
 The newest 100 entries load first; **Load older changes** retrieves earlier ones.
@@ -19,6 +21,11 @@ Other bibliographies use that map when reopened; their raw source text and book
 records are not rewritten. Profile backups restore the map with the evidence.
 An unchanged Save does not create an event or move the book into Recently changed.
 Unsaved typing is not recorded as a book change.
+
+Each immediately saved To-read reason star/clear action records that reason's
+change without saving unrelated editor drafts. Clicking an unchanged grade
+creates no duplicate event. Ordinary reading/status actions also save current
+editor fields; see the [reading guide](READING-AND-GOALS.md#start-update-and-finish-a-reading).
 
 Changes are captured in SQLite transactions with the saved book, including the
 specialized ratings update and removal paths. Book snapshots and attachment

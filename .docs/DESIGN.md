@@ -1,8 +1,16 @@
-# Scrinium — design proposal
+# Scrinium — approved design and roadmap
 
-Date: November 3, 2026. Status: **Approved for implementation by the user.**
+Approved November 3, 2026. Reconciled with the current app December 4, 2026.
 
 Actual completed work and validation are recorded in [IMPLEMENTATION.md](IMPLEMENTATION.md).
+
+This document combines implemented behavior and intended later work. It is a
+design reference, not a current feature checklist. For today's screens and
+instructions, start with the [app overview](../README.md),
+[reading guide](READING-AND-GOALS.md), [setup](SETUP.md),
+[imports](IMPORTS.md), and [statistics](STATISTICS.md).
+The stage definitions below retain the approved delivery plan; their current
+status is summarized at the start of the implementation document.
 
 Product name: Scrinium. Repository: `Scrinium`, formerly
 `personal-library-analysis`.
@@ -185,8 +193,9 @@ and disclose estimated items in purchase totals. Create a verified backup
 before saving. Searches support cancellation and saving completed results.
 
 Book details provide metadata/edition selection, status, shelves, ownership,
-rating, reading history/progress, review, private notes, quotations, vocabulary,
-and bibliography links. Sections can arrive in stages without changing identities.
+rating, reading history/progress, review, private notes, and bibliography links.
+Dedicated quotation and vocabulary capture remain planned. Sections can arrive
+in stages without changing identities.
 New local entries can be created without an ISBN, cover, page count, or internet.
 
 ### Bibliographies
@@ -208,9 +217,11 @@ statuses and ownership states are eligible; excluded records are omitted.
 
 ### Settings
 
-Theme, profile/resource locations, backup/restore, source connections, background
-job status, network controls, and installed resource versions. Provide **Open
-profile folder** and visible information about missing optional services.
+Current Settings offers theme buttons, Calibre and Goodreads imports/recovery,
+optional offline catalog installation, the active profile location and **Open
+profile folder**, plus backup/restore. General background-job management,
+network controls, resource-location editors and installed-version management
+remain intended later work.
 
 ## 4. Books, editions, ownership, and shelves
 
@@ -291,8 +302,8 @@ Ratings remain whole 1–5 stars, with unrated distinct from zero. Proposed defa
 one current work rating/review, with revision timestamps; rereads retain independent
 reading records without requiring another rating system.
 
-Personal writing includes review, private notes, quotations, and vocabulary
-entries. Quotations/vocabulary can include edition, page/location, context, and
+Current personal-writing fields are review and private notes. Planned dedicated
+quotations/vocabulary can include edition, page/location, context, and
 optional explanation. Vocabulary capture comes before Anki integration, with stable
 identities and exportable fields so later integration is possible. A quotation or
 vocabulary note does not automatically create a review or influence recommendations.
@@ -532,8 +543,9 @@ checks, source evidence checks, source-book history and backup coverage. Review 
 exclude an interpretation while retaining its evidence. No automatic library book
 creation occurs. Identity and original-author attribution remain separate decisions.
 
-Graph nodes use green for In My Books, blue for absent works, and amber for
-ambiguous library matches, with a legend and text badges. Each arrow runs from
+Graph nodes use purple for local books with Read status or a completed reading,
+including rereads/undated history; other local works are green, absent works blue,
+and ambiguous library matches amber, with a legend and text badges. Each arrow runs from
 source bibliography to listed work, with incoming/outgoing details stating this.
 Library membership and original-author attribution are independent.
 
@@ -647,8 +659,9 @@ including cited works outside My Books. Traverse incoming/outgoing neighborhoods
 expand multiple branches, highlight shortest undirected connection paths while
 retaining each edge's citation direction, and inspect original evidence.
 Selecting a shared work in the left list must immediately focus and redraw the
-network. Hide single-source leaf citations while retaining upstream source books
-as bridges to shared works; visualizations require shared citation evidence.
+network. By default, hide single-source leaf citations while retaining upstream
+source books as bridges to shared works. **Include single-source references**
+enables exploration of an individual bibliography without shared evidence.
 Statistics remain based on the full corpus. Use an explicit trace-selection mode
 to choose a path endpoint without replacing the focused work.
 Display limits must not truncate corpus-wide statistics. Count distinct citing
@@ -762,23 +775,26 @@ checking its license and isolating any useful component first.
 
 ## 11. Profile, resources, Git, and backups
 
-Proposed default layout:
+Current layout (optional/future resources are installed separately):
 
 ```text
 %LOCALAPPDATA%/Scrinium/
   profile/
-    personal.sqlite
+    personal.sqlite                 # books, settings and change history
     bibliographies/<id>/bibliography.md
     bibliographies/<id>/revisions/
-    sources/<id>/
+    sources/                        # retained bibliography evidence
     covers/                         # retained covers, including user choices
-    settings.json
+    ...                             # citation reviews, identities and metadata
   resources/
-    catalog.sqlite
-    embeddings/
-    downloads/
+    open-library.sqlite             # optional installed catalog index
   backups/
 ```
+
+Settings currently live in SQLite, not `settings.json`. Embeddings and model
+resources remain future work. Linked Calibre ebooks remain in their source
+library unless explicitly retained as bibliography evidence; profile backups
+do not archive the whole Calibre library or replaceable catalog index.
 
 Existing installations continue to open their original
 `%LOCALAPPDATA%/PersonalLibrary` profile in place when no Scrinium database exists.
@@ -905,10 +921,10 @@ without an explicit request. The first implementation delivery is prepared local
 
 ## 14. Review points and remaining evaluation
 
-No further technical questionnaire is needed before reviewing this proposal.
-Specific defaults to review are reread challenge counting, automatic backup
-retention, flat initial shelves, and Stage A/B scope. The optional recommendation
-controls are explanatory proposals.
+The user approved the design and proposed defaults on November 3, 2026, including
+reread challenge counting, automatic backup retention and flat initial shelves.
+The optional recommendation controls described as later work remain proposals;
+they are not current settings or a new approval request.
 
 Implementation will resolve actual Goodreads field coverage, Calibre adapter
 compatibility, provider coverage/terms, OCR/parser selection, local model choice,
