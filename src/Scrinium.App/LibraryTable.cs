@@ -27,7 +27,8 @@ internal sealed record LibraryTableRow(Book Book)
 internal static class LibraryTable
 {
     public static DataGrid Create(IReadOnlyList<Book> books, bool bulk, HashSet<Guid> selected,
-        Action selectionChanged, Action<Book> open, Action<LibrarySort> sort, LibrarySort sortMode, bool descending)
+        Action selectionChanged, Action<Book> open, Action<LibrarySort> sort, LibrarySort sortMode, bool descending,
+        bool showToReadReasons)
     {
         var table = new DataGrid
         {
@@ -48,6 +49,7 @@ internal static class LibraryTable
             ("Interest", "PersonalInterest", .8), ("Obligation", "ReadingObligation", .8), ("Canon", "WiderCanon", .8),
             ("Status", "Status", 1.0), ("Shelves", "Shelves", 1.5), ("To-read groups", "Groups", 1.5), ("Stars", "Rating", .5), ("Pages", "Pages", .5) })
         {
+            if (!showToReadReasons && property is "PersonalInterest" or "ReadingObligation" or "WiderCanon") continue;
             var style = new Style(typeof(TextBlock));
             style.Setters.Add(new Setter(TextBlock.TextWrappingProperty, TextWrapping.NoWrap));
             style.Setters.Add(new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis));

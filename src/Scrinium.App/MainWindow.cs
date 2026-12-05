@@ -342,7 +342,8 @@ public sealed partial class MainWindow : Window
         var sortLabel = Ui.Text("Sort by", 13, "MutedBrush");
         sortLabel.Margin = new Thickness(0, 8, 8, 0);
         sort.Children.Add(sortLabel);
-        var sortField = new ComboBox { ItemsSource = new[] { "To-read position", "Date added", "Title", "Author", "Personal interest to me", "Feel obligated to read", "Wider Canon material" }, SelectedIndex = (int)sortMode, Width = 205 };
+        string[] sortLabels = ["To-read position", "Date added", "Title", "Author", "Personal interest to me", "Feel obligated to read", "Wider Canon material"];
+        var sortField = new ComboBox { ItemsSource = sortLabels, SelectedIndex = (int)sortMode, Width = 205 };
         AutomationProperties.SetName(sortField, "Sort by");
         sort.Children.Add(sortField);
         var ascending = new RadioButton { Content = "Ascending ↑", IsChecked = !sortDescending, Style = (Style)FindResource("StatusFilter"), Margin = new Thickness(8, 3, 6, 12) };
@@ -536,6 +537,18 @@ public sealed partial class MainWindow : Window
         }
         void Populate()
         {
+            var showToReadReasons = statusFilter == ReadingStatus.ToRead &&
+                !(searchScope.SelectedIndex == 0 && !string.IsNullOrWhiteSpace(search.Text));
+            updatingSort = true;
+            if (!showToReadReasons && sortMode is LibrarySort.PersonalInterest or LibrarySort.ReadingObligation or LibrarySort.WiderCanon)
+            {
+                sortMode = LibrarySort.ToReadPosition; sortDescending = false;
+                ascending.IsChecked = true; descending.IsChecked = false;
+            }
+            var sortCount = showToReadReasons ? sortLabels.Length : 4;
+            if (sortField.Items.Count != sortCount) sortField.ItemsSource = sortLabels.Take(sortCount).ToArray();
+            sortField.SelectedIndex = (int)sortMode;
+            updatingSort = false;
             var pageResult = store.Browse(new LibraryQuery(statusFilter,
                 shelf.SelectedIndex > 0 ? shelf.SelectedItem as string : null,
                 groups.SelectedIndex > 0 ? groups.SelectedItem as string : null,
@@ -568,7 +581,7 @@ public sealed partial class MainWindow : Window
                     ascending.IsChecked = !sortDescending; descending.IsChecked = sortDescending;
                     updatingSort = false;
                     Populate();
-                }, sortMode, sortDescending);
+                }, sortMode, sortDescending, showToReadReasons);
         }
         foreach (var (button, value) in statusButtons)
             button.Checked += (_, _) => { statusFilter = value; showAll = false; Populate(); };

@@ -26,6 +26,7 @@ internal sealed class BookEditor : Window
     private readonly string[] vendorNames;
     private PurchaseFields? legacyEditor;
     private readonly StackPanel readingPanel = new();
+    private readonly TabItem toReadReasonsTab = new() { Header = "To-read reasons" };
     private readonly Dictionary<Guid, byte[]> pendingCovers = [];
     private Edition editingEdition;
     private BibliographyText originalBibliography;
@@ -132,7 +133,8 @@ internal sealed class BookEditor : Window
                 Loaded += (_, _) => entry.BringIntoView();
             }
         }
-        AddTab(tabs, "To-read reasons", ToReadReasons());
+        toReadReasonsTab.Content = Ui.Scroll(ToReadReasons());
+        tabs.Items.Add(toReadReasonsTab);
         var writing = new StackPanel { Margin = new Thickness(10) };
         rating = Ui.Input(writing, "Rating (whole stars 1–5; blank means unrated)", book.Rating?.ToString() ?? "");
         review = Ui.Input(writing, "Review", book.Review, true); notes = Ui.Input(writing, "Private notes", book.Notes, true);
@@ -678,6 +680,7 @@ internal sealed class BookEditor : Window
 
     private void RenderReading()
     {
+        toReadReasonsTab.Visibility = book.Status == ReadingStatus.ToRead ? Visibility.Visible : Visibility.Collapsed;
         readingDates.Clear(); readingPanel.Children.Clear(); readingPanel.Margin = new Thickness(10);
         readingPanel.Children.Add(Ui.Heading(ReadingRules.Label(book.Status), 25));
         readingPanel.Children.Add(Ui.Text("Reading actions save immediately. You can start now and log progress later. Blank dates remain undated.", 13, "MutedBrush"));

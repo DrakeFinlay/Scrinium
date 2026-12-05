@@ -182,7 +182,7 @@ The recovery itself is recorded in **Change history** in each book's editor.
 
 ## Grade your reasons for reading
 
-Open a book (double-click its row in My Books), then select its **To-read reasons**
+In **My Books → To read**, open a book (double-click its row), then select its **To-read reasons**
 tab. Click a star in each row to choose a separate grade for:
 
 - **Personal interest to me** — how much you want to read it.
@@ -201,7 +201,14 @@ or invalid edits. Other edits still require **Save & close**. Closing without
 saving those edits prompts before discarding them; already saved ratings stay.
 For a brand-new book, use Save & close first, then reopen it to grade its reasons.
 
-The My Books table shows **Interest**, **Obligation**, and **Canon** columns.
+Only the **To read** library table shows **Interest**, **Obligation**, and **Canon** columns
+and their sort options. Other statuses, All, and active Entire library searches
+hide them. Choose **Current filters** to search within To read and keep the ratings
+visible. Leaving this view while sorting by a reason resets sorting to To-read
+position ascending. The editor's To-read reasons tab is hidden when the book is
+outside To read, including immediately after starting a reading. Returning the
+book to To read reveals its saved grades again.
+
 Click a column header or choose the full criterion name under **Sort by**;
 choose **Descending** to bring the highest grades first. Sorting covers all
 matching books before the first-50 limit. Unrated books stay last in either
@@ -211,7 +218,7 @@ to-read group filters still work with this sorting.
 For example, grade a book Interest 5, Obligation 1, Canon 2 when enthusiasm is
 your main reason; another might be Interest 2, Obligation 4, Canon 5. These
 grades are independent of your overall book rating and do not change queue
-positions or recommendation scores. They remain saved after status changes,
+positions or recommendation scores. They remain saved, but hidden outside To read, after status changes,
 Goodreads imports and Calibre refreshes, and appear in Change history/backups.
 When merging duplicates, the surviving book's grades win; missing grades fill
 from the other book, with conflicting grades retained in Private notes.

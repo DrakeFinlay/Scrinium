@@ -158,6 +158,11 @@ last in both directions and sorting before paging. Preserve grades across
 status changes and imports; merges fill missing grades, favor the surviving
 book on conflicts, and retain alternatives in private notes. They do not alter
 overall ratings, queue positions, or recommendation scores.
+Show the three columns and reason sort options only while browsing To read,
+including searches within Current filters. All, other statuses, and active
+Entire library searches hide them. Leaving that scope resets a reason sort to
+To-read position ascending. The editor shows the reason tab only while the book
+is To read and updates visibility after status changes. Saved grades are retained.
 
 My Books saves the requested books per cover row and title and detail font sizes.
 Narrow windows use fewer columns to keep cards usable. Bulk selection supports

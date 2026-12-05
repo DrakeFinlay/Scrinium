@@ -1676,6 +1676,28 @@ star tab below; the saved ratings and sortable table columns are preserved.
   `.local/`. Updated README, browsing guide and design. Packaging and launch
   behavior did not change; publishing was not required.
 
+## To-read-only rating visibility (December 4, 2026)
+
+- Interest, Obligation and Canon columns and their reason sort options now appear
+  only in My Books → To read. Other statuses, All, and active Entire library
+  searches omit them. Current filters searches within To read retain them.
+  Leaving that scope while using a reason sort resets to To-read position
+  ascending, without an invalid dropdown selection or a hidden active sort.
+- The editor's To-read reasons tab is hidden outside To read and its visibility
+  updates immediately after a reading/status action. Saved grades are retained
+  and become visible again if the book returns to To read. Existing grade
+  storage, imports, backups and recommendation behavior are unchanged.
+- All 385 executable checks passed; Release build passed with zero warnings
+  and errors. Verified the TEST PROFILE banner in isolated
+  `.local/to-read-visibility-ui`, the To read → Interest sort → Reading transition,
+  the four remaining sort choices, All, Entire library search, and Current
+  filters restoring the columns. Saved Interest 4, recorded a fictional completed
+  reading, verified the tab immediately disappeared, returned the book to
+  To read and verified its four stars reappeared. Closed the test app afterward.
+  No normal profile or personal imports were used. Logs and fixtures stay ignored
+  under `.local/`. Updated README, browsing guide and design. This presentation
+  change required no new data migration or publish; no known task-specific gaps.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
