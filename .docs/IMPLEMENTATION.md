@@ -1614,6 +1614,45 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   can be repaired with the new action; no automatic startup renumbering or
   personal-library cleanup was performed during development.
 
+## One-time missing page-count cleanup (December 4, 2026)
+
+- At the user's request, filled 447 previously blank edition counts across 426
+  books in the active personal profile. This includes 396 editions displayed in
+  My Books and 51 additional editions, including ones used by reading history.
+  Eleven selected-edition blanks remain: five explicitly skipped by the user and
+  six without reliable pagination or an identifiable collection/edition. No
+  existing count was replaced and no book or edition was created or merged.
+- Researched ISBN/title/author matches through targeted Open Library metadata,
+  publishers, libraries and other book records. Reused known counts from saved
+  editions and inspected local PDFs/EPUB metadata where useful. The user approved
+  counts from other editions. Reviewed volume/collection scope and rejected
+  audio-disc item counts, abridgments, unrelated study guides and partial volumes.
+  Counts from alternate editions remain representative; catalog numbering and
+  total publisher pages can differ. Ambiguous metadata was retained for later
+  cleanup rather than silently correcting titles or authors.
+- Refreshed the read-only baseline before saving to preserve concurrent personal
+  metadata edits. Acquired the normal profile lock, verified the complete
+  pre-cleanup backup, checked every original record for staleness, and applied all
+  count changes in one transaction. Only the targeted PageCount fields and book
+  UpdatedAt timestamps changed. Verified all 795 books, per-book change history,
+  unchanged settings and existing counts, database integrity, and 1,208 existing
+  profile files by SHA-256. The saved store reopened successfully.
+- Synthetic validation passed for multiple editions, existing-count/exclusion
+  preservation, unknown JSON fields, personal writing and settings, change
+  history, stale-plan rejection, reapplication rejection, rollback and verified
+  backups. Every proposed resulting book also passed application validation.
+  No app behavior or package changed, so full app checks/build/publish and UI
+  automation were not repeated for this assisted data operation.
+- Retained source links, matched ISBNs, alternate-copy notes, local PDF hashes,
+  changes and unresolved reasons in a private profile metadata report. A verified
+  completed-profile backup includes that report. Private baseline snapshots,
+  research, helper code, synthetic fixtures, readable report and verification
+  records remain ignored under `.local/page-count-cleanup/`. Personal inventory,
+  source material and backups are not committed. Updated the browsing guide with
+  refresh, inspection, provenance and correction steps; existing README links
+  already point to that guide. Documentation is committed on its own task branch
+  in an isolated checkout to preserve unrelated development in the main checkout.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
