@@ -7,6 +7,7 @@ foreach ($demoMode in @($false, $true)) {
     $shortcut.TargetPath = 'powershell.exe'
     $shortcut.Arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $PSScriptRoot 'launch.ps1') + '"' + $(if ($demoMode) { ' -Demo' } else { '' })
     $shortcut.WorkingDirectory = $projectRoot
+    $shortcut.IconLocation = (Join-Path $projectRoot 'src/Scrinium.App/Assets/scrinium.ico') + ',0'
     $shortcut.WindowStyle = 7
     $shortcut.Description = if ($demoMode) { 'Open the isolated synthetic library' } else { 'Build and open Scrinium' }
     $shortcut.Save()
