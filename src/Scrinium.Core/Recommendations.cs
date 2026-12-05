@@ -1,7 +1,8 @@
 namespace Scrinium.Core;
 
 public sealed record RecommendationReason(string Label, int MatchedBooks, double AverageRating, double Weight);
-public sealed record Recommendation(Book Book, double Score, IReadOnlyList<RecommendationReason> Reasons);
+public sealed record Recommendation(Book Book, double Score, IReadOnlyList<RecommendationReason> Reasons,
+    double ToReadAdjustment = 0);
 public sealed record RecommendationList(int RatedBooks, int Candidates, IReadOnlyList<Recommendation> Matches);
 public sealed record RecommendationOverview(bool HasRatedBooks, IReadOnlyList<Recommendation> ToRead, IReadOnlyList<Recommendation> OwnedUnread);
 
@@ -68,8 +69,12 @@ public static class Recommendations
             }).Where(reason => reason.Weight != 0)
                 .OrderByDescending(reason => Math.Abs(reason.Weight)).ThenBy(reason => reason.Label, StringComparer.Ordinal)
                 .Take(MaxSignals).ToArray();
-            var score = reasons.Sum(reason => reason.Weight);
-            if (score > 0) ranked.Add(new(book, score, reasons));
+            var historyScore = reasons.Sum(reason => reason.Weight);
+            // To-read priorities adjust existing positive history matches; they do not create new ones.
+            if (historyScore <= 0) continue;
+            var adjustment = ToReadPriorityAdjustment(book);
+            var score = historyScore + adjustment;
+            if (score > 0) ranked.Add(new(book, score, reasons, adjustment));
         }
         return new(rated.Length, candidates.Length, ranked.OrderByDescending(match => match.Score)
             .ThenBy(match => match.Book.Title, StringComparer.OrdinalIgnoreCase)
@@ -79,6 +84,15 @@ public static class Recommendations
     public static bool IsOwned(Book book) => book.Editions.Any(edition =>
         edition.PhysicalCopies.Any(copy => !copy.Sold && !copy.IsLibraryLoan) ||
         (!edition.IsLibraryLoan && edition.Holdings.Any(holding => holding != "Physical" || edition.PhysicalCopies.Count == 0)));
+
+    private static double ToReadPriorityAdjustment(Book book)
+    {
+        // Fixed total weight preserves the hierarchy even with partial grades. Blanks have no contribution.
+        // Three stars is neutral; the combined adjustment spans -2 to +2 on the existing score scale.
+        static double Contribution(int? stars, int weight) => stars is >= 1 and <= 5
+            ? weight * (stars.Value - NeutralRating) / 6d : 0;
+        return Contribution(book.PersonalInterest, 3) + Contribution(book.ReadingObligation, 2) + Contribution(book.WiderCanon, 1);
+    }
 
     public static bool HasPhysicalCopy(Book book) => book.Editions.Any(edition =>
         edition.Holdings.Contains("Physical") && (edition.PhysicalCopies.Count > 0

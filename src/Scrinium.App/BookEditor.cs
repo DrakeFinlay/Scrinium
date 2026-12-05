@@ -267,7 +267,7 @@ internal sealed class BookEditor : Window
         AddReason("Personal interest to me", ToReadReason.PersonalInterest, () => book.PersonalInterest);
         AddReason("Feel obligated to read", ToReadReason.ReadingObligation, () => book.ReadingObligation);
         AddReason("Wider Canon material", ToReadReason.WiderCanon, () => book.WiderCanon);
-        var footer = Ui.Text("These ratings stay saved when you close the window. Other edits still use Save & close. Your overall book rating is separate, under Review & notes.", 13, "MutedBrush");
+        var footer = Ui.Text("These ratings adjust recommendation matches: interest ×3, obligation ×2, canon ×1. Three stars is neutral; blanks have no effect. Ratings stay saved when you close. Other edits still use Save & close. Your overall book rating is separate, under Review & notes.", 13, "MutedBrush");
         footer.TextWrapping = TextWrapping.Wrap; footer.Margin = new Thickness(0, 24, 0, 0); panel.Children.Add(footer);
         return panel;
     }

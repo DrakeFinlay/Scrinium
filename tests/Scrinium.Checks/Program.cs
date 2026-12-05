@@ -129,6 +129,7 @@ try
     GoodreadsChecks.Run(workspace, Check);
     GoodreadsRatingsChecks.Run(workspace, Check, Reject);
     RecommendationChecks.Run(Check);
+    ToReadRecommendationChecks.Run(Check);
     LibraryEditingChecks.Run(workspace, Check);
     ReadingStatisticsChecks.Run(Check);
     await PurchaseChecks.Run(workspace, Check);

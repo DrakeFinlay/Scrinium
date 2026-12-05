@@ -218,11 +218,46 @@ to-read group filters still work with this sorting.
 For example, grade a book Interest 5, Obligation 1, Canon 2 when enthusiasm is
 your main reason; another might be Interest 2, Obligation 4, Canon 5. These
 grades are independent of your overall book rating and do not change queue
-positions or recommendation scores. They remain saved, but hidden outside To read, after status changes,
+positions. They adjust recommendation scores as described below. They remain saved,
+but hidden outside To read, after status changes,
 Goodreads imports and Calibre refreshes, and appear in Change history/backups.
 When merging duplicates, the surviving book's grades win; missing grades fill
 from the other book, with conflicting grades retained in Private notes.
 Edit grades one book at a time; batch grading and grade filters are not available.
+
+### How grades affect recommendations
+
+After grading a book, close its editor and open **Recommendations**. Both **Top
+picks from To read** and **Owned and unread** add a weighted adjustment to the
+existing author/topic match score. Personal interest counts three times,
+obligation twice, and canon once. Three stars is neutral; four/five raise the
+score and one/two lower it. Blank criteria contribute nothing. A completely
+ungraded book keeps its original score and tie order.
+
+For each filled criterion, subtract 3 from its stars, multiply by its weight,
+then add those contributions and divide by 6 (the total possible weight).
+The fixed denominator keeps a lone interest grade stronger than a lone canon
+grade. No grade is invented for a blank criterion.
+
+With equal author/topic evidence:
+
+| Grades: Interest / Obligation / Canon | Score adjustment |
+| --- | --- |
+| 5 / blank / blank | +1 |
+| blank / 5 / blank | +0.67 |
+| blank / blank / 5 | +0.33 |
+| 5 / 5 / 5 | +2 |
+| 5 / 2 / blank (3.5 average over filled criteria) | +0.67 |
+| blank / blank / blank, or 3 / 3 / 3 | 0 |
+
+The adjustment boosts the current algorithm; stronger author/topic evidence
+can still outrank a book with higher grades. A positive existing history match
+is required, and a score lowered to zero or below is omitted. Grading alone
+does not create recommendations without matching rated, completed books.
+Snoozes, dismissals, completed/excluded books, physical ownership rules, and
+the one-book-per-author limit still apply. Hover over a recommendation to see
+the history evidence and whether your To-read priorities raised or lowered it.
+Discovery's bibliography-based leads use their existing scoring.
 
 ## Assign your own groups
 

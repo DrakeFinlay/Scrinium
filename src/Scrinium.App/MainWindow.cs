@@ -753,8 +753,12 @@ public sealed partial class MainWindow : Window
 
             var why = string.Join("\n", pick.Reasons.Select(reason =>
                 $"{reason.Label} · {reason.AverageRating:0.#}/5 from {reason.MatchedBooks} rated {(reason.MatchedBooks == 1 ? "book" : "books")}"));
+            if (pick.ToReadAdjustment != 0)
+                why += $"\nYour To-read priorities {(pick.ToReadAdjustment > 0 ? "raise" : "lower")} this match (interest ×3, obligation ×2, canon ×1).";
             AutomationProperties.SetHelpText(tile, why);
-            var tooltip = new ToolTip { Content = Ui.Text($"{book.Title}\n{why}", 13), MaxWidth = 380 };
+            var tooltipText = Ui.Text($"{book.Title}\n{why}", 13);
+            tooltipText.TextWrapping = TextWrapping.Wrap;
+            var tooltip = new ToolTip { Content = tooltipText, MaxWidth = 380 };
             tooltip.SetResourceReference(Control.BackgroundProperty, "SurfaceBrush");
             tooltip.SetResourceReference(Control.BorderBrushProperty, "LineBrush");
             tile.ToolTip = tooltip;

@@ -93,6 +93,9 @@ that reason to Unrated. Only the To read library shows sortable
 book is on your list. Other library views hide these columns and sort options;
 books outside To read hide the rating tab while retaining saved grades.
 These grades are separate from your overall book rating.
+They adjust existing recommendation matches with weights **Interest 3,
+Obligation 2, Canon 1**. Three stars is neutral; blank grades have no effect.
+See [how recommendation grades are combined](.docs/LIBRARY-BROWSING.md#how-grades-affect-recommendations).
 
 The visible title/author/ISBN search defaults to **Entire library**, including
 books outside the selected status and beyond the first 50. Choose **Current

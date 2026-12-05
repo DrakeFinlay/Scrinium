@@ -157,7 +157,7 @@ them in sortable Interest, Obligation, and Canon table columns, with unknowns
 last in both directions and sorting before paging. Preserve grades across
 status changes and imports; merges fill missing grades, favor the surviving
 book on conflicts, and retain alternatives in private notes. They do not alter
-overall ratings, queue positions, or recommendation scores.
+overall ratings or queue positions. Recommendation weighting is specified below.
 Show the three columns and reason sort options only while browsing To read,
 including searches within Current filters. All, other statuses, and active
 Entire library searches hide them. Leaving that scope resets a reason sort to
@@ -665,6 +665,20 @@ retaining the library record and holdings. Both sections omit completed and
 excluded books. Currently reading, DNF, partially
 read, and reference-only books are outside these candidate groups. Per-shelf
 recommendations and discovery from the offline reference catalog follow later.
+
+To-read reason grades adjust the existing positive author/topic history matches
+in both recommendation sections. Use weights 3 for Personal interest, 2 for
+Reading obligation and 1 for Wider Canon. Each filled grade contributes
+`weight × (stars − 3) / 6`; blanks contribute nothing. The fixed denominator
+preserves the hierarchy for partial grading. All blank or all-three-star grades
+leave the original score unchanged. All-five-star grades add 2; interest-five
+alone adds 1 and canon-five alone adds 1/3. Lower grades subtract; require both
+positive history evidence and a positive final score. Add the adjustment to
+the existing score rather than replacing it or imposing a separate primary
+sort. Preserve all candidate restrictions, author diversity and owned-section
+overlap handling. Explain direction of the adjustment separately from finished
+book evidence in recommendation tooltips. Reason grades on completed books do
+not train author/topic taste, and Discovery scoring is unaffected.
 
 Under **Discovery**, **Cited by books you enjoyed** surfaces up to ten possible book references from
 completed works rated four or five stars. It groups repeat citations and favors

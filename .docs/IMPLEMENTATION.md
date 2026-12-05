@@ -1698,6 +1698,40 @@ star tab below; the saved ratings and sortable table columns are preserved.
   under `.local/`. Updated README, browsing guide and design. This presentation
   change required no new data migration or publish; no known task-specific gaps.
 
+## Weighted To-read recommendation boost (December 4, 2026)
+
+- Both Recommendations sections now add a To-read reason adjustment to existing
+  positive author/topic history matches: Interest ×3, Obligation ×2, Canon ×1.
+  Each filled grade contributes `weight × (stars − 3) / 6`. Blank grades add
+  nothing; three stars is neutral, high grades raise and low grades lower the
+  score. The fixed denominator preserves the hierarchy for partial grading.
+  All-five grades add 2, interest-five alone adds 1, canon-five alone adds 1/3.
+- Grading boosts rather than replaces the current algorithm. Both the original
+  history score and final adjusted score must be positive. All-blank books
+  retain their exact prior score and tie order. Snoozes, dismissals, exclusions,
+  completed readings, ownership eligibility, the ten-pick/one-author limits and
+  the owned section's preference for distinct titles remain in effect. Reason
+  grades on completed books do not train taste; Discovery scoring is unchanged.
+- Recommendation tooltips and accessibility help explain whether priorities
+  raise or lower a match separately from finished-book evidence. Tooltip text
+  wraps to its existing width. The reason tab explains the weights and neutral/
+  blank behavior. README, browsing guide and design document the workflow,
+  formula, partial-grade examples and the continuing need for history evidence.
+- All 399 executable checks passed, including 14 focused additions covering
+  neutral/blank equivalence, partial-grade hierarchy, all-five versus a 3.5
+  average with interest five, low grades, positive-match thresholds, additive
+  versus replacement ranking, owned picks, author selection, exclusions and
+  absence of mutation/evidence leakage. Release build passed with zero warnings
+  and errors, including a final rebuild after tooltip wrapping.
+- In isolated `.local/to-read-recommendations-ui`, verified the TEST PROFILE
+  banner, the new reason-tab guidance, immediate interest-five save, a fictional
+  title moving from second to first after editor closure and the adjustment
+  explanation attached to its recommendation alongside unchanged history
+  evidence. Closed the test app afterward. No normal profile or personal imports
+  were used. Logs and fixtures remain ignored under `.local/`. No migration or
+  packaging/launch change was needed; publish was not required. This validates
+  ranking mechanics, not recommendation quality on the personal library.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
