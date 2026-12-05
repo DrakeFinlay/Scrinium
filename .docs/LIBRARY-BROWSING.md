@@ -59,6 +59,30 @@ cleanup report; the operation records new modification times and change-history
 entries. This was a backed-up, one-time data cleanup, not automatic renumbering
 of existing books whenever the app opens.
 
+## Assisted page-count cleanup
+
+The December 4, 2026 assisted cleanup filled previously blank page counts using
+matching ISBNs, publisher and library records, known counts from other saved
+editions, and identifiable paginated copies. The user permitted another edition
+when an exact match was unavailable. Those counts are representative: different
+translations, notes, layouts, and print sizes can have different lengths. Existing
+page counts and the editions selected in the library were preserved.
+
+Open **My Books → Refresh library** to load the saved counts. Double-click a book,
+open **Book & editions**, and choose an edition to inspect its **Page count**.
+Counts belong to editions, including editions linked to earlier readings. Close
+and reopen **Statistics** to refresh page totals; no new readings were created.
+You can correct a representative count later when you have the actual copy.
+
+The source report records the edition/ISBN used, source link or local PDF,
+alternate-edition choices, and reasons for entries left blank. It is retained in
+the active profile at `profile/metadata/page-count-cleanup-20261204.json` and in
+the verified completed profile backup. Find the active location in **Settings**.
+The readable private report remains under ignored
+`.local/page-count-cleanup/page-count-report.html` in the working checkout.
+Per-book **Change history** and the verified pre-cleanup backup retain the prior
+values. This was a one-time data cleanup; it did not add automatic page lookup.
+
 ## Filter by status, shelf, and group
 
 1. Choose a reading status on the far left: **To read**, **Read**, **Reading**, or

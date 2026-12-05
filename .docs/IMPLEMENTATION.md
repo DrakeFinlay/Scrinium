@@ -1762,6 +1762,72 @@ star tab below; the saved ratings and sortable table columns are preserved.
   packaging/launch change was needed; publish was not required. This validates
   ranking mechanics, not recommendation quality on the personal library.
 
+## One-time missing page-count cleanup (December 4, 2026)
+
+- At the user's request, filled 447 previously blank edition counts across 426
+  books in the active personal profile. This includes 396 editions displayed in
+  My Books and 51 additional editions, including ones used by reading history.
+  Eleven selected-edition blanks remain: five explicitly skipped by the user and
+  six without reliable pagination or an identifiable collection/edition. No
+  existing count was replaced and no book or edition was created or merged.
+- Researched ISBN/title/author matches through targeted Open Library metadata,
+  publishers, libraries and other book records. Reused known counts from saved
+  editions and inspected local PDFs/EPUB metadata where useful. The user approved
+  counts from other editions. Reviewed volume/collection scope and rejected
+  audio-disc item counts, abridgments, unrelated study guides and partial volumes.
+  Counts from alternate editions remain representative; catalog numbering and
+  total publisher pages can differ. Ambiguous metadata was retained for later
+  cleanup rather than silently correcting titles or authors.
+- Refreshed the read-only baseline before saving to preserve concurrent personal
+  metadata edits. Acquired the normal profile lock, verified the complete
+  pre-cleanup backup, checked every original record for staleness, and applied all
+  count changes in one transaction. Only the targeted PageCount fields and book
+  UpdatedAt timestamps changed. Verified all 795 books, per-book change history,
+  unchanged settings and existing counts, database integrity, and 1,208 existing
+  profile files by SHA-256. The saved store reopened successfully.
+- Synthetic validation passed for multiple editions, existing-count/exclusion
+  preservation, unknown JSON fields, personal writing and settings, change
+  history, stale-plan rejection, reapplication rejection, rollback and verified
+  backups. Every proposed resulting book also passed application validation.
+  No app behavior or package changed, so full app checks/build/publish and UI
+  automation were not repeated for this assisted data operation.
+- Retained source links, matched ISBNs, alternate-copy notes, local PDF hashes,
+  changes and unresolved reasons in a private profile metadata report. A verified
+  completed-profile backup includes that report. Private baseline snapshots,
+  research, helper code, synthetic fixtures, readable report and verification
+  records remain ignored under `.local/page-count-cleanup/`. Personal inventory,
+  source material and backups are not committed. Updated the browsing guide with
+  refresh, inspection, provenance and correction steps; existing README links
+  already point to that guide. Documentation is committed on its own task branch
+  in an isolated checkout to preserve unrelated development in the main checkout.
+
+## Active branch consolidation (December 4, 2026)
+
+- Consolidated the outstanding task history on `codex/consolidate-active-work`:
+  To-read reason ratings, immediate stars, scoped visibility and weighted
+  recommendations; the chest-and-halo logo; and the page-count cleanup
+  documentation. Transfer verification, the full rebrand and consecutive
+  To-read order were already ancestors. Fetched remote references before review;
+  all existing local and remote branch tips are included in the combined history.
+  Original task branches and their worktrees remain available as history.
+- Retained both sides of the implementation-note conflicts. The uncommitted
+  logo files in the main checkout duplicated the committed logo branch; verified
+  every tracked and new file against a safety stash after merging. That stash
+  remains as a local recovery copy. No unrelated edits were discarded and no
+  personal profile, source library or cleanup data was imported or changed.
+- All 399 synthetic executable checks passed. The Release build passed with
+  zero warnings/errors and the self-contained Windows publish passed. The initial
+  restricted check build exited without diagnostics; the retry with normal SDK
+  and NuGet access passed. Logs and fixtures remain ignored under `.local/`.
+  UI automation was not repeated for this integration; the merged features'
+  isolated TEST PROFILE verification is recorded in their sections above.
+- Continue using the repository-root **Scrinium** or **Scrinium - Demo** shortcuts;
+  they now build the combined source. Close and reopen an already running app
+  to load it. The local package at `artifacts/Scrinium/Scrinium.exe` was refreshed.
+  Existing README and feature guides describe the combined user workflows;
+  no additional application behavior or data migration was introduced here.
+  Consolidation is local; no branches were pushed or deleted.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
