@@ -3,6 +3,7 @@ namespace Scrinium.Core;
 public enum ReadingStatus { ToRead, CurrentlyReading, Read, PartiallyRead, DidNotFinish, ReferenceOnly, Unclassified, MusicBook, PhotographyArtBook }
 public enum ReadingOutcome { InProgress, Completed, PartiallyRead, DidNotFinish, Superseded }
 public enum ProgressUnit { Page, Percent }
+public enum ToReadReason { PersonalInterest, ReadingObligation, WiderCanon }
 public enum PurchaseCondition { New, Used }
 public enum PurchaseCurrency { CAD, USD, JPY, EUR }
 

@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Microsoft.Data.Sqlite;
 using Scrinium.Core;
 using Scrinium.Infrastructure;
 
@@ -6,6 +7,40 @@ internal static class ToReadReasonChecks
 {
     public static void Run(string workspace, Action<bool, string> check, Action<Action, string> reject)
     {
+        using (var immediate = new LibraryStore(Path.Combine(workspace, "immediate-reasons")))
+        {
+            var original = new Book { Title = "Fictional immediate rating", Notes = "Saved note", PersonalInterest = 2 };
+            immediate.Save(original);
+            var draft = LibraryStore.Clone(original); draft.Title = ""; draft.Notes = "Unsaved draft";
+            var latest = immediate.FindBook(original.Id)!; latest.Author = "New saved author"; immediate.Save(latest);
+            using (var connection = new SqliteConnection($"Data Source={Path.Combine(immediate.Profile, "personal.sqlite")};Pooling=False"))
+            {
+                connection.Open(); using var command = connection.CreateCommand();
+                command.CommandText = "UPDATE books SET document=json_set(document,'$.FutureMetadata','Keep this unknown field')";
+                command.ExecuteNonQuery();
+            }
+            var rated = immediate.SaveToReadReason(draft.Id, ToReadReason.WiderCanon, 4);
+            check(rated.Title == original.Title && rated.Notes == "Saved note" && rated.Author == "New saved author" &&
+                rated.PersonalInterest == 2 && rated.WiderCanon == 4 && draft.Notes == "Unsaved draft",
+                "Immediate star save uses current stored metadata and leaves unrelated invalid editor drafts untouched");
+            var change = immediate.Changes(original.Id)[0];
+            check(JsonNode.Parse(change.After!)!["FutureMetadata"]!.GetValue<string>() == "Keep this unknown field",
+                "Immediate star saves preserve unmapped raw stored metadata");
+            check(LibraryStore.ChangeFields(change).Single().Field == "WiderCanon",
+                "Clicking a reason star records only that reason in change history");
+            var count = immediate.Changes(original.Id).Count;
+            immediate.SaveToReadReason(original.Id, ToReadReason.WiderCanon, 4);
+            check(immediate.Changes(original.Id).Count == count, "Clicking the same star twice creates no duplicate save event");
+            immediate.SaveToReadReason(original.Id, ToReadReason.PersonalInterest, 5);
+            immediate.SaveToReadReason(original.Id, ToReadReason.ReadingObligation, 1);
+            var cleared = immediate.SaveToReadReason(original.Id, ToReadReason.WiderCanon, null);
+            check(cleared.PersonalInterest == 5 && cleared.ReadingObligation == 1 && cleared.WiderCanon == null &&
+                immediate.FindBook(original.Id)!.WiderCanon == null,
+                "Immediate independent star and clear actions persist without a full editor save");
+            reject(() => immediate.SaveToReadReason(original.Id, ToReadReason.PersonalInterest, 6), "Immediate save rejects invalid stars");
+            reject(() => immediate.SaveToReadReason(original.Id, (ToReadReason)99, 3), "Immediate save rejects an unknown reason");
+            reject(() => immediate.SaveToReadReason(Guid.NewGuid(), ToReadReason.WiderCanon, 3), "Immediate save cannot invent a missing book");
+        }
         var root = Path.Combine(workspace, "to-read-reasons");
         var book = new Book { Title = "Fictional reading choice", PersonalInterest = 5, ReadingObligation = 1, WiderCanon = 3 };
         using (var store = new LibraryStore(root))

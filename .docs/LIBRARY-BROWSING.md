@@ -182,17 +182,24 @@ The recovery itself is recorded in **Change history** in each book's editor.
 
 ## Grade your reasons for reading
 
-Open a book (double-click its row in My Books), then find **To-read reasons** in
-**Book & editions**, below To-read groups. Choose a separate star grade for:
+Open a book (double-click its row in My Books), then select its **To-read reasons**
+tab. Click a star in each row to choose a separate grade for:
 
 - **Personal interest to me** — how much you want to read it.
 - **Feel obligated to read** — how strongly you feel you should read it.
 - **Wider Canon material** — how much it belongs to the wider canon you want to cover.
 
-Each accepts 1–5 whole stars: 1 is low and 5 is high. Leave any criterion
-**Unrated** until you decide, or choose Unrated to clear an earlier grade.
-Select **Save & close** to keep your changes. Closing without saving prompts
-before discarding edits, including changes made only to these star selectors.
+Each accepts 1–5 whole stars: 1 is low and 5 is high. Clicking the fourth star
+sets 4/5; the row fills four stars and displays **4/5 · Saved**. Changes save
+immediately and remain saved when you close the window. Use **Clear** beside a
+row to return that reason to **Unrated**. Clicking the same star keeps the grade.
+Hovering previews a grade; it saves only when clicked. Stars also work with
+Tab and Space/Enter on the keyboard.
+
+Rating a reason saves only that reason, even if other tabs contain unfinished
+or invalid edits. Other edits still require **Save & close**. Closing without
+saving those edits prompts before discarding them; already saved ratings stay.
+For a brand-new book, use Save & close first, then reopen it to grade its reasons.
 
 The My Books table shows **Interest**, **Obligation**, and **Canon** columns.
 Click a column header or choose the full criterion name under **Sort by**;

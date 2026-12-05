@@ -20,7 +20,6 @@ internal sealed class BookEditor : Window
     private readonly CheckBox physical, ebook, audio, excluded;
     private readonly ComboBox editionPicker;
     private readonly ComboBox msrpCurrency;
-    private readonly ComboBox personalInterest, readingObligation, widerCanon;
     private readonly StackPanel copyFields = new();
     private readonly TextBlock msrpProvenance = new() { TextWrapping = TextWrapping.Wrap };
     private readonly List<PurchaseFields> copyEditors = [];
@@ -65,12 +64,6 @@ internal sealed class BookEditor : Window
         groups = Ui.Input(metadata, "To-read groups (comma separated)", string.Join(", ", book.ToReadGroups));
         ShelfSuggestions.Attach(groups, store.LibraryNames(groups: true));
         groups.ToolTip = "Create your own groups, for example Research for a book. A book can belong to several groups. Clear this field to remove all its groups.";
-        metadata.Children.Add(Ui.Heading("To-read reasons", 20));
-        var reasonsHelp = Ui.Text("Rate each reason independently: 1 = low, 5 = high. Unrated means you haven't graded it. These stay saved after reading and are separate from your overall book rating.", 12, "MutedBrush");
-        reasonsHelp.TextWrapping = TextWrapping.Wrap; metadata.Children.Add(reasonsHelp);
-        personalInterest = ReasonRating(metadata, "Personal interest to me", book.PersonalInterest);
-        readingObligation = ReasonRating(metadata, "Feel obligated to read", book.ReadingObligation);
-        widerCanon = ReasonRating(metadata, "Wider Canon material", book.WiderCanon);
         toReadPosition = Ui.Input(metadata, "To-read position (1 or higher; new books append if blank)", book.ToReadPosition?.ToString() ?? "");
         dateAdded = Ui.Input(metadata, "Date added to library (YYYY-MM-DD; blank if unknown)", book.DateAdded?.ToString("yyyy-MM-dd") ?? "");
         excluded = Check(metadata, "Excluded content (manga/comics or outside this library's scope)", book.Excluded);
@@ -139,6 +132,7 @@ internal sealed class BookEditor : Window
                 Loaded += (_, _) => entry.BringIntoView();
             }
         }
+        AddTab(tabs, "To-read reasons", ToReadReasons());
         var writing = new StackPanel { Margin = new Thickness(10) };
         rating = Ui.Input(writing, "Rating (whole stars 1–5; blank means unrated)", book.Rating?.ToString() ?? "");
         review = Ui.Input(writing, "Review", book.Review, true); notes = Ui.Input(writing, "Private notes", book.Notes, true);
@@ -204,7 +198,7 @@ internal sealed class BookEditor : Window
         initializing = false;
         Closing += (_, args) =>
         {
-            if (!allowClose && changed && MessageBox.Show(this, "Discard unsaved edits in this window? Previously saved reading actions are kept.", "Unsaved edits", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) args.Cancel = true;
+            if (!allowClose && changed && MessageBox.Show(this, "Discard unsaved edits in this window? Previously saved ratings and reading actions are kept.", "Unsaved edits", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) args.Cancel = true;
         };
     }
 
@@ -214,18 +208,66 @@ internal sealed class BookEditor : Window
         box.Click += (_, _) => { if (!initializing) changed = true; }; panel.Children.Add(box); return box;
     }
 
-    private ComboBox ReasonRating(Panel panel, string label, int? value)
+    private UIElement ToReadReasons()
     {
-        panel.Children.Add(Ui.Text(label, 12, "MutedBrush"));
-        var picker = new ComboBox
+        var panel = new StackPanel { Margin = new Thickness(10) };
+        panel.Children.Add(Ui.Heading("Why I want to read this", 26));
+        var help = Ui.Text("Click a star to rate each reason: 1 = low, 5 = high. Each click saves immediately. Clear returns a reason to Unrated.", 14, "MutedBrush");
+        help.TextWrapping = TextWrapping.Wrap; panel.Children.Add(help);
+        var exists = store.FindBook(book.Id) != null;
+        if (!exists)
         {
-            ItemsSource = new[] { "Unrated", "★☆☆☆☆ · 1/5", "★★☆☆☆ · 2/5", "★★★☆☆ · 3/5", "★★★★☆ · 4/5", "★★★★★ · 5/5" },
-            SelectedIndex = value ?? 0, Width = 200, HorizontalAlignment = HorizontalAlignment.Left,
-            Margin = new Thickness(0, 0, 0, 8)
-        };
-        System.Windows.Automation.AutomationProperties.SetName(picker, label);
-        picker.SelectionChanged += (_, _) => { if (!initializing) changed = true; };
-        panel.Children.Add(picker); return picker;
+            var note = Ui.Text("Save & close this new book first, then reopen it to grade its reasons.");
+            note.TextWrapping = TextWrapping.Wrap; panel.Children.Add(note);
+        }
+        void AddReason(string label, ToReadReason reason, Func<int?> value)
+        {
+            var section = new StackPanel { Margin = new Thickness(0, 24, 0, 0), IsEnabled = exists };
+            section.Children.Add(Ui.Heading(label, 20));
+            var row = new WrapPanel(); section.Children.Add(row);
+            var stars = new List<Button>();
+            var status = Ui.Text(value() is { } initial ? $"{initial}/5" : "Unrated", 14, "MutedBrush");
+            status.VerticalAlignment = VerticalAlignment.Center; status.Margin = new Thickness(8, 0, 0, 8);
+            void Paint(int? preview)
+            {
+                for (var i = 0; i < stars.Count; i++)
+                {
+                    stars[i].Content = i < (preview ?? 0) ? "★" : "☆";
+                    stars[i].SetResourceReference(ForegroundProperty, i < (preview ?? 0) ? "AccentBrush" : "MutedBrush");
+                }
+            }
+            void Apply(int? rating)
+            {
+                var saved = store.SaveToReadReason(book.Id, reason, rating);
+                book.PersonalInterest = saved.PersonalInterest;
+                book.ReadingObligation = saved.ReadingObligation;
+                book.WiderCanon = saved.WiderCanon;
+                Paint(value());
+                status.Text = value() is { } current ? $"{current}/5 · Saved" : "Unrated · Saved";
+            }
+            for (var i = 1; i <= 5; i++)
+            {
+                var grade = i;
+                var star = Ui.Button("☆", () => Apply(grade));
+                star.FontSize = 30; star.Width = 46; star.Height = 48; star.Padding = new Thickness(2);
+                star.Margin = new Thickness(0, 0, 4, 8);
+                star.ToolTip = $"{label}: {grade}/5 — saves immediately";
+                System.Windows.Automation.AutomationProperties.SetName(star, $"{label}: {grade} stars");
+                star.MouseEnter += (_, _) => Paint(grade);
+                star.MouseLeave += (_, _) => Paint(value());
+                stars.Add(star); row.Children.Add(star);
+            }
+            var clear = Ui.Button("Clear", () => Apply(null));
+            System.Windows.Automation.AutomationProperties.SetName(clear, $"Clear {label}");
+            row.Children.Add(clear); row.Children.Add(status); Paint(value());
+            panel.Children.Add(section);
+        }
+        AddReason("Personal interest to me", ToReadReason.PersonalInterest, () => book.PersonalInterest);
+        AddReason("Feel obligated to read", ToReadReason.ReadingObligation, () => book.ReadingObligation);
+        AddReason("Wider Canon material", ToReadReason.WiderCanon, () => book.WiderCanon);
+        var footer = Ui.Text("These ratings stay saved when you close the window. Other edits still use Save & close. Your overall book rating is separate, under Review & notes.", 13, "MutedBrush");
+        footer.TextWrapping = TextWrapping.Wrap; footer.Margin = new Thickness(0, 24, 0, 0); panel.Children.Add(footer);
+        return panel;
     }
 
     private (TextBox Amount, ComboBox Currency) PurchaseAmount(Panel fields, string label)
@@ -596,9 +638,6 @@ internal sealed class BookEditor : Window
         CaptureEdition(); book.Title = title.Text; book.Author = author.Text; book.OriginalYear = OptionalInt(year.Text, "Original year");
         book.Shelves = shelves.Text.Split(',').ToList(); book.Rating = OptionalInt(rating.Text, "Rating");
         book.ToReadGroups = groups.Text.Split(',').ToList();
-        book.PersonalInterest = personalInterest.SelectedIndex > 0 ? personalInterest.SelectedIndex : null;
-        book.ReadingObligation = readingObligation.SelectedIndex > 0 ? readingObligation.SelectedIndex : null;
-        book.WiderCanon = widerCanon.SelectedIndex > 0 ? widerCanon.SelectedIndex : null;
         var position = OptionalInt(toReadPosition.Text, "To-read position");
         var added = OptionalDate(dateAdded.Text);
         if (position != book.ToReadPosition) book.ToReadPositionIsLocal = true;

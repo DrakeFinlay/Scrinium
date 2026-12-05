@@ -149,7 +149,10 @@ loaded rows; users must request Show all books to include a larger filtered set.
 
 To-read reasons provide three independent optional whole-star grades (1–5):
 Personal interest to me, Feel obligated to read, and Wider Canon material.
-Unrated is distinct from a low grade. Edit them in Book & editions and compare
+Unrated is distinct from a low grade. A separate To-read reasons tab offers
+five clickable stars per reason with immediate saving and an explicit Clear
+action. Save only the chosen reason without saving unrelated editor drafts.
+Save a new book before rating it. Compare
 them in sortable Interest, Obligation, and Canon table columns, with unknowns
 last in both directions and sorting before paging. Preserve grades across
 status changes and imports; merges fill missing grades, favor the surviving

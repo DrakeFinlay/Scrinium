@@ -1616,6 +1616,9 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
 
 ## To-read reason ratings (December 4, 2026)
 
+The initial dropdown interface described here is superseded by the clickable
+star tab below; the saved ratings and sortable table columns are preserved.
+
 - Added independent optional 1–5 whole-star grades for Personal interest to me,
   Feel obligated to read, and Wider Canon material. Find the three star selectors
   under Book & editions → To-read reasons, below To-read groups; Save & close
@@ -1644,6 +1647,34 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   remain ignored under `.local/`. README, browsing guide and design were updated.
   Batch grading, grade filters, and recommendation weighting are not included.
   Packaging and launch behavior did not change, so publish was not required.
+
+## Clickable To-read stars (December 4, 2026)
+
+- Moved the three reason ratings into their own **To-read reasons** editor tab.
+  Each row has five large clickable stars, hover preview, a numeric saved grade,
+  and Clear. Clicking a star or Clear saves that reason immediately; closing
+  the editor without Save & close keeps those ratings. Keyboard Tab and
+  Space/Enter can activate the star buttons. Existing saved grades are retained.
+- Immediate saves update only the selected stored field and UpdatedAt, with
+  change history in the same SQLite statement. They preserve other saved/raw
+  metadata and do not capture unfinished or invalid editor drafts. Equal grades
+  are a no-op. Other editor fields still use Save & close and their discard
+  prompt explains that saved ratings remain. New books must first be saved and
+  reopened before grading; disabled stars explain this requirement.
+- All 385 executable checks passed, including eight new checks for independent
+  immediate saves, current saved metadata versus invalid drafts, preservation
+  of unknown raw fields, field-only history, repeated-click no-ops, clearing,
+  invalid values/reasons and missing books. Release build passed with zero
+  warnings/errors. Required scripts ran with NuGet network access.
+- In isolated `.local/clickable-reasons-ui`, confirmed the TEST PROFILE banner,
+  separate tab and removal of the dropdowns. Clicked 5/1/3 stars, closed using
+  Cancel / close without Save & close, verified the table and reopened filled
+  stars, cleared only Obligation and confirmed its immediate table update.
+  Closed the test app afterward. Final raw-field preservation was refined after
+  this UI run, then the full checks and Release build passed again. No personal
+  profile or imports were used. Logs and synthetic data remain ignored in
+  `.local/`. Updated README, browsing guide and design. Packaging and launch
+  behavior did not change; publishing was not required.
 
 ## Deliberate limitations and follow-ups
 

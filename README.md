@@ -85,9 +85,10 @@ The order is preserved and blank positions stay blank.
 **Covers** remains optional. See [library browsing and groups](.docs/LIBRARY-BROWSING.md)
 for selection, sorting, and group-assignment steps.
 
-Open a book's **Book & editions → To-read reasons** to grade **Personal interest
+Open a book's **To-read reasons** tab to grade **Personal interest
 to me**, **Feel obligated to read**, and **Wider Canon material** independently
-with 1–5 stars (or Unrated). Select **Save & close**. My Books shows sortable
+by clicking one of five stars. Each click saves immediately; **Clear** returns
+that reason to Unrated. My Books shows sortable
 **Interest**, **Obligation**, and **Canon** columns so you can compare why each
 book is on your list. These grades are separate from your overall book rating.
 
