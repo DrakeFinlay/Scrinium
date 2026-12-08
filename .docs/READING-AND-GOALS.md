@@ -72,12 +72,20 @@ scrolls independently. Select a title to edit it. The old Read next panel is ret
 2. Search **Find a title or author in My Books**, then choose **Add: [title]**.
    Add missing books through **+ Add a book** first. Narrow the search if the
    first 12 matches do not include your title.
-3. Open a planned title to update its reading. An eligible completed reading
-   dated within that year marks the title complete, including a reread or a
-   year-only completion. Undated history does not satisfy a yearly plan.
-4. Use **Remove from year** to remove only the plan. The book and its readings
-   stay in My Books. Plans save immediately, occur once per title per year,
+3. Planned books appear as compact **Title — Author** rows. Select a row to open
+   the book and update its reading. A **✓ at the right end** means an eligible
+   reading was completed within the selected year, including a reread or a
+   year-only completion. Other rows have no checkmark. Undated history does not
+   satisfy a yearly plan. Long title/author text wraps; a blank author is omitted.
+4. Right-click a row and choose **Remove from year**, or use Tab to focus the row
+   and press **Shift+F10** to open its menu. This removes only the plan. The book
+   and its readings stay in My Books. Plans save immediately, occur once per title per year,
    and can include the same book in several years. Titles sort alphabetically.
+
+The list uses a limited reading width on wide windows. Hover a row for its
+year-specific completion status; the checkmark is an indicator, not a completion
+toggle. Finish or correct a reading through the book editor. Choose another
+year and **Show year** to see that year's plan and completion checkmarks.
 
 Below the title list, the separate **reading challenge** counts all eligible
 completed readings in that year, including rereads of titles outside the list.

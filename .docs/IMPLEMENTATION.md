@@ -30,7 +30,7 @@ Shelf-photo OCR is experimental and its recorded whole-shelf evaluation missed
 most titles. The optional production-sized catalog, 10,000-book performance,
 high-DPI sweep and personal recommendation quality remain unvalidated.
 
-Most recent application validation: format and spending statistics passed **412 synthetic
+Most recent application validation: compact Goals passed **412 synthetic
 checks**, a **zero-warning/error Release build**, and **Windows x64 publish**.
 Feature entries below record their isolated TEST PROFILE UI checks. Documentation
 maintenance is recorded separately and does not imply that app checks or UI tests
@@ -2037,6 +2037,39 @@ star tab below; the saved ratings and sortable table columns are preserved.
   rules, editing steps and coverage limitations. Reopen the app through the usual
   shortcut or local package to load the new Statistics screen. No schema migration
   was needed. Synthetic helper/data and local verification remain ignored.
+
+## Compact yearly Goals list (December 8, 2026)
+
+- Replaced planned-book cover cards, multi-line metadata and permanent removal
+  buttons with compact **Title — Author** text rows. The author uses muted text,
+  missing authors add no separator, and long entries wrap. A right-aligned
+  checkmark appears only when `ReadingGoals.Completed` is true for the displayed
+  year. The check is read-only; title selection still opens the book editor.
+  Completion calculation, date/year-only/undated rules, plan storage, sorting,
+  search/add and the independent numeric challenge are unchanged.
+- Limited Goals content to 1,100 device-independent pixels to avoid stretching
+  rows across very wide windows. Moved **Remove from year** into each row's
+  right-click/Shift+F10 menu and added brief usage guidance. Retained a visible
+  keyboard focus border and accessible title/author/year-specific completion
+  descriptions. Removal uses the existing plan-only save, preserving the book
+  and its reading history.
+- All 412 existing executable checks passed, including date/year-only/undated
+  completion and plan preservation checks. Release build passed with zero
+  warnings/errors. The local self-contained Windows package was refreshed with
+  `scripts/build.ps1 -Publish`. The initial restricted build could not retrieve
+  NuGet vulnerability data; the network-enabled retry passed. No new tests were
+  added for this presentation change; the underlying goal rules were unchanged.
+- In isolated `.local/compact-goals-ui/data`, confirmed **TEST PROFILE** and the
+  profile path in Settings. Verified compact layout and checkmark contrast in
+  light/dark modes, long text wrapping, omitted blank author, and a 2026 → 2027
+  switch moving the only checkmark from an exact-date title to a different
+  year-only completion. Undated and other-year readings remained unchecked.
+  Verified right-click and Shift+F10 menu availability and visible keyboard row
+  focus. Closed the test app. No personal profile writes, high-DPI sweep or
+  normal-library layout audit were performed; fixtures remain ignored locally.
+- Updated README, design and the reading/goals guide with the compact list,
+  checkmark meaning and the new removal-menu steps. Reopen Scrinium and choose
+  Goals to use the layout. No data migration or remote publishing was needed.
 
 ## Deliberate limitations and follow-ups
 

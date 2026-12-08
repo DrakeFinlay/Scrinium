@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
 using Scrinium.Core;
 using Scrinium.Infrastructure;
 
@@ -10,7 +12,7 @@ internal sealed class GoalsPage : DockPanel
 {
     private readonly LibraryStore store;
     private readonly Action<Book> edit;
-    private readonly StackPanel body = new();
+    private readonly StackPanel body = new() { MaxWidth = 1100, HorizontalAlignment = HorizontalAlignment.Left };
     private int year;
 
     public GoalsPage(LibraryStore store, List<Book> books, Action<Book> edit, int year, Action<int> yearChanged)
@@ -67,25 +69,54 @@ internal sealed class GoalsPage : DockPanel
             if (matches.Count > 12) results.Children.Add(Ui.Text("Showing 12 matches. Type more to narrow the search.", 13, "MutedBrush"));
         };
         if (planned.Count == 0) list.Children.Add(Ui.Text("No titles planned yet. Search above to add your first read.", 14, "MutedBrush"));
+        var rowStyle = new Style(typeof(Button), (Style)Application.Current.FindResource(typeof(Button)));
+        rowStyle.Setters.Add(new Setter(Control.BorderBrushProperty, new DynamicResourceExtension("SurfaceBrush")));
+        var focused = new Trigger { Property = IsKeyboardFocusedProperty, Value = true };
+        focused.Setters.Add(new Setter(Control.BorderBrushProperty, new DynamicResourceExtension("AccentBrush")));
+        rowStyle.Triggers.Add(focused);
         foreach (var book in planned)
         {
-            var row = new DockPanel { Margin = new Thickness(0, 6, 0, 6) };
-            var remove = Ui.Button("Remove from year", () => { store.PlanReading(book.Id, year, false); Render(); });
-            AutomationProperties.SetName(remove, $"Remove {book.Title} from {year}");
-            SetDock(remove, Dock.Right); row.Children.Add(remove);
-            var cover = Ui.Cover(book, store, 40, 60);
-            cover.Margin = new Thickness(0, 0, 12, 0);
-            SetDock(cover, Dock.Left); row.Children.Add(cover);
+            var completed = ReadingGoals.Completed(book, year);
+            var status = completed ? $"Completed in {year}" : $"Not completed in {year}";
             var open = Ui.Button(book.Title, () => edit(book));
-            open.HorizontalContentAlignment = HorizontalAlignment.Left;
-            var label = new StackPanel();
-            var title = Ui.Text(book.Title, 17); title.TextWrapping = TextWrapping.Wrap; label.Children.Add(title);
-            var author = Ui.Text(book.Author, 13, "MutedBrush"); author.TextWrapping = TextWrapping.Wrap; label.Children.Add(author);
-            label.Children.Add(Ui.Text(ReadingGoals.Completed(book, year) ? $"Completed in {year}" : ReadingRules.Label(book.Status), 13, "MutedBrush"));
-            open.Content = label;
-            AutomationProperties.SetName(open, $"Open {book.Title}");
-            row.Children.Add(open); list.Children.Add(row);
+            open.Style = rowStyle;
+            open.Margin = new Thickness(0);
+            open.Padding = new Thickness(2, 6, 2, 6);
+            open.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            open.ToolTip = $"{status}. Right-click or press Shift+F10 for Remove from year.";
+            var row = new Grid();
+            row.ColumnDefinitions.Add(new ColumnDefinition());
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            var label = new TextBlock { FontSize = 15, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+            label.Inlines.Add(new Run(book.Title) { FontWeight = FontWeights.Medium });
+            if (!string.IsNullOrWhiteSpace(book.Author))
+            {
+                var author = new Run($" — {book.Author}");
+                author.SetResourceReference(TextElement.ForegroundProperty, "MutedBrush");
+                label.Inlines.Add(author);
+            }
+            row.Children.Add(label);
+            var check = Ui.Text(completed ? "✓" : "", 20, "AccentBrush");
+            check.FontFamily = new FontFamily("Segoe UI Symbol");
+            check.Width = 28;
+            check.TextAlignment = TextAlignment.Center;
+            check.VerticalAlignment = VerticalAlignment.Center;
+            check.Margin = new Thickness(12, 0, 0, 0);
+            AutomationProperties.SetName(check, status);
+            Grid.SetColumn(check, 1);
+            row.Children.Add(check);
+            open.Content = row;
+            AutomationProperties.SetName(open, $"Open {book.Title}, {book.Author}. {status}");
+            var menu = new ContextMenu();
+            var remove = new MenuItem { Header = "Remove from year" };
+            remove.Click += (_, _) => Ui.Guard(() => { store.PlanReading(book.Id, year, false); Render(); });
+            AutomationProperties.SetName(remove, $"Remove {book.Title} from {year}");
+            menu.Items.Add(remove);
+            open.ContextMenu = menu;
+            list.Children.Add(open);
         }
+        if (planned.Count > 0)
+            list.Children.Add(Ui.Text("Select a title to open it. Right-click a row (or press Shift+F10) to remove it from this year.", 12, "MutedBrush"));
         body.Children.Add(Ui.Card(list));
 
         var challenge = new StackPanel();

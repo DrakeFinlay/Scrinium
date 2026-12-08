@@ -30,7 +30,7 @@ see [Setup and profiles](.docs/SETUP.md).
 | **Discovery** | Find works cited by multiple saved sources or by books you enjoyed; inspect evidence and shared connections. | [Discovery](.docs/DISCOVERY.md) |
 | **Bibliographies** | Paste references, extract EPUB bibliographies/notes, scan page photos, review citation identities and explore connection graphs. | [Bibliographies](.docs/BIBLIOGRAPHIES.md) |
 | **Statistics** | Explore reading totals, format pies, annual charts, publication years, reading highlights, spending by purchase place/new/used, purchases and owned unread backlog. | [Statistics](.docs/STATISTICS.md) |
-| **Goals** | Plan specific titles for a year and set a separate numeric reading challenge. | [Annual plans](.docs/READING-AND-GOALS.md#plan-a-year-in-goals) |
+| **Goals** | Plan titles in a compact title/author list with yearly completion checkmarks, and set a separate numeric reading challenge. | [Annual plans](.docs/READING-AND-GOALS.md#plan-a-year-in-goals) |
 | **Settings** | Change theme, preview Calibre/Goodreads imports, install an optional offline catalog, back up or restore. | [Imports](.docs/IMPORTS.md), [backups](.docs/SETUP.md#back-up-and-restore) |
 
 ## Start with a book

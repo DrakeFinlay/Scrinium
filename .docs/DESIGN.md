@@ -117,6 +117,14 @@ and reading history. Imported updates preserve plans; merges combine both books'
 planned years. Excluded books are hidden and special collections do not count as
 completed reads. Add missing titles through the regular add-book workflow first.
 
+Render planned titles as compact text rows with inline title and author, no
+covers or per-row status paragraphs, and a read-only checkmark at the right end
+when complete in the selected year. Wrap long text and omit blank authors. Limit
+the content width on wide windows. Selecting a row opens the book; its context
+menu (right-click or Shift+F10) offers Remove from year without permanent action
+buttons beside every title. Preserve keyboard focus visibility and accessible
+year-specific completion status.
+
 The existing optional numeric annual reading challenge lives below the title
 list, with its target editor, rather than on Home or in Settings. It counts all
 eligible completed readings, independently of the title list.
