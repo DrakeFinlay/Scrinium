@@ -72,6 +72,40 @@ attempts a rate fetch. **Refresh exchange rates** requests a new snapshot;
 offline use keeps the cached one. These are snapshot conversions, not historical
 transaction-date conversions or resale valuations.
 
+### Assisted physical MSRP cleanup (December 8, 2026)
+
+The one-time cleanup filled 150 blank physical-edition prices in the existing
+personal library. It used 93 reviewed print-price records and 57 library-based
+estimates. Only two prices were exact current ISBN matches; the other 148 added
+values are marked estimated. Comparable editions can differ in binding, language,
+publication date or printing. Library-based estimates use the median of up to five
+similar physical titles, considering broad category, pages and known binding;
+they describe an approximate retail equivalent, not a verified publisher price.
+No e-book price was added, and existing prices and purchase records were preserved.
+
+Close and reopen Scrinium, then open **Statistics → Library purchases** to see
+the saved totals. At the saved exchange-rate snapshot, **Lifetime** changed from
+196 included / 283 missing to **346 included / 133 missing**, with CAD $12,747.87
+in MSRP. **Current library** shows 340 included / 133 missing and CAD $12,533.50.
+These totals include previously saved values for other formats; the app's missing
+count still includes digital entries. Four owned physical editions remain blank
+because their saved identities are too general. Counts can change with later edits.
+
+To inspect or correct a value, open its book's **Book & editions** tab, choose the
+physical edition and review the MSRP evidence below the amount. Library-based
+values say **Library-based estimate** in that evidence and have no invented source
+ISBN. Enter a better amount and currency, then **Save & close**. The per-book
+**Change history** retains the earlier state.
+
+For the complete private audit, use **Settings → Open profile folder**, open
+`metadata`, and find `physical-msrp-cleanup-20261208.json`. It records the source
+URLs, comparable ISBNs, estimation inputs and unresolved items. Verified backups
+before and after the cleanup are in the sibling `backups` folder, with prefixes
+`pre-physical-msrp-cleanup` and `physical-msrp-cleanup-completed`. The CAD estimates
+used the existing November 16, 2026 rate snapshot; refreshing exchange rates
+changes conversions of foreign prices, while CAD estimates remain saved amounts.
+This assisted cleanup does not add a new automatic estimation feature.
+
 ## Owned unread backlog
 
 **Shame stats** at the top counts owned unread works, remaining pages, recorded

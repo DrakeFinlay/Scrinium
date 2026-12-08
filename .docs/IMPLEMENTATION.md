@@ -1893,6 +1893,55 @@ star tab below; the saved ratings and sortable table columns are preserved.
   repeated. The preceding 399-check integration validation remains the latest
   application run. Work stayed on `codex/consolidate-active-work`.
 
+## Assisted physical MSRP cleanup (December 8, 2026)
+
+- At the user's request, filled 150 blank physical-edition MSRP values across
+  150 books in the active personal profile. Used 93 reviewed print-price records
+  and 57 library-based estimates. Two prices are exact current ISBN matches;
+  148 are explicitly estimated, including comparable editions, historical list
+  prices and library-based values. No e-book MSRP was added, no existing MSRP
+  was replaced, and no book or edition was created or merged. Holdings and
+  purchase records were preserved.
+- Researched public publishers, print distributors and retailer list-price
+  records, including Japanese publisher prices. Reviewed title, author, format,
+  language and volume scope; rejected misleading workbook, language, related
+  cookbook, bicycle and regional field-guide matches. Preserved source URLs,
+  matched ISBNs and notes in a private audit. Library-based estimates use up to
+  five researched or previously recorded physical-title prices in the same broad
+  category, ranked by page-count distance and known binding, converted at the
+  existing November 16 rate snapshot and rounded to CAD $0.50. New estimates do
+  not recursively become comparison inputs. These are approximate retail
+  equivalents, not claimed original publisher prices or resale valuations.
+- Lifetime coverage changed from 196 included / 283 missing to 346 included /
+  133 missing, with CAD $12,747.87 and 271 estimated items. Current-library
+  coverage is 340 included / 133 missing, CAD $12,533.50 and 269 estimated items.
+  Four owned physical editions remain blank because their identities lack useful
+  author/edition/pagination information. The remaining headline blanks also
+  include digital entries; financial-statistics scope was not changed.
+- Synthetic validation passed for independent physical/digital editions,
+  multiple print editions, existing-price and exclusion protection, decimal and
+  boolean persistence, invalid prices, unknown JSON fields, personal metadata,
+  settings, history, stale/repeated plans, rollback and verified backups. Every
+  proposed resulting book passed application validation. A full database-copy
+  rehearsal reproduced the screenshot's starting totals and the final results.
+- Acquired the live profile lock, rechecked the baseline, created and verified
+  a full pre-operation backup, and saved the changes in one transaction. Verified
+  the intended MSRP/provenance fields and UpdatedAt only, all 796 books, settings,
+  change history, database integrity and SHA-256 preservation of all 1,212 existing
+  non-database profile files. Reopened the store successfully and verified a
+  completed-profile backup including the private metadata report. Independent
+  verification passed against the baseline and backup: all 450 existing MSRP
+  editions and 257 digital-holding editions were unchanged, all 3,128 prior
+  history rows were preserved, and exactly 150 history rows were added. Schema
+  and settings were unchanged.
+- Updated the statistics guide with refresh, inspection, correction, audit and
+  backup instructions and the scope/estimate limitations. Existing README links
+  remain accurate. No app behavior, packaging or launch changed, so the full
+  app check/build/publish scripts and UI automation were not repeated for this
+  data operation. Helper code, research, inventory, reports, synthetic fixtures,
+  rehearsal and verification stay ignored under `.local/msrp-cleanup/`; personal
+  inventory, profile data and backups are not committed.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
