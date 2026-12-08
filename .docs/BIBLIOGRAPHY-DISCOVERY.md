@@ -26,9 +26,9 @@ research tools are not capabilities of the WPF application.
 | Provenance | Source hash, entry context, and one online source descriptor with URLs and retrieval time. | Multiple sources, page/section-level evidence, retrieval attempts and missing coverage. |
 | Graph | Saved pasted, EPUB and online evidence feed citation interpretation and connections. | A discovery report feeding this existing path, rather than an independent set of manually created graph edges. |
 
-Relevant code: [lookup](../src/PersonalLibrary.Infrastructure/PublicBibliographyLookup.cs),
-[online UI](../src/PersonalLibrary.App/PublicBibliographyWindow.cs),
-[source model](../src/PersonalLibrary.Core/EpubBibliography.cs).
+Relevant code: [lookup](../src/Scrinium.Infrastructure/PublicBibliographyLookup.cs),
+[online UI](../src/Scrinium.App/PublicBibliographyWindow.cs),
+[source model](../src/Scrinium.Core/EpubBibliography.cs).
 Open Library and Google Books catalog enrichment are separate from this lookup;
 catalog descriptions, page counts and ISBNs do not supply cited works.
 

@@ -1,5 +1,7 @@
 # Discover reading leads from your bibliographies
 
+[App overview](../README.md) · [Bibliographies](BIBLIOGRAPHIES.md) · [Recommendations](READING-AND-GOALS.md#recommendations)
+
 Open **Discovery** in the top navigation. It has two views:
 
 - **Shared reading leads** finds works listed by at least two different source

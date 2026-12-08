@@ -1,8 +1,46 @@
 # Implementation status
 
 Implementation authorized November 3, 2026. The user accepted the design and its
-proposed defaults. Stage A is runnable, and the Calibre portion of Stage B is
-available with the first authorized real-profile import.
+proposed defaults. The overview below describes the consolidated app as of
+December 8, 2026. The delivery entries that follow are historical: their counts,
+old interfaces and validation results describe that change at that time, and
+later entries can supersede them. One-time assisted personal-data operations do
+not imply equivalent automatic app features.
+
+## Current app at a glance
+
+| Area | Available now | Guide |
+| --- | --- | --- |
+| Reading and planning | Home sections, reading/reread history, pages/percent progress, exact/year-only/unknown completion dates, reviews/notes, yearly title plans and numeric challenge. | [Reading and goals](READING-AND-GOALS.md) |
+| My Books | First-50 Table and Covers, whole-library search, status/shelf/group filters, numeric To-read order/repair, independent reason stars, batch edits, editions/ownership, duplicate review and covers/MSRP lookup. | [Library browsing](LIBRARY-BROWSING.md) |
+| Imports and lookup | Previewed Calibre/Goodreads reconciliation, optional Goodreads session ZIP and recovery, Open Library lookup and an optional local reference index. | [Imports](IMPORTS.md) |
+| Recommendations | Two ten-pick sections based on rated completed books, author/topic matches, physical ownership and weighted To-read reasons; one-year snooze and dismissal. | [Recommendations](READING-AND-GOALS.md#recommendations) |
+| Bibliographies and Discovery | Pasted text, EPUB bibliography/notes extraction, offline page OCR, saved online evidence, citation interpretation/identity/attribution review, shared/full graphs and citation-based reading leads. | [Bibliographies](BIBLIOGRAPHIES.md), [Discovery](DISCOVERY.md) |
+| Statistics | Lifetime pages, distinct read-title/owned-copy format pies, annual books/pages, publication-year chart, reading highlights, purchase scopes/currencies, spending by place/new/used, owned unread backlog and reading-time estimates. | [Statistics](STATISTICS.md) |
+| Storage and launch | Local SQLite schema 2, saved change history, profile locks, checksummed backup/restore, light/dark theme, self-contained Windows package, normal/demo shortcuts and Scrinium logo. | [Setup](SETUP.md), [change history](CHANGE-HISTORY.md), [branding](BRANDING.md) |
+
+Stage A's original core has been delivered and expanded. Stage B's imports,
+statistics and bibliography work are partly delivered; words/stack estimates
+and quotation/vocabulary capture remain open. Stage C has an explainable local
+baseline and reason weighting; embeddings, review interpretation and broader
+catalog recommendations remain open. Stage D has table/cover browsing, EPUB/photo
+extraction and inferred citation graphs; Cover Flow, direct PDF extraction,
+external Markdown watching, broader identities/graph export and Anki remain open.
+Shelf-photo OCR is experimental and its recorded whole-shelf evaluation missed
+most titles. The optional production-sized catalog, 10,000-book performance,
+high-DPI sweep and personal recommendation quality remain unvalidated.
+
+Most recent application validation: branch consolidation passed **412 synthetic
+checks**, a **zero-warning/error Release build**, and **Windows x64 publish**.
+Feature entries below record their isolated TEST PROFILE UI checks. Documentation
+maintenance is recorded separately and does not imply that app checks or UI tests
+were rerun.
+
+## Historical delivery log
+
+The following entries preserve the development and assisted-operation record.
+Use the guides above for current instructions and the final limitations section
+for remaining work.
 
 ## Implemented in the first build
 
@@ -73,18 +111,18 @@ controls. Corrected primary-button contrast, derived-window themes, dark selecte
 tabs/dropdowns, and edition display labels. No personal sources were read or imported.
 
 The published build and package license notices are local under ignored
-`artifacts/PersonalLibrary`. Repository-root normal/demo shortcuts were generated.
+`artifacts/Scrinium`. Repository-root normal/demo shortcuts were generated.
 A Windows GitHub Actions build/check workflow is included but has not run remotely.
 
 ## Library cleanup and EPUB bibliography prototype
 
 - My Books uses visible status toggles and a separate shelf dropdown. Covers
   toggle selection during bulk edit and open details during regular browsing.
-- Bulk removal can remove entries from Personal Library alone or also send their
+- Bulk removal can remove entries from Scrinium alone or also send their
   entire Calibre book folders to Calibre's trash. Combined removal requires a
   selection from one Calibre library. The app previews and rechecks the selected
   source IDs, folders, and formats and backs up the profile before removing records.
-  Personal Library-only removal suppresses future imports of the same Calibre ID.
+  Scrinium-only removal suppresses future imports of the same Calibre ID.
 - The EPUB prototype browses extracted citations by section and text search.
   Possible local matches use normalized title and author evidence. Editable
   Markdown is stored separately. The Dominion EPUB yielded 411 bibliography
@@ -461,10 +499,10 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   ownership, metadata, and any previous reading records. These categories and
   Reference only stay out of reading counts and recommendation evidence.
   Goodreads refresh preserves the two new local categories.
-- Reviewed and removed 191 comic and manga records from Personal Library,
+- Reviewed and removed 191 comic and manga records from Scrinium,
   including 8 without the existing exclusion flag. Verified the pre-removal
   backup, checked that the 761 remaining book records were identical, and
-  reran the candidate audit. The operation used Personal Library-only removal.
+  reran the candidate audit. The operation used Scrinium-only removal.
   Goodreads and Calibre refreshes honor source IDs recorded on removal.
   Calibre also skips new records with explicit comic or manga evidence.
 - All 135 checks passed. Verified the category filters and bulk menu in the
@@ -1016,7 +1054,7 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
 - Reran the current EPUB bibliography reader across all 759 library records:
   207 available unique EPUBs, including retained manual imports, were scanned;
   552 records had no available linked EPUB. This was an explicitly authorized
-  personal-library operation, not an automatic import or a change to app behavior.
+  Scrinium operation, not an automatic import or a change to app behavior.
 - Created and verified a complete pre-rerun profile backup before saving. Applied
   two newly recovered bibliographies (919 entries combined) and 16 updates to
   existing bibliographies (40 additional entries plus extraction metadata changes).
@@ -1518,6 +1556,555 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   did not change, so build/publish and UI checks were not repeated for this data
   cleanup. Future new-book auto-append remains the existing editor behavior.
 
+## Scrinium transfer verification (December 4, 2026)
+
+- Compared the former `personal-library-analysis` checkout with Scrinium before
+  archiving it. All 148 tracked files have the same Git tree; all 36 commits
+  referenced by the old repository's refs and reflogs exist in Scrinium. Both
+  working trees were clean before this task. Differences in 76 checked-out text
+  files were line endings only, not missing content.
+- Recovered 27,256 ignored/local files (4,627,068,966 bytes) that the Git checkout
+  had not transferred: local tooling/package caches, synthetic profiles, retained
+  diagnostics and source material, build output, and launch shortcuts. Verified
+  all 27,404 non-Git source files by SHA-256, allowing only the confirmed tracked
+  line-ending differences. Local/personal material remains ignored; no Goodreads
+  or Calibre import or normal-profile update was performed.
+- Moved the complete original checkout to
+  `D:\Drake\git-projects\.old\personal-library-analysis`, retaining its local Git
+  refs, reflogs and objects. Verified all 28,542 archived files (4,632,861,870 bytes)
+  against their original SHA-256 hashes and all 12,628 directories against the
+  inventory. Archived Git integrity passed and the former path is absent. Windows
+  interrupted the initial directory move; verified the partial locations against
+  the inventory before safely completing the move with no failed files.
+- Regenerated the then-current normal/demo shortcuts for the Scrinium repository
+  path and verified their launch arguments and working directories. This transfer
+  initially retained the legacy application name and profile location; the later
+  full rebrand supersedes those shortcut and product names.
+- All 333 synthetic executable checks, the Release build (zero warnings/errors),
+  and the self-contained Windows publish passed from Scrinium. The initial
+  restricted-network run could not retrieve NuGet vulnerability data; the retry
+  with network access passed. No UI behavior changed or UI automation was repeated.
+- Updated README folder/launch guidance and the design's repository name. Private
+  inventories, SHA-256 manifests, copy reports and validation logs remain ignored
+  under `.local/transfer-verification/`.
+
+## Full Scrinium rebrand (December 4, 2026)
+
+- Renamed the application, window titles, dialogs, synthetic cover labels,
+  solution, projects, namespaces, assemblies, OCR resources/environment names,
+  HTTP user agents, published package and normal/demo shortcuts to Scrinium.
+  Updated documentation and source links throughout. The published executable is
+  `artifacts/Scrinium/Scrinium.exe`; use **Scrinium** or **Scrinium - Demo** in the
+  repository root. Shortcut generation removes only legacy generated links owned
+  by this checkout.
+- New profiles default to `%LOCALAPPDATA%/Scrinium`. Existing databases under
+  `%LOCALAPPDATA%/PersonalLibrary` continue opening in place when no Scrinium
+  database exists; neither profile is moved, merged, imported, or overwritten.
+  Settings shows the active location. `SCRINIUM_DATA_DIR` and `SCRINIUM_DOTNET`
+  are the current overrides; legacy names remain accepted for saved commands.
+  Normal launch clears both profile overrides. Database and backup formats remain
+  unchanged, preserving old backups and evidence.
+- All 339 checks passed, including six synthetic checks for new/default paths,
+  legacy file-byte preservation, reopening saved books/history/settings/evidence,
+  override precedence, empty-folder fallback and separate existing profiles.
+  Release build passed with zero warnings/errors and Windows publish passed.
+  NuGet vulnerability lookup required a retry with network access.
+- Isolated Windows verification confirmed the **Scrinium — TEST PROFILE** title,
+  visible test banner, Scrinium header and synthetic cover labels, and Settings'
+  isolated `.local/rebrand/ui/profile` path. No normal-profile data was opened.
+  Private logs and synthetic fixtures remain ignored under `.local/rebrand/`.
+
+## Consecutive To-read order after removal (December 4, 2026)
+
+- Removing an eligible To-read book now renumbers the entire remaining numbered
+  To-read list from 1, preserving position/title/ID order. This also covers status
+  changes, starting a reading, exclusions, bulk saves and duplicate merges. Only
+  actually removed records count after a partial Calibre removal. Renumbering and
+  the initiating save/deletion commit in the same transaction with change history;
+  a failed rank write rolls back the related database changes.
+- Unknown positions stay unknown; other statuses and excluded records retain
+  their saved values. Shifted ranks become local choices protected from later
+  Goodreads refreshes. Earlier unaffected books receive no unnecessary writes or
+  change events. Browsing filters, result limits and direction do not restrict
+  renumbering.
+- Added **My Books → Renumber To-read order** beside the sort controls to repair
+  gaps and ties from earlier removals. It verifies a full profile backup before
+  saving, refreshes the table and reports the changed count. Repeating it on a
+  consecutive list is a no-op. Editor and merge dialogs now refresh the cached
+  library view on close while retaining search, filters, selection and scroll.
+- All 355 executable checks passed, including 16 new regression checks covering
+  first/middle/last and bulk removals beyond 50 books, field/evidence/history
+  preservation (including raw stored metadata), status/exclusion changes, stale
+  previews, idempotent backed-up repair, transactional rollback on a forced
+  failure, merges and source refreshes.
+  Release build passed with zero warnings/errors; Windows publish passed. Fixed
+  the new button's initial C# closure initialization error before the successful
+  build. The NuGet vulnerability lookup required network access.
+- In an isolated TEST PROFILE, verified repairing fictional positions 2, 4, 7
+  to 1, 2, 3 with a blank retained and a successful backup notice. Started reading
+  the first book through the editor and confirmed the cached To-read table
+  immediately showed remaining positions 1, 2, blank on close. A preliminary UI
+  run exposed the stale-table behavior and prompted the refresh fix. Reopened the
+  final saved store to verify reading state, notes, queue positions and a valid
+  pre-repair backup. No normal profile or personal source data was used.
+- Updated README, the browsing guide and design. Synthetic fixtures, retained
+  prior package and logs remain ignored under `.local/rebrand/`. Existing gaps
+  can be repaired with the new action; no automatic startup renumbering or
+  personal-library cleanup was performed during development.
+
+## Chest-and-books halo logo (December 4, 2026)
+
+- Applied the user-approved open book chest and circular gold halo to the app
+  header, shared window/title-bar and taskbar icon, published executable, and
+  both normal/demo shortcut definitions. Preserved the approved transparent
+  1254 × 1254 PNG byte-for-byte as an embedded WPF resource. The header uses a
+  48-pixel mark beside the existing name, with an accessible image label.
+- Added a tracked Windows ICO with nine transparent PNG frames (16, 20, 24, 32,
+  40, 48, 64, 128, 256 pixels) and a Windows-only maintenance script that rebuilds
+  it from the PNG without extra dependencies. Verified every frame's dimensions,
+  directory bounds and transparent corners, source SHA-256 equality, and
+  byte-for-byte reproducibility. Regenerated and inspected both repository
+  shortcuts and extracted the published executable's icon to verify the artwork.
+- All 355 existing synthetic checks passed. Release build passed with zero
+  warnings/errors and the self-contained Windows publish passed. Restricted
+  NuGet vulnerability requests initially failed; the retries with network access
+  passed. In the published app's isolated TEST PROFILE, visually verified the
+  header/title-bar mark in both light and dark mode and confirmed Settings showed
+  `.local/branding/ui-profile/profile`. Closed the verification app afterward;
+  no normal profile or personal import was used. Logs and icon inspections remain
+  ignored under `.local/branding/`.
+- Repeated all 355 checks, the zero-warning Release build and local Windows
+  publish in an isolated logo-only checkout after another chat changed the
+  shared checkout's branch and source. Committed only logo code/assets/docs on
+  `codex/scrinium-halo-logo`, preserving the other task's branch and edits.
+- Updated README and design notes and added the branding guide with user-facing
+  restart/shortcut-refresh steps, asset locations, provenance and maintenance.
+  The approved art is raster rather than a vector master; small Windows icons
+  retain the silhouette with less book detail. No high-DPI sweep was performed.
+
+## To-read reason ratings (December 4, 2026)
+
+The initial dropdown interface described here is superseded by the clickable
+star tab below; the saved ratings and sortable table columns are preserved.
+
+- Added independent optional 1–5 whole-star grades for Personal interest to me,
+  Feel obligated to read, and Wider Canon material. Find the three star selectors
+  under Book & editions → To-read reasons, below To-read groups; Save & close
+  saves them. Unrated clears an individual grade. Star-only changes participate
+  in the editor's unsaved-change prompt.
+- My Books shows sortable Interest, Obligation, and Canon columns plus the full
+  criterion names in Sort by. Sorting applies across all filtered records before
+  paging, with unrated last in either direction. Existing documents without the
+  fields remain unrated. Grades stay independent of the overall book rating,
+  queue position, and recommendation scores, and survive status changes,
+  Goodreads imports, Calibre refreshes, backups and reopening. Duplicate merges
+  fill missing grades, prefer the surviving book on conflicts and retain the
+  other grades in private notes. Saved changes use existing book change history.
+- All 377 executable checks passed, including 22 added checks for persistence,
+  each field's range rejection, failed-save preservation, clearing/history,
+  status changes, older documents, backup/restore, reopening, full-library
+  sorting/paging in both directions, merge conflicts and both import sources.
+  Release build passed with zero warnings/errors. NuGet vulnerability access
+  required a network-enabled retry; a new check's expected history display for
+  null was corrected before the successful run.
+- In isolated `.local/to-read-reasons-ui`, verified the TEST PROFILE banner,
+  selected grades 5/1/3, checked the unsaved-edit prompt for star-only edits,
+  saved and inspected the immediate table refresh, sorted through the Interest
+  header, reopened the saved grades and cleared only Obligation. Closed the app
+  afterward. No normal profile or personal imports were used. Logs and fixtures
+  remain ignored under `.local/`. README, browsing guide and design were updated.
+  Batch grading, grade filters, and recommendation weighting are not included.
+  Packaging and launch behavior did not change, so publish was not required.
+
+## Clickable To-read stars (December 4, 2026)
+
+- Moved the three reason ratings into their own **To-read reasons** editor tab.
+  Each row has five large clickable stars, hover preview, a numeric saved grade,
+  and Clear. Clicking a star or Clear saves that reason immediately; closing
+  the editor without Save & close keeps those ratings. Keyboard Tab and
+  Space/Enter can activate the star buttons. Existing saved grades are retained.
+- Immediate saves update only the selected stored field and UpdatedAt, with
+  change history in the same SQLite statement. They preserve other saved/raw
+  metadata and do not capture unfinished or invalid editor drafts. Equal grades
+  are a no-op. Other editor fields still use Save & close and their discard
+  prompt explains that saved ratings remain. New books must first be saved and
+  reopened before grading; disabled stars explain this requirement.
+- All 385 executable checks passed, including eight new checks for independent
+  immediate saves, current saved metadata versus invalid drafts, preservation
+  of unknown raw fields, field-only history, repeated-click no-ops, clearing,
+  invalid values/reasons and missing books. Release build passed with zero
+  warnings/errors. Required scripts ran with NuGet network access.
+- In isolated `.local/clickable-reasons-ui`, confirmed the TEST PROFILE banner,
+  separate tab and removal of the dropdowns. Clicked 5/1/3 stars, closed using
+  Cancel / close without Save & close, verified the table and reopened filled
+  stars, cleared only Obligation and confirmed its immediate table update.
+  Closed the test app afterward. Final raw-field preservation was refined after
+  this UI run, then the full checks and Release build passed again. No personal
+  profile or imports were used. Logs and synthetic data remain ignored in
+  `.local/`. Updated README, browsing guide and design. Packaging and launch
+  behavior did not change; publishing was not required.
+
+## To-read-only rating visibility (December 4, 2026)
+
+- Interest, Obligation and Canon columns and their reason sort options now appear
+  only in My Books → To read. Other statuses, All, and active Entire library
+  searches omit them. Current filters searches within To read retain them.
+  Leaving that scope while using a reason sort resets to To-read position
+  ascending, without an invalid dropdown selection or a hidden active sort.
+- The editor's To-read reasons tab is hidden outside To read and its visibility
+  updates immediately after a reading/status action. Saved grades are retained
+  and become visible again if the book returns to To read. Existing grade
+  storage, imports, backups and recommendation behavior are unchanged.
+- All 385 executable checks passed; Release build passed with zero warnings
+  and errors. Verified the TEST PROFILE banner in isolated
+  `.local/to-read-visibility-ui`, the To read → Interest sort → Reading transition,
+  the four remaining sort choices, All, Entire library search, and Current
+  filters restoring the columns. Saved Interest 4, recorded a fictional completed
+  reading, verified the tab immediately disappeared, returned the book to
+  To read and verified its four stars reappeared. Closed the test app afterward.
+  No normal profile or personal imports were used. Logs and fixtures stay ignored
+  under `.local/`. Updated README, browsing guide and design. This presentation
+  change required no new data migration or publish; no known task-specific gaps.
+
+## Weighted To-read recommendation boost (December 4, 2026)
+
+- Both Recommendations sections now add a To-read reason adjustment to existing
+  positive author/topic history matches: Interest ×3, Obligation ×2, Canon ×1.
+  Each filled grade contributes `weight × (stars − 3) / 6`. Blank grades add
+  nothing; three stars is neutral, high grades raise and low grades lower the
+  score. The fixed denominator preserves the hierarchy for partial grading.
+  All-five grades add 2, interest-five alone adds 1, canon-five alone adds 1/3.
+- Grading boosts rather than replaces the current algorithm. Both the original
+  history score and final adjusted score must be positive. All-blank books
+  retain their exact prior score and tie order. Snoozes, dismissals, exclusions,
+  completed readings, ownership eligibility, the ten-pick/one-author limits and
+  the owned section's preference for distinct titles remain in effect. Reason
+  grades on completed books do not train taste; Discovery scoring is unchanged.
+- Recommendation tooltips and accessibility help explain whether priorities
+  raise or lower a match separately from finished-book evidence. Tooltip text
+  wraps to its existing width. The reason tab explains the weights and neutral/
+  blank behavior. README, browsing guide and design document the workflow,
+  formula, partial-grade examples and the continuing need for history evidence.
+- All 399 executable checks passed, including 14 focused additions covering
+  neutral/blank equivalence, partial-grade hierarchy, all-five versus a 3.5
+  average with interest five, low grades, positive-match thresholds, additive
+  versus replacement ranking, owned picks, author selection, exclusions and
+  absence of mutation/evidence leakage. Release build passed with zero warnings
+  and errors, including a final rebuild after tooltip wrapping.
+- In isolated `.local/to-read-recommendations-ui`, verified the TEST PROFILE
+  banner, the new reason-tab guidance, immediate interest-five save, a fictional
+  title moving from second to first after editor closure and the adjustment
+  explanation attached to its recommendation alongside unchanged history
+  evidence. Closed the test app afterward. No normal profile or personal imports
+  were used. Logs and fixtures remain ignored under `.local/`. No migration or
+  packaging/launch change was needed; publish was not required. This validates
+  ranking mechanics, not recommendation quality on the personal library.
+
+## One-time missing page-count cleanup (December 4, 2026)
+
+- At the user's request, filled 447 previously blank edition counts across 426
+  books in the active personal profile. This includes 396 editions displayed in
+  My Books and 51 additional editions, including ones used by reading history.
+  Eleven selected-edition blanks remain: five explicitly skipped by the user and
+  six without reliable pagination or an identifiable collection/edition. No
+  existing count was replaced and no book or edition was created or merged.
+- Researched ISBN/title/author matches through targeted Open Library metadata,
+  publishers, libraries and other book records. Reused known counts from saved
+  editions and inspected local PDFs/EPUB metadata where useful. The user approved
+  counts from other editions. Reviewed volume/collection scope and rejected
+  audio-disc item counts, abridgments, unrelated study guides and partial volumes.
+  Counts from alternate editions remain representative; catalog numbering and
+  total publisher pages can differ. Ambiguous metadata was retained for later
+  cleanup rather than silently correcting titles or authors.
+- Refreshed the read-only baseline before saving to preserve concurrent personal
+  metadata edits. Acquired the normal profile lock, verified the complete
+  pre-cleanup backup, checked every original record for staleness, and applied all
+  count changes in one transaction. Only the targeted PageCount fields and book
+  UpdatedAt timestamps changed. Verified all 795 books, per-book change history,
+  unchanged settings and existing counts, database integrity, and 1,208 existing
+  profile files by SHA-256. The saved store reopened successfully.
+- Synthetic validation passed for multiple editions, existing-count/exclusion
+  preservation, unknown JSON fields, personal writing and settings, change
+  history, stale-plan rejection, reapplication rejection, rollback and verified
+  backups. Every proposed resulting book also passed application validation.
+  No app behavior or package changed, so full app checks/build/publish and UI
+  automation were not repeated for this assisted data operation.
+- Retained source links, matched ISBNs, alternate-copy notes, local PDF hashes,
+  changes and unresolved reasons in a private profile metadata report. A verified
+  completed-profile backup includes that report. Private baseline snapshots,
+  research, helper code, synthetic fixtures, readable report and verification
+  records remain ignored under `.local/page-count-cleanup/`. Personal inventory,
+  source material and backups are not committed. Updated the browsing guide with
+  refresh, inspection, provenance and correction steps; existing README links
+  already point to that guide. Documentation is committed on its own task branch
+  in an isolated checkout to preserve unrelated development in the main checkout.
+
+## Active branch consolidation (December 4, 2026)
+
+- Consolidated the outstanding task history on `codex/consolidate-active-work`:
+  To-read reason ratings, immediate stars, scoped visibility and weighted
+  recommendations; the chest-and-halo logo; and the page-count cleanup
+  documentation. Transfer verification, the full rebrand and consecutive
+  To-read order were already ancestors. Fetched remote references before review;
+  all existing local and remote branch tips are included in the combined history.
+  Original task branches and their worktrees remain available as history.
+- Retained both sides of the implementation-note conflicts. The uncommitted
+  logo files in the main checkout duplicated the committed logo branch; verified
+  every tracked and new file against a safety stash after merging. That stash
+  remains as a local recovery copy. No unrelated edits were discarded and no
+  personal profile, source library or cleanup data was imported or changed.
+- All 399 synthetic executable checks passed. The Release build passed with
+  zero warnings/errors and the self-contained Windows publish passed. The initial
+  restricted check build exited without diagnostics; the retry with normal SDK
+  and NuGet access passed. Logs and fixtures remain ignored under `.local/`.
+  UI automation was not repeated for this integration; the merged features'
+  isolated TEST PROFILE verification is recorded in their sections above.
+- Continue using the repository-root **Scrinium** or **Scrinium - Demo** shortcuts;
+  they now build the combined source. Close and reopen an already running app
+  to load it. The local package at `artifacts/Scrinium/Scrinium.exe` was refreshed.
+  Existing README and feature guides describe the combined user workflows;
+  no additional application behavior or data migration was introduced here.
+  Consolidation is local; no branches were pushed or deleted.
+
+## Documentation alignment (December 4, 2026)
+
+- Replaced the first-build README walkthrough with a current overview of all
+  eight screens, a short add/read workflow, guide links and explicit limits.
+  Added practical setup/profile/backup, reading/goals/recommendation, import/
+  metadata and statistics/purchase guides under `.docs/`.
+- Expanded the My Books guide for editions, covers, ownership, batch changes
+  and duplicate review; moved its assisted cleanup history after everyday
+  instructions while retaining existing anchors and provenance. Reconciled
+  bibliography graph colors and optional single-source scope, the text-save
+  button label, and reading/date versus independent-star save behavior. Linked
+  the existing focused guides into the current documentation path.
+- Added a current implementation snapshot above the historical delivery log
+  and clarified partial stage completion. Updated the design's current Settings,
+  storage and graph descriptions while retaining its approved roadmap and
+  source history. Planned features and historical assisted operations remain
+  explicitly separate from available app workflows.
+- Validation comprised comparison with current UI/source labels, scripts,
+  storage/import/backup code and domain rules, and diff review. Documentation
+  checks passed for 16 Markdown files, 116 local links/anchors, three PowerShell
+  example blocks and 18 script references, including code-fence/conflict scans;
+  56 documented navigation/action labels matched their current source files.
+  No app behavior, package or profile changed, so the app check/build/publish
+  scripts and UI automation were not
+  repeated. The preceding 399-check integration validation remains the latest
+  application run. Work stayed on `codex/consolidate-active-work`.
+
+## Assisted physical MSRP cleanup (December 8, 2026)
+
+- At the user's request, filled 150 blank physical-edition MSRP values across
+  150 books in the active personal profile. Used 93 reviewed print-price records
+  and 57 library-based estimates. Two prices are exact current ISBN matches;
+  148 are explicitly estimated, including comparable editions, historical list
+  prices and library-based values. No e-book MSRP was added, no existing MSRP
+  was replaced, and no book or edition was created or merged. Holdings and
+  purchase records were preserved.
+- Researched public publishers, print distributors and retailer list-price
+  records, including Japanese publisher prices. Reviewed title, author, format,
+  language and volume scope; rejected misleading workbook, language, related
+  cookbook, bicycle and regional field-guide matches. Preserved source URLs,
+  matched ISBNs and notes in a private audit. Library-based estimates use up to
+  five researched or previously recorded physical-title prices in the same broad
+  category, ranked by page-count distance and known binding, converted at the
+  existing November 16 rate snapshot and rounded to CAD $0.50. New estimates do
+  not recursively become comparison inputs. These are approximate retail
+  equivalents, not claimed original publisher prices or resale valuations.
+- Lifetime coverage changed from 196 included / 283 missing to 346 included /
+  133 missing, with CAD $12,747.87 and 271 estimated items. Current-library
+  coverage is 340 included / 133 missing, CAD $12,533.50 and 269 estimated items.
+  Four owned physical editions remain blank because their identities lack useful
+  author/edition/pagination information. The remaining headline blanks also
+  include digital entries; financial-statistics scope was not changed.
+- Synthetic validation passed for independent physical/digital editions,
+  multiple print editions, existing-price and exclusion protection, decimal and
+  boolean persistence, invalid prices, unknown JSON fields, personal metadata,
+  settings, history, stale/repeated plans, rollback and verified backups. Every
+  proposed resulting book passed application validation. A full database-copy
+  rehearsal reproduced the screenshot's starting totals and the final results.
+- Acquired the live profile lock, rechecked the baseline, created and verified
+  a full pre-operation backup, and saved the changes in one transaction. Verified
+  the intended MSRP/provenance fields and UpdatedAt only, all 796 books, settings,
+  change history, database integrity and SHA-256 preservation of all 1,212 existing
+  non-database profile files. Reopened the store successfully and verified a
+  completed-profile backup including the private metadata report. Independent
+  verification passed against the baseline and backup: all 450 existing MSRP
+  editions and 257 digital-holding editions were unchanged, all 3,128 prior
+  history rows were preserved, and exactly 150 history rows were added. Schema
+  and settings were unchanged.
+- Updated the statistics guide with refresh, inspection, correction, audit and
+  backup instructions and the scope/estimate limitations. Existing README links
+  remain accurate. No app behavior, packaging or launch changed, so the full
+  app check/build/publish scripts and UI automation were not repeated for this
+  data operation. Helper code, research, inventory, reports, synthetic fixtures,
+  rehearsal and verification stay ignored under `.local/msrp-cleanup/`; personal
+  inventory, profile data and backups are not committed.
+
+## Explicit zero e-book MSRP (December 8, 2026)
+
+- At the user's request, set 282 separate e-book editions across 277 books to
+  explicit CAD $0 MSRP: 141 blank and 141 previously positive values. Reviewed
+  saved e-book holdings, linked Calibre editions and edition-specific digital
+  binding/labels. At the user's direction, the two editions shared between
+  physical and e-book ownership retain their physical prices. No edition was
+  created/split, and no holdings, purchase prices paid or reading records changed.
+- Cleared stale source URLs, source ISBNs and estimated-price flags on the
+  zeroed editions, following manual MSRP editing semantics. Prior amounts and
+  evidence remain in per-book change history and a private metadata audit.
+  These zeros are a personal valuation choice, not researched publisher prices
+  or an assertion about acquisition cost. The existing missing-price lookup
+  preserves a recorded zero; future e-book editions are not automatically zeroed.
+- Lifetime MSRP now totals CAD $8,847.76 with 473 included / 6 missing and 159
+  estimated items; Current library totals CAD $8,633.39 with 467 included /
+  6 missing and 157 estimated items, at the existing rate snapshot. The remaining
+  six slots are four unidentified physical editions and the statistics' two
+  additional shared-format entries. Their physical MSRP is preserved. Recorded
+  spending is unchanged at CAD $1,373.43. Zero values participate in the existing
+  average; this data operation did not change financial-statistics scope.
+- Synthetic checks passed for blank/positive e-book prices, clearing stale
+  provenance, multiple editions, physical/shared/audio/unknown-format protection,
+  purchase-price and unknown JSON field preservation, settings and history,
+  rollback, stale/repeated plans, already-zero no-ops and verified backups.
+  All proposed books passed application validation. A full database-copy
+  rehearsal passed and reproduced the expected totals before the live update.
+- Held the live profile lock, verified a full pre-operation backup and the
+  unchanged planning baseline, then updated all books in one transaction.
+  Verified only the five MSRP/provenance fields plus UpdatedAt changed, all
+  796 books reopened, settings/history and database integrity passed, and all
+  1,213 existing non-database profile files retained their SHA-256 hashes.
+  Verified a completed-profile backup including the audit. Independent
+  verification passed: all 282 e-book editions are zero, all 639 non-target
+  editions (including 220 with physical ownership/non-loan copy evidence) are
+  unchanged, all 3,278 prior history rows are preserved and exactly 277 book
+  changes were added. Schema and settings were unchanged.
+- Updated the statistics guide with current totals, the explicit-zero meaning,
+  shared-format and average-counting limits, correction steps and audit/backup
+  locations. Existing README links remain accurate. No application behavior,
+  packaging or launch changed, so full app check/build/publish and UI automation
+  were not repeated. Synthetic fixtures, helper code, inventory, rehearsal and
+  private verification remain ignored under `.local/ebook-msrp-zero/`; no
+  personal inventory or profile data is committed.
+
+## Format distributions and spending breakdowns (December 8, 2026)
+
+- Added **Read titles by format** and **Library copies by format** pies below
+  Lifetime pages read in Statistics. As requested, read titles count once across
+  rereads, including undated/borrowed completions, with separate physical, e-book,
+  both-format, audio, mixed and unknown/ambiguous slices as needed. Ordinary
+  reading-statistics exclusions apply. Use the editions linked to completed
+  readings, not the currently selected edition. Derive format from edition labels,
+  source binding/Calibre references and ownership/copy evidence; no format data is
+  rewritten. Conflicting or incomplete evidence remains uncertain.
+- Library distribution counts each held physical copy and each owned digital
+  edition in each owned format, including both when owned in both. Gifts and
+  special collections contribute; sold copies, loans and excluded books do not.
+  Legacy Physical ownership without copy history represents one copy. This is a
+  current ownership distribution independent of the purchase tabs' lifetime scope.
+- Added **Spent on new books**, **Spent on used books**, unknown-condition
+  spending and a **Spending by purchase place** money pie in both Lifetime and
+  Current library purchase tabs. Existing count pies remain. All spending uses
+  actual price paid and the existing exclusion, gift, loan, sold/held and CAD-rate
+  rules. Normalize vendor case/spacing, retain unassigned spending, disclose
+  missing/pending-conversion amounts, count recorded zeros and never use MSRP as
+  purchase cost. Zero/missing-only vendor groups stay listed without empty arcs.
+  Group totals round independently to cents; minor conversion-rounding differences
+  from the overall total remain possible.
+- Extracted the existing pie renderer for count and money charts, with wrapping
+  legends, bounded legend scrolling, tooltip/accessibility slice detail and
+  handling for empty data, zero groups and a single positive slice. Existing
+  purchase count charts retain their count/coverage meaning.
+- All **412 synthetic executable checks passed**, including 13 new checks for
+  distinct finished titles, rereads in both formats, reading versus selected
+  editions, Calibre/print metadata, uncertainty, exclusions, held/sold/gift/loan
+  copies, empty data, non-mutation, vendor normalization, unknown groups, actual
+  versus MSRP spending, currency/zero/missing coverage and current/lifetime scope.
+  `scripts/build.ps1` passed with zero warnings/errors, and
+  `scripts/build.ps1 -Publish` refreshed the self-contained local Windows package.
+  The initial restricted check could not retrieve NuGet vulnerability data; its
+  network-enabled retry passed. No remote publishing or personal profile writes
+  were performed.
+- In `.local/format-spending-ui/data`, confirmed **TEST PROFILE** and the isolated
+  path in Settings. Visually verified both format pies and count/money purchase
+  charts in light and dark modes, explicit zero-price vendor legend, unknown
+  vendor/condition spending and the two purchase scopes. Fictional new spending
+  was CAD $36 in both scopes; used spending changed from $36 lifetime to $30
+  current after excluding a sold copy, with the vendor amount changing from $16
+  to $10. Closed the test app afterward. No high-DPI sweep or personal-library
+  format-quality audit was performed; recorded edition evidence remains a limit.
+- Updated README, the statistics guide and design notes with locations, counting
+  rules, editing steps and coverage limitations. Reopen the app through the usual
+  shortcut or local package to load the new Statistics screen. No schema migration
+  was needed. Synthetic helper/data and local verification remain ignored.
+
+## Compact yearly Goals list (December 8, 2026)
+
+- Replaced planned-book cover cards, multi-line metadata and permanent removal
+  buttons with compact **Title — Author** text rows. The author uses muted text,
+  missing authors add no separator, and long entries wrap. A right-aligned
+  checkmark appears only when `ReadingGoals.Completed` is true for the displayed
+  year. The check is read-only; title selection still opens the book editor.
+  Completion calculation, date/year-only/undated rules, plan storage, sorting,
+  search/add and the independent numeric challenge are unchanged.
+- Limited Goals content to 1,100 device-independent pixels to avoid stretching
+  rows across very wide windows. Moved **Remove from year** into each row's
+  right-click/Shift+F10 menu and added brief usage guidance. Retained a visible
+  keyboard focus border and accessible title/author/year-specific completion
+  descriptions. Removal uses the existing plan-only save, preserving the book
+  and its reading history.
+- All 412 existing executable checks passed, including date/year-only/undated
+  completion and plan preservation checks. Release build passed with zero
+  warnings/errors. The local self-contained Windows package was refreshed with
+  `scripts/build.ps1 -Publish`. The initial restricted build could not retrieve
+  NuGet vulnerability data; the network-enabled retry passed. No new tests were
+  added for this presentation change; the underlying goal rules were unchanged.
+- In isolated `.local/compact-goals-ui/data`, confirmed **TEST PROFILE** and the
+  profile path in Settings. Verified compact layout and checkmark contrast in
+  light/dark modes, long text wrapping, omitted blank author, and a 2026 → 2027
+  switch moving the only checkmark from an exact-date title to a different
+  year-only completion. Undated and other-year readings remained unchecked.
+  Verified right-click and Shift+F10 menu availability and visible keyboard row
+  focus. Closed the test app. No personal profile writes, high-DPI sweep or
+  normal-library layout audit were performed; fixtures remain ignored locally.
+- Updated README, design and the reading/goals guide with the compact list,
+  checkmark meaning and the new removal-menu steps. Reopen Scrinium and choose
+  Goals to use the layout. No data migration or remote publishing was needed.
+
+## Branch consolidation and cleanup (December 8, 2026)
+
+- Fetched GitHub references and verified that every local and remote branch tip
+  was already an ancestor of the compact Goals commit (`7f33ca9`). Advanced
+  `codex/consolidate-active-work` to that commit with a fast-forward, preserving
+  the existing feature commits and merge history. No conflict resolution or
+  application code changes were needed. This includes the earlier logo,
+  To-read ratings/order and page-count work, current documentation, MSRP cleanup
+  records, format/spending statistics and compact Goals.
+- Deleted nine fully merged local task branches using Git's safe branch deletion:
+  `codex/compact-goals-list`, `codex/ebook-msrp-zero`,
+  `codex/format-spending-statistics`, `codex/personal-page-count-cleanup`,
+  `codex/physical-msrp-cleanup`, `codex/scrinium-halo-logo`,
+  `codex/scrinium-rebrand-and-to-read-order`, `codex/to-read-motivation-ratings`
+  and `codex/verify-project-transfer`. Their commits remain reachable from the
+  consolidation branch. Retained `main` as the GitHub baseline. The clean logo
+  and page-count auxiliary checkouts now have detached HEADs at their original
+  commits; their files and the existing safety stash were preserved.
+- All **412 synthetic checks passed**, the Release build passed with **zero
+  warnings/errors**, and `scripts/build.ps1 -Publish` successfully refreshed the
+  self-contained Windows package. The initial restricted check failed to reach
+  NuGet vulnerability data; the retry with network access passed. The combined
+  diff passed `git diff --check`. Logs and the original branch-tip inventory
+  remain ignored under `.local/branch-consolidation/`. No UI verification was
+  repeated because the source is identical to the already verified latest
+  feature branch. No personal profiles or source data were read or changed.
+- The repository checkout is on `codex/consolidate-active-work`, ready to push.
+  From a terminal in the Scrinium folder, run
+  `git push -u origin codex/consolidate-active-work`, then open a GitHub pull
+  request into `main` to review the combined work. Nothing was pushed or merged
+  on GitHub, and remote branches were left unchanged. Existing README and app
+  guides continue to describe the combined behavior; no usage changes were
+  introduced by this consolidation.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
@@ -1529,18 +2116,19 @@ A Windows GitHub Actions build/check workflow is included but has not run remote
   grid, broader citation identifiers/part grouping, and Anki integration remain later stages.
 - Initial backups contain complete profile copies. The retention policy keeps 14
   daily and 4 weekly archives; manual/pre-restore archives are retained. Large-source
-  deduplication is deferred until document import makes it useful.
+  deduplication remains deferred; backups still copy the complete retained evidence.
 - Open Library online lookup and downloading new covers require an internet
   connection. The published app and installed metadata index work offline.
 - No 10,000-book benchmark, startup timing, high-DPI sweep, or recommendation-quality
   evaluation has been performed. The design's performance targets remain unmeasured.
-- Contributor names use an editable display string initially. Structured ordered
-  contributor roles and full date precision/provenance arrive with catalog imports.
-- Settings live inside `personal.sqlite` initially. The optional Open Library
+- Contributor names use an editable display string. Structured ordered
+  contributor roles and broader date precision/provenance remain planned.
+- Settings live inside `personal.sqlite`. The optional Open Library
   index lives under `resources/open-library.sqlite` outside profile backups.
 - Publication year fields accept signed years. Completion dates support exact
   dates, year-only finishes, or an unknown date. Start dates accept exact dates
   or an unknown date.
 
-The normal profile stays under `%LOCALAPPDATA%/PersonalLibrary`. Synthetic/test
+New normal profiles use `%LOCALAPPDATA%/Scrinium`; existing installations retain
+`%LOCALAPPDATA%/PersonalLibrary` when no Scrinium database exists. Synthetic/test
 profiles stay under ignored `.local/`; they are never copied into the normal profile.

@@ -1,11 +1,27 @@
-# Personal Library — design proposal
+# Scrinium — approved design and roadmap
 
-Date: November 3, 2026. Status: **Approved for implementation by the user.**
+Approved November 3, 2026. Reconciled with the current app December 4, 2026.
 
 Actual completed work and validation are recorded in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
-Working product name: Personal Library. Repository: `personal-library-analysis`.
+This document combines implemented behavior and intended later work. It is a
+design reference, not a current feature checklist. For today's screens and
+instructions, start with the [app overview](../README.md),
+[reading guide](READING-AND-GOALS.md), [setup](SETUP.md),
+[imports](IMPORTS.md), and [statistics](STATISTICS.md).
+The stage definitions below retain the approved delivery plan; their current
+status is summarized at the start of the implementation document.
+
+Product name: Scrinium. Repository: `Scrinium`, formerly
+`personal-library-analysis`.
 The product name can change without changing its storage identity.
+
+The approved logo is an open forest-green chest holding three books, surrounded
+by a circular gold halo to express enlightenment through reading and education.
+Use the same artwork in the app header, window/taskbar icon, executable, and
+normal/demo Windows shortcuts. Keep transparency around the circular emblem;
+the mark remains the same in light and dark themes. Asset details and maintenance
+are in [BRANDING.md](BRANDING.md).
 
 ## 1. Purpose and decision status
 
@@ -101,6 +117,14 @@ and reading history. Imported updates preserve plans; merges combine both books'
 planned years. Excluded books are hidden and special collections do not count as
 completed reads. Add missing titles through the regular add-book workflow first.
 
+Render planned titles as compact text rows with inline title and author, no
+covers or per-row status paragraphs, and a read-only checkmark at the right end
+when complete in the selected year. Wrap long text and omit blank authors. Limit
+the content width on wide windows. Selecting a row opens the book; its context
+menu (right-click or Shift+F10) offers Remove from year without permanent action
+buttons beside every title. Preserve keyboard focus visibility and accessible
+year-specific completion status.
+
 The existing optional numeric annual reading challenge lives below the title
 list, with its target editor, rather than on Home or in Settings. It counts all
 eligible completed readings, independently of the title list.
@@ -117,8 +141,9 @@ search defaults to Entire library. A nonempty global query bypasses status,
 shelf, group, and missing-cover filters while retaining the excluded-records
 choice and result limit. Current filters searches within the chosen range;
 clearing the query resumes filtered browsing. Clicking a cover in bulk edit toggles its selection.
-My Books keeps the current search, filters, selections, and scroll position when
-the book editor closes. Refresh library reloads the saved records in that view.
+My Books refreshes saved values while keeping the current search, filters,
+selections, and scroll position when the book editor closes. Refresh library
+also reloads the saved records in that view.
 The table defaults to numeric To-read position ascending, with a reversible
 direction control. Unknown positions sort last in both directions. Position,
 Date added, Title, and Author headers are sortable. Date added is an optional
@@ -132,12 +157,35 @@ supplies the canonical to-read shelf's position and its Date Added field;
 unrelated shelf positions are not global priority ranks. Recovery from saved
 source fields fills missing values only after a verified backup and records the
 changes. The table opens rows with a double-click or Enter.
+When an eligible book leaves To read through removal, status change, exclusion
+or merge, renumber all remaining numbered eligible books from 1 in their existing
+position/title/ID order, in the same transaction. Keep unknown positions unknown
+and non-To-read/excluded books unchanged. Mark shifted positions local. My Books
+also offers Renumber To-read order to repair earlier gaps after verifying a full
+profile backup; filters and display limits do not restrict renumbering.
 Covers show available selected-edition images and placeholders. Cover Flow is later work.
 
 User-named to-read groups overlap independently of shelves. The editor saves
 comma-separated memberships and bulk edit can add a group to selected books.
 Memberships survive status changes, imports, and merges. Select all shown targets
 loaded rows; users must request Show all books to include a larger filtered set.
+
+To-read reasons provide three independent optional whole-star grades (1–5):
+Personal interest to me, Feel obligated to read, and Wider Canon material.
+Unrated is distinct from a low grade. A separate To-read reasons tab offers
+five clickable stars per reason with immediate saving and an explicit Clear
+action. Save only the chosen reason without saving unrelated editor drafts.
+Save a new book before rating it. Compare
+them in sortable Interest, Obligation, and Canon table columns, with unknowns
+last in both directions and sorting before paging. Preserve grades across
+status changes and imports; merges fill missing grades, favor the surviving
+book on conflicts, and retain alternatives in private notes. They do not alter
+overall ratings or queue positions. Recommendation weighting is specified below.
+Show the three columns and reason sort options only while browsing To read,
+including searches within Current filters. All, other statuses, and active
+Entire library searches hide them. Leaving that scope resets a reason sort to
+To-read position ascending. The editor shows the reason tab only while the book
+is To read and updates visibility after status changes. Saved grades are retained.
 
 My Books saves the requested books per cover row and title and detail font sizes.
 Narrow windows use fewer columns to keep cards usable. Bulk selection supports
@@ -153,8 +201,9 @@ and disclose estimated items in purchase totals. Create a verified backup
 before saving. Searches support cancellation and saving completed results.
 
 Book details provide metadata/edition selection, status, shelves, ownership,
-rating, reading history/progress, review, private notes, quotations, vocabulary,
-and bibliography links. Sections can arrive in stages without changing identities.
+rating, reading history/progress, review, private notes, and bibliography links.
+Dedicated quotation and vocabulary capture remain planned. Sections can arrive
+in stages without changing identities.
 New local entries can be created without an ISBN, cover, page count, or internet.
 
 ### Bibliographies
@@ -176,9 +225,11 @@ statuses and ownership states are eligible; excluded records are omitted.
 
 ### Settings
 
-Theme, profile/resource locations, backup/restore, source connections, background
-job status, network controls, and installed resource versions. Provide **Open
-profile folder** and visible information about missing optional services.
+Current Settings offers theme buttons, Calibre and Goodreads imports/recovery,
+optional offline catalog installation, the active profile location and **Open
+profile folder**, plus backup/restore. General background-job management,
+network controls, resource-location editors and installed-version management
+remain intended later work.
 
 ## 4. Books, editions, ownership, and shelves
 
@@ -212,7 +263,7 @@ metadata for later mapping rather than creating a taxonomy automatically.
 
 Skip imports with explicit comics or manga metadata or formats. The Goodreads
 import report retains the skipped source rows. Confirmed comics and manga can
-be removed from Personal Library while preserving the source files. Remember
+be removed from Scrinium while preserving the source files. Remember
 their source IDs so imports and refreshes skip previously removed records.
 
 Use explicit evidence for classification. An author, standalone volume number, or
@@ -259,8 +310,8 @@ Ratings remain whole 1–5 stars, with unrated distinct from zero. Proposed defa
 one current work rating/review, with revision timestamps; rereads retain independent
 reading records without requiring another rating system.
 
-Personal writing includes review, private notes, quotations, and vocabulary
-entries. Quotations/vocabulary can include edition, page/location, context, and
+Current personal-writing fields are review and private notes. Planned dedicated
+quotations/vocabulary can include edition, page/location, context, and
 optional explanation. Vocabulary capture comes before Anki integration, with stable
 identities and exportable fields so later integration is possible. A quotation or
 vocabulary note does not automatically create a review or influence recommendations.
@@ -293,6 +344,23 @@ follow in a later release.
 5. Lifetime words read, with known/extracted counts and estimates distinguished.
 6. Estimated height of the completed-book stack, with a simple visual and readable
    units such as centimeters, meters, or kilometers according to the total.
+
+### Format distributions
+
+Statistics has a Read titles by format pie that counts each eligible completed
+title once, independently of the reading totals' reread counts. Undated and
+borrowed completions are eligible. Resolve format from the recorded reading
+editions' labels, source binding/Calibre links and ownership/copy evidence.
+Separate known physical/e-book rereads into a both-formats slice. Keep missing or
+conflicting evidence in Unknown / ambiguous; audiobook and other mixed formats
+stay distinct. Selecting a different edition for future reading does not replace
+the edition linked to historical completions.
+
+The Library copies by format pie counts held physical copies individually and
+owned digital editions once per format. Both ownership formats contribute when
+present. Gifts and special collections count; sold copies, loans and excluded
+records do not. Legacy Physical ownership without copy history represents one
+copy. Percentages use all displayed slices, including uncertain/other formats.
 
 ### Owned unread backlog (Shame stats)
 
@@ -336,6 +404,15 @@ rate snapshot, cached locally and refreshable from Statistics. CAD totals
 disclose missing prices and amounts awaiting conversion. The two pie charts
 count editions with a known condition or vendor, and report missing values
 alongside each chart.
+
+Both purchase scopes also show spending on new books, spending on used books and
+spending by purchase place with CAD amounts/percentages. Use actual price paid
+with the same gift/loan/exclusion, lifetime/current and exchange-rate rules as
+total spending. Retain unknown-condition spending and an unknown-place bucket.
+Normalize vendor case/spacing. Show missing prices and pending conversion in
+each group, count recorded zeros and never infer spending from MSRP. Zero-only
+or unavailable groups remain listed without a pie slice. Sale proceeds remain
+separate from gross purchase spending.
 
 ### Lifetime totals and playful scale statistics
 
@@ -475,12 +552,12 @@ or adding a shelf to the selection. Bulk Read creates an undated completion
 when the book has no completion history. An active reading has to be ended
 through its reading controls before it can be reclassified.
 
-Bulk removal offers a Personal Library-only action and an action for selected
+Bulk removal offers a Scrinium-only action and an action for selected
 books linked to the same Calibre library. The warning lists titles and formats.
 The app backs up the profile first and rechecks the source identity, book folders,
 and formats before calling Calibre's trash-backed removal. The app removes
 local records after verifying their Calibre entries and active folders are gone.
-Removing a Personal Library record suppresses its source ID during later refreshes.
+Removing a Scrinium record suppresses its source ID during later refreshes.
 
 ## 8. Bibliography documents and citation relationships
 
@@ -500,8 +577,9 @@ checks, source evidence checks, source-book history and backup coverage. Review 
 exclude an interpretation while retaining its evidence. No automatic library book
 creation occurs. Identity and original-author attribution remain separate decisions.
 
-Graph nodes use green for In My Books, blue for absent works, and amber for
-ambiguous library matches, with a legend and text badges. Each arrow runs from
+Graph nodes use purple for local books with Read status or a completed reading,
+including rereads/undated history; other local works are green, absent works blue,
+and ambiguous library matches amber, with a legend and text badges. Each arrow runs from
 source bibliography to listed work, with incoming/outgoing details stating this.
 Library membership and original-author attribution are independent.
 
@@ -615,8 +693,9 @@ including cited works outside My Books. Traverse incoming/outgoing neighborhoods
 expand multiple branches, highlight shortest undirected connection paths while
 retaining each edge's citation direction, and inspect original evidence.
 Selecting a shared work in the left list must immediately focus and redraw the
-network. Hide single-source leaf citations while retaining upstream source books
-as bridges to shared works; visualizations require shared citation evidence.
+network. By default, hide single-source leaf citations while retaining upstream
+source books as bridges to shared works. **Include single-source references**
+enables exploration of an individual bibliography without shared evidence.
 Statistics remain based on the full corpus. Use an explicit trace-selection mode
 to choose a path endpoint without replacing the focused work.
 Display limits must not truncate corpus-wide statistics. Count distinct citing
@@ -640,6 +719,20 @@ retaining the library record and holdings. Both sections omit completed and
 excluded books. Currently reading, DNF, partially
 read, and reference-only books are outside these candidate groups. Per-shelf
 recommendations and discovery from the offline reference catalog follow later.
+
+To-read reason grades adjust the existing positive author/topic history matches
+in both recommendation sections. Use weights 3 for Personal interest, 2 for
+Reading obligation and 1 for Wider Canon. Each filled grade contributes
+`weight × (stars − 3) / 6`; blanks contribute nothing. The fixed denominator
+preserves the hierarchy for partial grading. All blank or all-three-star grades
+leave the original score unchanged. All-five-star grades add 2; interest-five
+alone adds 1 and canon-five alone adds 1/3. Lower grades subtract; require both
+positive history evidence and a positive final score. Add the adjustment to
+the existing score rather than replacing it or imposing a separate primary
+sort. Preserve all candidate restrictions, author diversity and owned-section
+overlap handling. Explain direction of the adjustment separately from finished
+book evidence in recommendation tooltips. Reason grades on completed books do
+not train author/topic taste, and Discovery scoring is unaffected.
 
 Under **Discovery**, **Cited by books you enjoyed** surfaces up to ten possible book references from
 completed works rated four or five stars. It groups repeat citations and favors
@@ -705,7 +798,7 @@ from modifying the same profile without coordination. Sanitize imported HTML and
 treat reviews/documents/metadata as content, never executable instructions.
 
 Proposed build/launch convention: PowerShell build/check/publish/launch scripts,
-self-contained Windows x64 output under ignored `artifacts/PersonalLibrary`, and
+self-contained Windows x64 output under ignored `artifacts/Scrinium`, and
 a shortcut. The development shortcut builds current source incrementally before
 launch and reports build errors rather than launching a stale executable. A
 published app launches directly without requiring a development SDK. Use hidden
@@ -716,23 +809,33 @@ checking its license and isolating any useful component first.
 
 ## 11. Profile, resources, Git, and backups
 
-Proposed default layout:
+Current layout (optional/future resources are installed separately):
 
 ```text
-%LOCALAPPDATA%/PersonalLibrary/
+%LOCALAPPDATA%/Scrinium/
   profile/
-    personal.sqlite
+    personal.sqlite                 # books, settings and change history
     bibliographies/<id>/bibliography.md
     bibliographies/<id>/revisions/
-    sources/<id>/
+    sources/                        # retained bibliography evidence
     covers/                         # retained covers, including user choices
-    settings.json
+    ...                             # citation reviews, identities and metadata
   resources/
-    catalog.sqlite
-    embeddings/
-    downloads/
+    open-library.sqlite             # optional installed catalog index
   backups/
 ```
+
+Settings currently live in SQLite, not `settings.json`. Embeddings and model
+resources remain future work. Linked Calibre ebooks remain in their source
+library unless explicitly retained as bibliography evidence; profile backups
+do not archive the whole Calibre library or replaceable catalog index.
+
+Existing installations continue to open their original
+`%LOCALAPPDATA%/PersonalLibrary` profile in place when no Scrinium database exists.
+No profile is renamed or merged by the rebrand. `personal.sqlite` and the backup
+format remain compatible. The legacy `PERSONAL_LIBRARY_DATA_DIR` override is also
+accepted; `SCRINIUM_DATA_DIR` takes precedence when both are set. New scripts and
+documentation use the Scrinium names.
 
 Model runtimes may use their own documented external storage. Large catalog data,
 models, source files, profiles, caches, and backups are never shipped in Git. Keep
@@ -742,7 +845,7 @@ failed updates preserve the prior working resource. Optional resources cannot
 block core startup. Provide resource-size visibility and prefer under 100 GB total
 local storage; up to 200 GB is acceptable when it provides meaningful value.
 
-Development uses an explicit `PERSONAL_LIBRARY_DATA_DIR` pointing to an isolated,
+Development uses an explicit `SCRINIUM_DATA_DIR` pointing to an isolated,
 ignored directory, with a prominent test-data banner. Normal launch clears that
 override. The synthetic generator uses reproducible random seeds and fictional
 titles, contributors, reviews, covers, and bibliographies; it must not derive its
@@ -852,10 +955,10 @@ without an explicit request. The first implementation delivery is prepared local
 
 ## 14. Review points and remaining evaluation
 
-No further technical questionnaire is needed before reviewing this proposal.
-Specific defaults to review are reread challenge counting, automatic backup
-retention, flat initial shelves, and Stage A/B scope. The optional recommendation
-controls are explanatory proposals.
+The user approved the design and proposed defaults on November 3, 2026, including
+reread challenge counting, automatic backup retention and flat initial shelves.
+The optional recommendation controls described as later work remain proposals;
+they are not current settings or a new approval request.
 
 Implementation will resolve actual Goodreads field coverage, Calibre adapter
 compatibility, provider coverage/terms, OCR/parser selection, local model choice,

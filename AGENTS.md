@@ -13,7 +13,7 @@ Run `scripts/check.ps1` and `scripts/build.ps1` for substantive behavior changes
 Publish with `scripts/build.ps1 -Publish` when packaging or launch behavior changes.
 Use the ignored `.tools/` and `.local/` directories for build caches and test data.
 Never write test data to the normal profile. For UI verification set
-`PERSONAL_LIBRARY_DATA_DIR` to an isolated folder and verify the TEST PROFILE banner.
+`SCRINIUM_DATA_DIR` to an isolated folder and verify the TEST PROFILE banner.
 
 Keep large dependencies, models, profiles, imports, backups, and build output out
 of Git. Personal reading data remains separate from replaceable catalog resources.
