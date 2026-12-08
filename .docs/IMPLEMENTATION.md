@@ -30,7 +30,7 @@ Shelf-photo OCR is experimental and its recorded whole-shelf evaluation missed
 most titles. The optional production-sized catalog, 10,000-book performance,
 high-DPI sweep and personal recommendation quality remain unvalidated.
 
-Most recent application validation: compact Goals passed **412 synthetic
+Most recent application validation: branch consolidation passed **412 synthetic
 checks**, a **zero-warning/error Release build**, and **Windows x64 publish**.
 Feature entries below record their isolated TEST PROFILE UI checks. Documentation
 maintenance is recorded separately and does not imply that app checks or UI tests
@@ -2070,6 +2070,40 @@ star tab below; the saved ratings and sortable table columns are preserved.
 - Updated README, design and the reading/goals guide with the compact list,
   checkmark meaning and the new removal-menu steps. Reopen Scrinium and choose
   Goals to use the layout. No data migration or remote publishing was needed.
+
+## Branch consolidation and cleanup (December 8, 2026)
+
+- Fetched GitHub references and verified that every local and remote branch tip
+  was already an ancestor of the compact Goals commit (`7f33ca9`). Advanced
+  `codex/consolidate-active-work` to that commit with a fast-forward, preserving
+  the existing feature commits and merge history. No conflict resolution or
+  application code changes were needed. This includes the earlier logo,
+  To-read ratings/order and page-count work, current documentation, MSRP cleanup
+  records, format/spending statistics and compact Goals.
+- Deleted nine fully merged local task branches using Git's safe branch deletion:
+  `codex/compact-goals-list`, `codex/ebook-msrp-zero`,
+  `codex/format-spending-statistics`, `codex/personal-page-count-cleanup`,
+  `codex/physical-msrp-cleanup`, `codex/scrinium-halo-logo`,
+  `codex/scrinium-rebrand-and-to-read-order`, `codex/to-read-motivation-ratings`
+  and `codex/verify-project-transfer`. Their commits remain reachable from the
+  consolidation branch. Retained `main` as the GitHub baseline. The clean logo
+  and page-count auxiliary checkouts now have detached HEADs at their original
+  commits; their files and the existing safety stash were preserved.
+- All **412 synthetic checks passed**, the Release build passed with **zero
+  warnings/errors**, and `scripts/build.ps1 -Publish` successfully refreshed the
+  self-contained Windows package. The initial restricted check failed to reach
+  NuGet vulnerability data; the retry with network access passed. The combined
+  diff passed `git diff --check`. Logs and the original branch-tip inventory
+  remain ignored under `.local/branch-consolidation/`. No UI verification was
+  repeated because the source is identical to the already verified latest
+  feature branch. No personal profiles or source data were read or changed.
+- The repository checkout is on `codex/consolidate-active-work`, ready to push.
+  From a terminal in the Scrinium folder, run
+  `git push -u origin codex/consolidate-active-work`, then open a GitHub pull
+  request into `main` to review the combined work. Nothing was pushed or merged
+  on GitHub, and remote branches were left unchanged. Existing README and app
+  guides continue to describe the combined behavior; no usage changes were
+  introduced by this consolidation.
 
 ## Deliberate limitations and follow-ups
 
