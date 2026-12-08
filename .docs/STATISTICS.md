@@ -42,6 +42,39 @@ Rereads contribute to most-read counts; a book's current overall rating contribu
 once to the favorite-author average. Undated completions are eligible. Author
 grouping uses the saved contributor display string, not separate contributor IDs.
 
+## E-book and physical format distributions
+
+Find two pie charts just below **Lifetime pages read**:
+
+- **Read titles by format** counts each eligible finished title once. Rereading
+  the same title in the same format does not increase its count. Undated and
+  borrowed completions count. A title with separate completed readings in print
+  and e-book appears once under **Physical and e-book**. Audiobooks and other
+  combinations have separate slices when present. Reference, music, art,
+  unfinished and excluded records follow the normal reading-statistics exclusions.
+- **Library copies by format** counts each currently held physical copy and each
+  owned e-book edition. Two physical copies plus one e-book contribute three
+  entries: two Physical and one E-book. Gifts count; sold copies and library loans
+  do not. An older Physical ownership check without individual copy history
+  counts as one copy. Audiobook holdings have their own slice. All collection
+  categories can contribute ownership, while excluded books stay out.
+
+Read formats use the editions linked to completed readings, not the edition
+currently selected in the editor. Saved edition labels, source binding, linked
+Calibre editions and ownership/copy evidence identify the format. A Calibre e-book
+can retain a print ISBN or binding in its source metadata. Shared or conflicting
+format evidence appears as **Unknown / ambiguous**, rather than choosing a format.
+If any completed reading's format is uncertain, that title stays in this slice.
+These are interpretations of saved edition data, not a separate historical
+record of the device or physical copy actually used.
+
+Each legend shows counts and percentages; hover a slice for the same detail.
+To correct ownership, open the book's **Book & editions** tab, choose the edition
+and update its ownership/copy records. For an ambiguous read edition, give its
+**Edition label** a clear format where known and review which edition is linked
+to the reading. Leave uncertain records unresolved instead of guessing. Reopen
+Statistics after saving to refresh the charts.
+
 ## Record editions, copies, and purchase details
 
 Open **Book & editions** and choose the edition. Physical, Ebook and Audiobook
@@ -65,6 +98,28 @@ are separate, and sale proceeds are shown separately from gross spending.
 Multiple copies can contribute multiple amounts. Totals disclose missing prices,
 estimated MSRP and amounts waiting for currency conversion. Vendor and new/used
 charts summarize records with known values and show missing coverage.
+
+Both tabs also show **Spent on new books**, **Spent on used books**, and a
+**Spending by purchase place** pie with CAD amounts, percentages and coverage
+for each place. These use recorded **price paid**, independently of MSRP. Gifts
+and library loans are excluded. Lifetime includes sold copies and historical
+purchases; Current library includes only held copies/editions. Spending is gross
+purchase cost; sale proceeds remain separate.
+
+The **Unknown condition** line retains spending that has no new/used choice, so
+it does not disappear from the breakdown. **Unknown purchase place** groups
+unassigned vendors. Place names combine case and repeated-space variations.
+Missing prices remain missing, recorded zero prices count as included, and
+foreign prices awaiting rates remain disclosed rather than becoming zero-cost
+purchases. Only positive converted amounts make pie slices; zero/missing groups
+remain in the legend. Converted subtotals round independently to cents and can
+differ slightly from the overall total.
+
+To improve coverage, open the book's **Book & editions** tab, choose the edition
+and fill **Price purchased**, its currency, **Purchased from**, and **Purchased new or used**
+for the relevant purchase/copy. Use **Save & close**, then reopen Statistics.
+The existing **Bought new vs. used** and **Purchased from** pies still compare
+copy/edition counts; the new spending pie compares dollars.
 
 Foreign amounts use a dated Bank of Canada snapshot to estimate CAD totals.
 When foreign amounts exist and no cache is available, opening this section

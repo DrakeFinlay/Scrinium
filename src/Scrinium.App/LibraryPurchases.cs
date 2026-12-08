@@ -1,8 +1,5 @@
 using System.Windows;
-using System.Windows.Automation;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Shapes;
 using Scrinium.Core;
 using Scrinium.Infrastructure;
 
@@ -10,14 +7,6 @@ namespace Scrinium.App;
 
 internal sealed class LibraryPurchases : StackPanel
 {
-    private static readonly Color[] Colors =
-    [
-        Color.FromRgb(30, 120, 107), Color.FromRgb(172, 108, 45), Color.FromRgb(78, 105, 148),
-        Color.FromRgb(153, 77, 106), Color.FromRgb(110, 123, 48), Color.FromRgb(105, 85, 145),
-        Color.FromRgb(166, 73, 55), Color.FromRgb(60, 122, 146), Color.FromRgb(134, 103, 78),
-        Color.FromRgb(96, 116, 102), Color.FromRgb(139, 125, 159), Color.FromRgb(185, 149, 69)
-    ];
-
     public LibraryPurchases(LibraryStore store, IReadOnlyList<Book> books)
     {
         var rates = BankOfCanadaLookup.Cached(store);
@@ -103,6 +92,25 @@ internal sealed class LibraryPurchases : StackPanel
         Grid.SetColumn(spendingCard, 1);
         totals.Children.Add(spendingCard);
         panel.Children.Add(totals);
+        var conditionSpending = new Grid();
+        conditionSpending.ColumnDefinitions.Add(new ColumnDefinition());
+        conditionSpending.ColumnDefinitions.Add(new ColumnDefinition());
+        var newBooks = new StackPanel();
+        RenderTotal(newBooks, "Spent on new books", null, statistics.SpendingOnNew);
+        conditionSpending.Children.Add(Ui.Card(newBooks));
+        var usedBooks = new StackPanel();
+        RenderTotal(usedBooks, "Spent on used books", null, statistics.SpendingOnUsed);
+        var usedCard = Ui.Card(usedBooks);
+        Grid.SetColumn(usedCard, 1);
+        conditionSpending.Children.Add(usedCard);
+        panel.Children.Add(conditionSpending);
+        var unknown = statistics.SpendingWithUnknownCondition;
+        var unknownCondition = Ui.Text($"Unknown condition · CAD ${unknown.Amount:N2} recorded · " +
+            $"{unknown.Included:N0} included · {unknown.Missing:N0} missing amount · {unknown.AwaitingConversion:N0} awaiting conversion. " +
+            "Spending uses price paid; gifts and library loans are excluded.", 13, "MutedBrush");
+        unknownCondition.TextWrapping = TextWrapping.Wrap;
+        unknownCondition.Margin = new Thickness(12, 0, 12, 10);
+        panel.Children.Add(unknownCondition);
         if (!current && statistics.SaleProceeds is { } sales && sales.Included + sales.Missing + sales.AwaitingConversion > 0)
         {
             var proceeds = new StackPanel();
@@ -117,6 +125,13 @@ internal sealed class LibraryPurchases : StackPanel
         Grid.SetColumn(vendors, 1);
         charts.Children.Add(vendors);
         panel.Children.Add(charts);
+        panel.Children.Add(StatisticsPie.Card("Spending by purchase place",
+            "Recorded price paid in CAD, not copy count. Missing prices stay unknown; unassigned places are grouped separately.",
+            statistics.SpendingByVendor.Select(group => new StatisticsSlice(group.Label, group.Total.Amount,
+                (group.Total.Included > 0 ? $"CAD ${group.Total.Amount:N2}" : "No recorded amount") +
+                $" · {group.Total.Included:N0} included · {group.Total.Missing:N0} missing amount" +
+                (group.Total.AwaitingConversion > 0 ? $" · {group.Total.AwaitingConversion:N0} awaiting conversion" : ""))).ToArray(),
+            "No positive spending in CAD to chart yet. Recorded zeros, missing prices and amounts awaiting conversion are listed when available."));
         return panel;
     }
 
@@ -136,72 +151,9 @@ internal sealed class LibraryPurchases : StackPanel
         panel.Children.Add(detail);
     }
 
-    private static Border PieCard(string title, IReadOnlyList<PurchaseCount> counts, int missing, string field)
-    {
-        var panel = new StackPanel();
-        panel.Children.Add(Ui.Heading(title, 20));
-        var total = counts.Sum(item => item.Count);
-        var coverage = Ui.Text($"By copy or edition count · {total:N0} recorded · {missing:N0} without {field}", 13, "MutedBrush");
-        coverage.TextWrapping = TextWrapping.Wrap;
-        panel.Children.Add(coverage);
-        if (total == 0)
-        {
-            panel.Children.Add(Ui.Text($"No purchase {field} recorded yet.", 14, "MutedBrush"));
-            return Ui.Card(panel);
-        }
-
-        const double size = 148;
-        var row = new DockPanel { Margin = new Thickness(0, 8, 0, 0) };
-        var pie = new Canvas { Width = size, Height = size, VerticalAlignment = VerticalAlignment.Top,
-            Margin = new Thickness(0, 0, 15, 0) };
-        AutomationProperties.SetName(pie, title);
-        DockPanel.SetDock(pie, Dock.Left);
-        row.Children.Add(pie);
-        var legend = new StackPanel();
-        var start = -Math.PI / 2;
-        for (var index = 0; index < counts.Count; index++)
-        {
-            var item = counts[index];
-            var share = (double)item.Count / total;
-            var brush = new SolidColorBrush(Colors[index % Colors.Length]);
-            var detail = $"{item.Label} · {item.Count:N0} · {share:P1}";
-            Shape slice;
-            if (counts.Count == 1) slice = new Ellipse { Width = size, Height = size };
-            else
-            {
-                var end = start + Math.Tau * share;
-                var center = new Point(size / 2, size / 2);
-                var geometry = new StreamGeometry();
-                using (var context = geometry.Open())
-                {
-                    context.BeginFigure(center, isFilled: true, isClosed: true);
-                    context.LineTo(PointAt(start), isStroked: false, isSmoothJoin: false);
-                    context.ArcTo(PointAt(end), new Size(center.X, center.Y), 0, share > .5, SweepDirection.Clockwise, true, false);
-                }
-                geometry.Freeze();
-                slice = new System.Windows.Shapes.Path { Data = geometry };
-                start = end;
-
-                Point PointAt(double angle) => new(center.X * (1 + Math.Cos(angle)), center.Y * (1 + Math.Sin(angle)));
-            }
-            slice.Fill = brush;
-            slice.ToolTip = detail;
-            pie.Children.Add(slice);
-            var legendRow = new DockPanel { Margin = new Thickness(0, 0, 0, 5) };
-            var swatch = new Border { Background = brush, Width = 11, Height = 11,
-                VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 3, 7, 0) };
-            DockPanel.SetDock(swatch, Dock.Left);
-            legendRow.Children.Add(swatch);
-            var label = Ui.Text(detail, 13);
-            label.TextWrapping = TextWrapping.Wrap;
-            label.Margin = new Thickness(0);
-            legendRow.Children.Add(label);
-            legend.Children.Add(legendRow);
-        }
-        var scroll = Ui.Scroll(legend);
-        scroll.MaxHeight = 175;
-        row.Children.Add(scroll);
-        panel.Children.Add(row);
-        return Ui.Card(panel);
-    }
+    private static Border PieCard(string title, IReadOnlyList<PurchaseCount> counts, int missing, string field) =>
+        StatisticsPie.Card(title,
+            $"By copy or edition count · {counts.Sum(item => item.Count):N0} recorded · {missing:N0} without {field}",
+            counts.Select(item => new StatisticsSlice(item.Label, item.Count, $"{item.Count:N0}")).ToArray(),
+            $"No purchase {field} recorded yet.");
 }

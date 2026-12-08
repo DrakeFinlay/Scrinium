@@ -337,6 +337,23 @@ follow in a later release.
 6. Estimated height of the completed-book stack, with a simple visual and readable
    units such as centimeters, meters, or kilometers according to the total.
 
+### Format distributions
+
+Statistics has a Read titles by format pie that counts each eligible completed
+title once, independently of the reading totals' reread counts. Undated and
+borrowed completions are eligible. Resolve format from the recorded reading
+editions' labels, source binding/Calibre links and ownership/copy evidence.
+Separate known physical/e-book rereads into a both-formats slice. Keep missing or
+conflicting evidence in Unknown / ambiguous; audiobook and other mixed formats
+stay distinct. Selecting a different edition for future reading does not replace
+the edition linked to historical completions.
+
+The Library copies by format pie counts held physical copies individually and
+owned digital editions once per format. Both ownership formats contribute when
+present. Gifts and special collections count; sold copies, loans and excluded
+records do not. Legacy Physical ownership without copy history represents one
+copy. Percentages use all displayed slices, including uncertain/other formats.
+
 ### Owned unread backlog (Shame stats)
 
 Statistics shows owned unread works, remaining pages, recorded spending with
@@ -379,6 +396,15 @@ rate snapshot, cached locally and refreshable from Statistics. CAD totals
 disclose missing prices and amounts awaiting conversion. The two pie charts
 count editions with a known condition or vendor, and report missing values
 alongside each chart.
+
+Both purchase scopes also show spending on new books, spending on used books and
+spending by purchase place with CAD amounts/percentages. Use actual price paid
+with the same gift/loan/exclusion, lifetime/current and exchange-rate rules as
+total spending. Retain unknown-condition spending and an unknown-place bucket.
+Normalize vendor case/spacing. Show missing prices and pending conversion in
+each group, count recorded zeros and never infer spending from MSRP. Zero-only
+or unavailable groups remain listed without a pie slice. Sale proceeds remain
+separate from gross purchase spending.
 
 ### Lifetime totals and playful scale statistics
 

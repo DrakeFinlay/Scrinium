@@ -2,6 +2,7 @@ namespace Scrinium.Core;
 
 public sealed record PurchaseCount(string Label, int Count);
 public sealed record PurchaseTotal(decimal Amount, int Included, int Missing, int AwaitingConversion);
+public sealed record PurchaseSpending(string Label, PurchaseTotal Total);
 public sealed record CanadianExchangeRates(DateOnly Date, decimal Usd, decimal Jpy, decimal Eur)
 {
     public bool IsValid => Date != default && Usd > 0 && Jpy > 0 && Eur > 0;
@@ -23,6 +24,10 @@ public sealed class PurchaseStatistics
     public int EstimatedRetailItems { get; }
     public IReadOnlyList<PurchaseCount> Conditions { get; }
     public IReadOnlyList<PurchaseCount> Vendors { get; }
+    public IReadOnlyList<PurchaseSpending> SpendingByVendor { get; }
+    public PurchaseTotal SpendingOnNew { get; }
+    public PurchaseTotal SpendingOnUsed { get; }
+    public PurchaseTotal SpendingWithUnknownCondition { get; }
     public int UnknownCondition { get; }
     public int UnknownVendor { get; }
     public bool HasForeignAmounts { get; }
@@ -42,17 +47,30 @@ public sealed class PurchaseStatistics
         HasForeignAmounts = retail.Concat(spending).Concat(sales)
             .Any(amount => amount.Item1 > 0 && amount.Item2 != PurchaseCurrency.CAD);
         var purchases = entries.Select(entry => entry.Copy).Where(copy => !copy.IsGift).ToArray();
+        SpendingOnNew = SpendingFor(purchases.Where(copy => copy.PurchaseCondition == PurchaseCondition.New));
+        SpendingOnUsed = SpendingFor(purchases.Where(copy => copy.PurchaseCondition == PurchaseCondition.Used));
+        SpendingWithUnknownCondition = SpendingFor(purchases.Where(copy => copy.PurchaseCondition == null));
+        SpendingByVendor = purchases.GroupBy(copy => VendorName(copy.PurchasedFrom), StringComparer.OrdinalIgnoreCase)
+            .Select(group => new PurchaseSpending(group.Key ?? "Unknown purchase place", SpendingFor(group)))
+            .OrderByDescending(group => group.Total.Amount)
+            .ThenBy(group => group.Label, StringComparer.CurrentCultureIgnoreCase).ToArray();
         Conditions = purchases.Where(copy => copy.PurchaseCondition.HasValue)
             .GroupBy(copy => copy.PurchaseCondition!.Value).OrderBy(group => group.Key)
             .Select(group => new PurchaseCount(group.Key.ToString(), group.Count())).ToArray();
         Vendors = purchases.Where(copy => !string.IsNullOrWhiteSpace(copy.PurchasedFrom))
-            .GroupBy(copy => string.Join(' ', copy.PurchasedFrom!.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)),
+            .GroupBy(copy => VendorName(copy.PurchasedFrom)!,
                 StringComparer.OrdinalIgnoreCase)
             .Select(group => new PurchaseCount(group.Key, group.Count()))
             .OrderByDescending(item => item.Count).ThenBy(item => item.Label, StringComparer.CurrentCultureIgnoreCase).ToArray();
         UnknownCondition = purchases.Length - Conditions.Sum(item => item.Count);
         UnknownVendor = purchases.Length - Vendors.Sum(item => item.Count);
+
+        PurchaseTotal SpendingFor(IEnumerable<PhysicalCopy> copies) =>
+            Total(copies.Select(copy => (copy.PurchasePrice, copy.PaidCurrency)), rates);
     }
+
+    private static string? VendorName(string? value) => string.IsNullOrWhiteSpace(value) ? null
+        : string.Join(' ', value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     private static IEnumerable<(PhysicalCopy Copy, decimal? Msrp, PurchaseCurrency Currency, bool Owned, bool Estimated)> Entries(Edition edition)
     {

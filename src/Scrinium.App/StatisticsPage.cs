@@ -39,6 +39,17 @@ internal sealed class StatisticsPage : ScrollViewer
         lifetime.Children.Add(Ui.Text($"Includes undated readings with known page counts. {statistics.UndatedCompletions:N0} undated completions in your history.", 13, "MutedBrush"));
         body.Children.Add(Ui.Card(lifetime));
 
+        var formats = new BookFormatStatistics(books);
+        body.Children.Add(CardRow(
+            StatisticsPie.Card("Read titles by format",
+                "Each finished title counts once, including undated completions. Based on its recorded reading editions; uncertain formats stay separate.",
+                formats.ReadTitles.Select(item => new StatisticsSlice(item.Label, item.Count, $"{item.Count:N0} titles")).ToArray(),
+                "No eligible finished titles yet."),
+            StatisticsPie.Card("Library copies by format",
+                "Held physical copies and owned e-book editions; both count when you own both. Gifts included; sold copies and library loans excluded.",
+                formats.LibraryCopies.Select(item => new StatisticsSlice(item.Label, item.Count, $"{item.Count:N0} copies / editions")).ToArray(),
+                "No owned copies or editions recorded yet.")));
+
         var annual = new Grid();
         annual.ColumnDefinitions.Add(new ColumnDefinition());
         annual.ColumnDefinitions.Add(new ColumnDefinition());

@@ -2,7 +2,7 @@
 
 Implementation authorized November 3, 2026. The user accepted the design and its
 proposed defaults. The overview below describes the consolidated app as of
-December 4, 2026. The delivery entries that follow are historical: their counts,
+December 8, 2026. The delivery entries that follow are historical: their counts,
 old interfaces and validation results describe that change at that time, and
 later entries can supersede them. One-time assisted personal-data operations do
 not imply equivalent automatic app features.
@@ -16,7 +16,7 @@ not imply equivalent automatic app features.
 | Imports and lookup | Previewed Calibre/Goodreads reconciliation, optional Goodreads session ZIP and recovery, Open Library lookup and an optional local reference index. | [Imports](IMPORTS.md) |
 | Recommendations | Two ten-pick sections based on rated completed books, author/topic matches, physical ownership and weighted To-read reasons; one-year snooze and dismissal. | [Recommendations](READING-AND-GOALS.md#recommendations) |
 | Bibliographies and Discovery | Pasted text, EPUB bibliography/notes extraction, offline page OCR, saved online evidence, citation interpretation/identity/attribution review, shared/full graphs and citation-based reading leads. | [Bibliographies](BIBLIOGRAPHIES.md), [Discovery](DISCOVERY.md) |
-| Statistics | Lifetime pages, annual books/pages, publication-year chart, reading highlights, purchase scopes/copies/currencies, owned unread backlog and reading-time estimates. | [Statistics](STATISTICS.md) |
+| Statistics | Lifetime pages, distinct read-title/owned-copy format pies, annual books/pages, publication-year chart, reading highlights, purchase scopes/currencies, spending by place/new/used, owned unread backlog and reading-time estimates. | [Statistics](STATISTICS.md) |
 | Storage and launch | Local SQLite schema 2, saved change history, profile locks, checksummed backup/restore, light/dark theme, self-contained Windows package, normal/demo shortcuts and Scrinium logo. | [Setup](SETUP.md), [change history](CHANGE-HISTORY.md), [branding](BRANDING.md) |
 
 Stage A's original core has been delivered and expanded. Stage B's imports,
@@ -30,7 +30,7 @@ Shelf-photo OCR is experimental and its recorded whole-shelf evaluation missed
 most titles. The optional production-sized catalog, 10,000-book performance,
 high-DPI sweep and personal recommendation quality remain unvalidated.
 
-Most recent application validation: branch consolidation passed **399 synthetic
+Most recent application validation: format and spending statistics passed **412 synthetic
 checks**, a **zero-warning/error Release build**, and **Windows x64 publish**.
 Feature entries below record their isolated TEST PROFILE UI checks. Documentation
 maintenance is recorded separately and does not imply that app checks or UI tests
@@ -1986,6 +1986,57 @@ star tab below; the saved ratings and sortable table columns are preserved.
   were not repeated. Synthetic fixtures, helper code, inventory, rehearsal and
   private verification remain ignored under `.local/ebook-msrp-zero/`; no
   personal inventory or profile data is committed.
+
+## Format distributions and spending breakdowns (December 8, 2026)
+
+- Added **Read titles by format** and **Library copies by format** pies below
+  Lifetime pages read in Statistics. As requested, read titles count once across
+  rereads, including undated/borrowed completions, with separate physical, e-book,
+  both-format, audio, mixed and unknown/ambiguous slices as needed. Ordinary
+  reading-statistics exclusions apply. Use the editions linked to completed
+  readings, not the currently selected edition. Derive format from edition labels,
+  source binding/Calibre references and ownership/copy evidence; no format data is
+  rewritten. Conflicting or incomplete evidence remains uncertain.
+- Library distribution counts each held physical copy and each owned digital
+  edition in each owned format, including both when owned in both. Gifts and
+  special collections contribute; sold copies, loans and excluded books do not.
+  Legacy Physical ownership without copy history represents one copy. This is a
+  current ownership distribution independent of the purchase tabs' lifetime scope.
+- Added **Spent on new books**, **Spent on used books**, unknown-condition
+  spending and a **Spending by purchase place** money pie in both Lifetime and
+  Current library purchase tabs. Existing count pies remain. All spending uses
+  actual price paid and the existing exclusion, gift, loan, sold/held and CAD-rate
+  rules. Normalize vendor case/spacing, retain unassigned spending, disclose
+  missing/pending-conversion amounts, count recorded zeros and never use MSRP as
+  purchase cost. Zero/missing-only vendor groups stay listed without empty arcs.
+  Group totals round independently to cents; minor conversion-rounding differences
+  from the overall total remain possible.
+- Extracted the existing pie renderer for count and money charts, with wrapping
+  legends, bounded legend scrolling, tooltip/accessibility slice detail and
+  handling for empty data, zero groups and a single positive slice. Existing
+  purchase count charts retain their count/coverage meaning.
+- All **412 synthetic executable checks passed**, including 13 new checks for
+  distinct finished titles, rereads in both formats, reading versus selected
+  editions, Calibre/print metadata, uncertainty, exclusions, held/sold/gift/loan
+  copies, empty data, non-mutation, vendor normalization, unknown groups, actual
+  versus MSRP spending, currency/zero/missing coverage and current/lifetime scope.
+  `scripts/build.ps1` passed with zero warnings/errors, and
+  `scripts/build.ps1 -Publish` refreshed the self-contained local Windows package.
+  The initial restricted check could not retrieve NuGet vulnerability data; its
+  network-enabled retry passed. No remote publishing or personal profile writes
+  were performed.
+- In `.local/format-spending-ui/data`, confirmed **TEST PROFILE** and the isolated
+  path in Settings. Visually verified both format pies and count/money purchase
+  charts in light and dark modes, explicit zero-price vendor legend, unknown
+  vendor/condition spending and the two purchase scopes. Fictional new spending
+  was CAD $36 in both scopes; used spending changed from $36 lifetime to $30
+  current after excluding a sold copy, with the vendor amount changing from $16
+  to $10. Closed the test app afterward. No high-DPI sweep or personal-library
+  format-quality audit was performed; recorded edition evidence remains a limit.
+- Updated README, the statistics guide and design notes with locations, counting
+  rules, editing steps and coverage limitations. Reopen the app through the usual
+  shortcut or local package to load the new Statistics screen. No schema migration
+  was needed. Synthetic helper/data and local verification remain ignored.
 
 ## Deliberate limitations and follow-ups
 
