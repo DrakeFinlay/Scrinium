@@ -83,13 +83,14 @@ similar physical titles, considering broad category, pages and known binding;
 they describe an approximate retail equivalent, not a verified publisher price.
 No e-book price was added, and existing prices and purchase records were preserved.
 
-Close and reopen Scrinium, then open **Statistics → Library purchases** to see
-the saved totals. At the saved exchange-rate snapshot, **Lifetime** changed from
+At the saved exchange-rate snapshot, this physical cleanup initially changed
+**Lifetime** from
 196 included / 283 missing to **346 included / 133 missing**, with CAD $12,747.87
 in MSRP. **Current library** shows 340 included / 133 missing and CAD $12,533.50.
 These totals include previously saved values for other formats; the app's missing
 count still includes digital entries. Four owned physical editions remain blank
-because their saved identities are too general. Counts can change with later edits.
+because their saved identities are too general. The e-book zero update below
+supersedes these totals. Counts can change with later edits.
 
 To inspect or correct a value, open its book's **Book & editions** tab, choose the
 physical edition and review the MSRP evidence below the amount. Library-based
@@ -105,6 +106,40 @@ before and after the cleanup are in the sibling `backups` folder, with prefixes
 used the existing November 16, 2026 rate snapshot; refreshing exchange rates
 changes conversions of foreign prices, while CAD estimates remain saved amounts.
 This assisted cleanup does not add a new automatic estimation feature.
+
+### Explicit zero MSRP for e-books (December 8, 2026)
+
+At the user's request, a later one-time update set **282 separate e-book
+editions across 277 books to CAD $0 MSRP**. This includes 141 previously blank
+and 141 previously positive values. E-book identity came from saved e-book
+ownership, linked Calibre editions, or edition-specific digital binding/labels.
+The two editions shared between physical and e-book ownership keep their
+physical prices, as requested. No editions were split or holdings removed.
+Purchase prices paid, physical prices, reading history and personal writing
+were preserved. Old price-source ISBNs, source claims and estimated flags were
+cleared on the zeroed editions; their prior values remain in Change history.
+
+Close and reopen Scrinium, then open **Statistics → Library purchases**.
+At the existing exchange-rate snapshot, **Lifetime** now shows CAD $8,847.76,
+473 included and 6 missing; **Current library** shows CAD $8,633.39, 467 included
+and 6 missing. The six missing slots represent four unidentified physical
+editions plus the statistics' additional entries for the two shared-format
+editions. Their physical MSRP remains recorded. The statistics calculation
+itself was not changed. Zero values count as included and participate in the
+displayed average; the average is not limited to priced physical books.
+
+The explicit zeros record the user's chosen treatment of e-book MSRP. They do
+not assert that an e-book was free or change its price paid. To inspect or revise
+one, open **Book & editions**, choose the e-book edition, edit **MSRP** and its
+currency, then **Save & close**. A zero is a saved amount, distinct from a blank;
+the existing missing-price lookup leaves it in place. New e-book editions are
+not automatically assigned zero by this one-time update.
+
+The private audit is `metadata/ebook-msrp-zero-20261208.json` under the folder
+opened by **Settings → Open profile folder**. It records each edition's previous
+MSRP and classification evidence. Verified backups before and after this update
+are in the sibling `backups` folder with prefixes `pre-ebook-msrp-zero` and
+`ebook-msrp-zero-completed`.
 
 ## Owned unread backlog
 

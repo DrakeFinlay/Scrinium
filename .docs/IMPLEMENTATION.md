@@ -1942,6 +1942,51 @@ star tab below; the saved ratings and sortable table columns are preserved.
   rehearsal and verification stay ignored under `.local/msrp-cleanup/`; personal
   inventory, profile data and backups are not committed.
 
+## Explicit zero e-book MSRP (December 8, 2026)
+
+- At the user's request, set 282 separate e-book editions across 277 books to
+  explicit CAD $0 MSRP: 141 blank and 141 previously positive values. Reviewed
+  saved e-book holdings, linked Calibre editions and edition-specific digital
+  binding/labels. At the user's direction, the two editions shared between
+  physical and e-book ownership retain their physical prices. No edition was
+  created/split, and no holdings, purchase prices paid or reading records changed.
+- Cleared stale source URLs, source ISBNs and estimated-price flags on the
+  zeroed editions, following manual MSRP editing semantics. Prior amounts and
+  evidence remain in per-book change history and a private metadata audit.
+  These zeros are a personal valuation choice, not researched publisher prices
+  or an assertion about acquisition cost. The existing missing-price lookup
+  preserves a recorded zero; future e-book editions are not automatically zeroed.
+- Lifetime MSRP now totals CAD $8,847.76 with 473 included / 6 missing and 159
+  estimated items; Current library totals CAD $8,633.39 with 467 included /
+  6 missing and 157 estimated items, at the existing rate snapshot. The remaining
+  six slots are four unidentified physical editions and the statistics' two
+  additional shared-format entries. Their physical MSRP is preserved. Recorded
+  spending is unchanged at CAD $1,373.43. Zero values participate in the existing
+  average; this data operation did not change financial-statistics scope.
+- Synthetic checks passed for blank/positive e-book prices, clearing stale
+  provenance, multiple editions, physical/shared/audio/unknown-format protection,
+  purchase-price and unknown JSON field preservation, settings and history,
+  rollback, stale/repeated plans, already-zero no-ops and verified backups.
+  All proposed books passed application validation. A full database-copy
+  rehearsal passed and reproduced the expected totals before the live update.
+- Held the live profile lock, verified a full pre-operation backup and the
+  unchanged planning baseline, then updated all books in one transaction.
+  Verified only the five MSRP/provenance fields plus UpdatedAt changed, all
+  796 books reopened, settings/history and database integrity passed, and all
+  1,213 existing non-database profile files retained their SHA-256 hashes.
+  Verified a completed-profile backup including the audit. Independent
+  verification passed: all 282 e-book editions are zero, all 639 non-target
+  editions (including 220 with physical ownership/non-loan copy evidence) are
+  unchanged, all 3,278 prior history rows are preserved and exactly 277 book
+  changes were added. Schema and settings were unchanged.
+- Updated the statistics guide with current totals, the explicit-zero meaning,
+  shared-format and average-counting limits, correction steps and audit/backup
+  locations. Existing README links remain accurate. No application behavior,
+  packaging or launch changed, so full app check/build/publish and UI automation
+  were not repeated. Synthetic fixtures, helper code, inventory, rehearsal and
+  private verification remain ignored under `.local/ebook-msrp-zero/`; no
+  personal inventory or profile data is committed.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack
