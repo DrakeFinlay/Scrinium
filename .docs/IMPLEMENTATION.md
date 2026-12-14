@@ -2097,13 +2097,44 @@ star tab below; the saved ratings and sortable table columns are preserved.
   remain ignored under `.local/branch-consolidation/`. No UI verification was
   repeated because the source is identical to the already verified latest
   feature branch. No personal profiles or source data were read or changed.
-- The repository checkout is on `codex/consolidate-active-work`, ready to push.
-  From a terminal in the Scrinium folder, run
-  `git push -u origin codex/consolidate-active-work`, then open a GitHub pull
-  request into `main` to review the combined work. Nothing was pushed or merged
-  on GitHub, and remote branches were left unchanged. Existing README and app
-  guides continue to describe the combined behavior; no usage changes were
-  introduced by this consolidation.
+- The checkout was left on `codex/consolidate-active-work` for review. GitHub
+  pull request [#3](https://github.com/DrakeFinlay/Scrinium/pull/3) later merged
+  that branch into `main`.
+
+## Assisted library cover backfill (December 14, 2026)
+
+- Added 120 missing covers to the active 796-book library. Found 109 published
+  images using saved ISBNs and Goodreads IDs, Open Library and Google Books,
+  and publisher and bookseller listings. Reviewed the thumbnails for title,
+  contributor and volume and rejected mismatched books, stock images and
+  illegible scans. When the selected edition could not be confirmed, kept the
+  image marked as an alternate cover.
+- For books with no reliable published image, saved a **Library title cover**
+  using the existing title and available author. There are 11 of these images,
+  and every book shown in My Books now has a usable cover. Select
+  **My Books → Refresh library → Covers** to see them. The
+  [library browsing guide](LIBRARY-BROWSING.md#editions-covers-and-ownership)
+  explains how to replace any cover.
+- Passed synthetic checks for WPF decoding, selected-edition targeting, rollback,
+  repeat protection and verified backups. Rehearsed the exact update against
+  an isolated copy of the database and covers.
+- Verified a full backup before saving the 120 cover changes in one transaction.
+  Independently compared the active profile with the backup. All prior history,
+  book and edition IDs, personal fields, settings and 1,214 existing profile
+  files were preserved. The new images decoded in WPF and the database passed
+  its integrity check. The per-book audit is in
+  `profile/metadata/cover-backfill-20261214.json` within the active data folder.
+  Profile data, research and verification helpers stay outside Git. This was
+  a data update, so the application check, build and publish scripts were skipped.
+
+## GitHub pull request branch (December 14, 2026)
+
+- The pending cover-backfill documentation (`6236a06`) is on
+  `codex/scrinium-updates`, the only local task branch. Local `main` matches
+  GitHub's `main` at the pull request #3 merge.
+- In a terminal in the Scrinium folder, run
+  `git push -u origin codex/scrinium-updates`. On GitHub, open a pull request
+  with `main` as the base and `codex/scrinium-updates` as the compare branch.
 
 ## Deliberate limitations and follow-ups
 
