@@ -2105,6 +2105,32 @@ star tab below; the saved ratings and sortable table columns are preserved.
   guides continue to describe the combined behavior; no usage changes were
   introduced by this consolidation.
 
+## Assisted library cover backfill (December 14, 2026)
+
+- Added 120 missing covers to the active 796-book library. Found 109 published
+  images using saved ISBNs and Goodreads IDs, Open Library and Google Books,
+  and publisher and bookseller listings. Reviewed the thumbnails for title,
+  contributor and volume and rejected mismatched books, stock images and
+  illegible scans. When the selected edition could not be confirmed, kept the
+  image marked as an alternate cover.
+- For books with no reliable published image, saved a **Library title cover**
+  using the existing title and available author. There are 11 of these images,
+  and every book shown in My Books now has a usable cover. Select
+  **My Books → Refresh library → Covers** to see them. The
+  [library browsing guide](LIBRARY-BROWSING.md#editions-covers-and-ownership)
+  explains how to replace any cover.
+- Passed synthetic checks for WPF decoding, selected-edition targeting, rollback,
+  repeat protection and verified backups. Rehearsed the exact update against
+  an isolated copy of the database and covers.
+- Verified a full backup before saving the 120 cover changes in one transaction.
+  Independently compared the active profile with the backup. All prior history,
+  book and edition IDs, personal fields, settings and 1,214 existing profile
+  files were preserved. The new images decoded in WPF and the database passed
+  its integrity check. The per-book audit is in
+  `profile/metadata/cover-backfill-20261214.json` within the active data folder.
+  Profile data, research and verification helpers stay outside Git. This was
+  a data update, so the application check, build and publish scripts were skipped.
+
 ## Deliberate limitations and follow-ups
 
 - Stage B broader catalog coverage, estimated lifetime words and book-stack

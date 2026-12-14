@@ -111,6 +111,13 @@ the editor, or [Find covers and MSRP](IMPORTS.md#metadata-covers-and-the-offline
 for a library-wide lookup. **Display…** saves cover-column count and title/detail
 font sizes; narrower windows fit fewer columns. Cover Flow is not implemented.
 
+After an assisted cover update, select **My Books → Refresh library → Covers**
+to see the saved images. A cover labeled **Library title cover** is a local
+identification image carrying the book's title and its author when available.
+To replace it or use a different jacket, open the book, choose **Choose cover
+image…**, select your image, then select **Save & close**. Published images from
+another edition are identified in the cover's tooltip.
+
 ## Positions, dates, and Goodreads recovery
 
 Open a book and edit **Book & editions → To-read position** or **Date added to
